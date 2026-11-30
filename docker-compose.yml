@@ -1,0 +1,78 @@
+# Production stack for a Linode server:
+#   caddy (HTTPS) -> web (Next.js) -> api (FastAPI) -> db (Postgres)
+# Usage on the server:  docker compose pull && docker compose up -d
+services:
+  web:
+    image: ${IMAGE:-ghcr.io/OWNER/nri360-site:latest}
+    restart: unless-stopped
+    environment:
+      NRI360_API_URL: http://api:8000
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:?set INTERNAL_TOKEN in .env}
+    expose:
+      - "3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/.next/cache
+    security_opt:
+      - no-new-privileges:true
+
+  api:
+    image: ${API_IMAGE:-ghcr.io/OWNER/nri360-api:latest}
+    restart: unless-stopped
+    environment:
+      ENVIRONMENT: production
+      DATABASE_URL: postgresql+asyncpg://nri360:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/nri360
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN}
+      ADMIN_API_KEY: ${ADMIN_API_KEY:-}
+      IP_HASH_SALT: ${IP_HASH_SALT:?set IP_HASH_SALT in .env}
+      INTAKE_WEBHOOK_URL: ${INTAKE_WEBHOOK_URL:-}
+    # Reachable from the server itself only (for admin access over an SSH tunnel). Never public.
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nri360
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: nri360
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nri360 -d nri360"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    security_opt:
+      - no-new-privileges:true
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - web
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:-nri360.com}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:

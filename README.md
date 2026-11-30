@@ -1,0 +1,118 @@
+# NRI360 website and API
+
+- **Website** (this folder): Next.js (App Router), TypeScript, Tailwind CSS.
+- **API** (`backend/`): Python FastAPI + PostgreSQL, see `backend/README.md`.
+
+```
+visitor -> Caddy (HTTPS) -> Next.js web -> FastAPI api -> Postgres
+```
+
+The website's `/api/intake` validates the form, then forwards it to the API with a shared `INTERNAL_TOKEN`. The API is never exposed to the internet.
+
+## Pages
+
+| Route | Page |
+|---|---|
+| `/` | Home |
+| `/services` and `/services/[slug]` | Services hub and 10 service pages |
+| `/who-we-help` and `/who-we-help/[slug]` | 5 audience pages |
+| `/pricing` | Packages with Stripe Payment Links |
+| `/about` | Story, founder, values, partners |
+| `/resources` | Guides and checklists (coming soon) |
+| `/contact` | Client intake form (`?service=` and `?plan=` preselect) |
+| `/legal/[slug]` | Privacy, terms, refunds, cookies, disclaimer (drafts for attorney review) |
+
+Also: `/api/intake` (form endpoint), `/sitemap.xml`, `/robots.txt`, favicon, JSON-LD (ProfessionalService, Service, FAQPage) and security headers.
+
+## Run locally
+
+```bash
+npm install
+cp .env.example .env.local   # fill in what you have
+npm run dev                  # http://localhost:3000
+npm run build && npm start   # production build
+```
+
+## Configure (`.env.local` or Vercel environment variables)
+
+- `NEXT_PUBLIC_SITE_URL`: your domain, used for canonical URLs, sitemap and Open Graph.
+- `INTAKE_WEBHOOK_URL`: where form submissions go (HubSpot workflow, Zapier, Make, Formspree or your own API). Empty = validated and logged only.
+- `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_CONTACT_PHONE`, `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_OFFICE`.
+- `NEXT_PUBLIC_BOOKING_URL`: Cal.com or Calendly link.
+- `NEXT_PUBLIC_PAY_*`: one Stripe Payment Link per package. Without a link the button becomes "Request this package" and opens the intake form.
+- `NEXT_PUBLIC_PLAUSIBLE_DOMAIN`: enables Plausible analytics.
+
+## Edit content
+
+All copy lives in `lib/`, so you can edit text without touching page code:
+
+- `lib/services.ts`: the 10 services (summary, what is included, steps, FAQs, partner notes).
+- `lib/content.ts`: audiences, pricing plans, general FAQs, values, partners.
+- `lib/legal.ts`: policy drafts.
+- `lib/site.ts`: name, tagline, disclaimer, navigation.
+
+Search for `[` to find every placeholder still to fill (prices, partner names, founder story, cities, policy clauses).
+
+## Intake form safeguards
+
+- Server-side validation with zod, honeypot field, simple per-IP rate limit.
+- Rejects messages that look like SSNs, card or account numbers, or A-numbers.
+- Never asks for passwords, one-time codes or ID numbers.
+- For production, move the rate limit to a shared store (Upstash or Vercel KV).
+
+## Deploy to Vercel (alternative)
+
+1. Push this folder to a GitHub repository.
+2. Import it in Vercel (framework: Next.js, no extra settings).
+3. Add the environment variables above.
+4. Add your domain and set `NEXT_PUBLIC_SITE_URL` to it.
+
+## Deploy to Linode (Docker)
+
+The project ships with a production Docker setup:
+
+| File | Purpose |
+|---|---|
+| `Dockerfile` | Website image: multi-stage build, Next.js standalone, non-root user |
+| `backend/Dockerfile` | API image: FastAPI, runs migrations on start, non-root user |
+| `docker-compose.yml` | Caddy (HTTPS) + web + api + Postgres 16, with health checks |
+| `Caddyfile` | Serves your domain, redirects `www` to the bare domain |
+| `deploy/setup-server.sh` | One-time Ubuntu 24.04 hardening: updates, firewall, fail2ban, Docker, swap, deploy user, SSH keys only |
+| `deploy/server.env.example` | Server secrets: `DOMAIN`, `POSTGRES_PASSWORD`, `INTERNAL_TOKEN`, `ADMIN_API_KEY`, `IP_HASH_SALT` |
+| `deploy/backup-db.sh` | Nightly `pg_dump` with 14-day retention (add to cron) |
+| `.github/workflows/deploy.yml` | On push to `main`: test the API, build both images, push to GitHub Container Registry, deploy over SSH |
+
+**Recommended plan:** Linode Shared CPU 2 GB (Ubuntu 24.04). It runs the website, API and Postgres together; images are built in GitHub Actions, not on the server.
+
+### One-time setup
+
+1. Create the Linode (Ubuntu 24.04) with your SSH key added.
+2. Point your domain's `A` records (`@` and `www`) to the Linode IP.
+3. Copy and run the setup script as root: `scp deploy/setup-server.sh root@<ip>:` then `ssh root@<ip> bash setup-server.sh`
+4. Copy the stack to the server:
+   `scp docker-compose.yml Caddyfile deploy/backup-db.sh deploy@<ip>:/opt/nri360/`
+   `scp deploy/server.env.example deploy@<ip>:/opt/nri360/.env` and fill it in on the server (generate each secret with `openssl rand -hex 32`).
+   Add the nightly backup: `crontab -e`, then `30 3 * * * /opt/nri360/backup-db.sh >> /opt/nri360/backups/backup.log 2>&1`
+5. In GitHub, under Settings > Secrets and variables > Actions:
+   - Secrets: `LINODE_HOST` (IP), `LINODE_USER` (`deploy`), `LINODE_SSH_KEY` (private key for the deploy user), `GHCR_READ_TOKEN` (a token with `read:packages`; not needed if you make the package public)
+   - Variables: every `NEXT_PUBLIC_*` value from `.env.example`
+6. Push to `main`. The workflow builds, pushes and deploys. Caddy fetches the HTTPS certificate on first start.
+
+### Day to day
+
+- Deploy: push to `main` (or run the workflow manually).
+- Logs: `ssh deploy@<ip> 'cd /opt/nri360 && docker compose logs -f --tail=100'`
+- See new intakes: open a tunnel `ssh -L 8000:127.0.0.1:8000 deploy@<ip>`, then
+  `curl -H "X-API-Key: <ADMIN_API_KEY>" http://localhost:8000/v1/admin/intakes`
+- Mark one contacted: `curl -X PATCH -H "X-API-Key: <key>" -H "Content-Type: application/json" -d '{"status":"contacted"}' http://localhost:8000/v1/admin/intakes/<id>`
+- Roll back: set `IMAGE=ghcr.io/<owner>/nri360-site:<older-sha>` in `/opt/nri360/.env`, then `docker compose up -d`.
+- Turn on Linode Backups for the server, and add an uptime check (Better Stack or UptimeRobot).
+
+`NEXT_PUBLIC_*` values are baked in at build time, so changing them means a new build (push or rerun the workflow). Server-only values in `/opt/nri360/.env` apply after `docker compose up -d`.
+
+## Next steps (Phase 1 to 2)
+
+- Fill placeholders and have an attorney review `lib/legal.ts` and all immigration, investment and tax wording.
+- Connect `INTAKE_WEBHOOK_URL` to HubSpot and create the Stripe Payment Links.
+- Swap `lib/*.ts` for a CMS (Sanity or Payload) when non-developers need to edit.
+- Add the blog and lead magnets under `/resources`.

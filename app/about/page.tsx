@@ -1,0 +1,82 @@
+import type { Metadata } from "next";
+import { CtaBand, PageHero, SectionHead } from "@/components/ui";
+import { partners, values } from "@/lib/content";
+
+export const metadata: Metadata = {
+  title: "About",
+  description: "NRI360 was built by an NRI, for NRIs: one plan for career, money, property and status across the US and India.",
+  alternates: { canonical: "/about" },
+};
+
+export default function About() {
+  return (
+    <>
+      <PageHero eyebrow="About us" title="Built by an NRI, for NRIs" />
+      <section className="py-16">
+        <div className="wrap grid gap-12 md:grid-cols-[1.15fr_.85fr]">
+          <div className="space-y-4 text-muted">
+            <p>
+              Life as an Indian in America runs on two clocks. Your visa sets which jobs you can take. Your job sets what you can save.
+              Your family and property back home need attention from 8,000 miles away. Usually each of these is handled by a different
+              person who never talks to the others.
+            </p>
+            <p>
+              NRI360 brings those pieces into one plan. We coordinate your career, education, money, property in India and visibility,
+              and we work with licensed professionals for the parts that need them: immigration attorneys for legal advice and filings,
+              a registered investment adviser for investment advice, CPAs for tax, and a RERA-registered partner for property.
+            </p>
+            <p>[Add your own story here: how you came to the US, what you saw friends and family struggle with, and why you started NRI360.]</p>
+          </div>
+          <aside className="card space-y-4">
+            <div className="flex items-center gap-4">
+              <div aria-hidden="true" className="grid h-16 w-16 place-items-center rounded-full bg-navy font-display text-xl font-bold text-white">KD</div>
+              <div>
+                <h2 className="text-lg font-semibold">Kiran Dasari, PhD</h2>
+                <p className="text-sm font-semibold text-saffron-ink">Founder</p>
+              </div>
+            </div>
+            <p className="text-sm text-muted">
+              Kiran is an AI architect and agentic AI engineer with about seven years of experience building production AI and machine
+              learning systems. He holds a PhD in Chemical Physics.
+            </p>
+            <p className="text-sm text-muted">
+              He leads NRI360&apos;s career orchestration, training and EB-1A Profile Orchestration programs, drawing on his own experience
+              in research and in US technology.
+            </p>
+            <div className="flex flex-wrap gap-1.5">
+              <span className="chip">PhD, Chemical Physics</span><span className="chip">AI architect</span><span className="chip">Dallas, TX</span>
+            </div>
+            <p className="text-xs text-muted">[Replace the KD circle with a professional photo.]</p>
+          </aside>
+        </div>
+      </section>
+      <section className="border-y border-line bg-panel py-16">
+        <div className="wrap">
+          <SectionHead eyebrow="Values" title="How we work" />
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {values.map((v) => (
+              <div key={v.title} className="space-y-2 border-t-2 border-saffron pt-4">
+                <h3 className="text-lg font-semibold">{v.title}</h3>
+                <p className="text-sm text-muted">{v.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="py-16">
+        <div className="wrap">
+          <SectionHead eyebrow="Partner network" title="Licensed where it matters" />
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {partners.map((p) => (
+              <li key={p.area} className="card">
+                <p className="font-semibold">{p.area}</p>
+                <p className="mt-1 text-sm text-muted">{p.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <CtaBand />
+    </>
+  );
+}

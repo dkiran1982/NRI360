@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #1b2a4a;
+  --color-navy-deep: #13203a;
+  --color-navy-soft: #24365c;
+  --color-saffron: #f28c28;
+  --color-saffron-soft: #f5a04a;
+  --color-saffron-ink: #a3550f;
+  --color-paper: #faf8f4;
+  --color-panel: #ffffff;
+  --color-ink: #0e1b33;
+  --color-muted: #566176;
+  --color-line: #e4dfd5;
+  --color-mist: #c4cfdd;
+
+  --font-display: "Poppins", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-paper text-ink font-sans antialiased; }
+  h1, h2, h3, h4 { @apply font-display tracking-tight; text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--color-saffron); outline-offset: 3px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.14em] text-saffron-ink; }
+  .chip { @apply inline-block rounded bg-navy/5 px-2 py-0.5 text-xs font-medium text-navy; }
+  .card { @apply rounded-2xl border border-line bg-panel p-6; }
+  .prose-nri p + p { @apply mt-4; }
+  .prose-nri h2 { @apply mt-10 mb-3 text-2xl font-semibold; }
+  .prose-nri ul { @apply mt-3 list-disc space-y-1 pl-5; }
+}

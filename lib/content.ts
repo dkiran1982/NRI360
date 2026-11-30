@@ -1,0 +1,202 @@
+export type Audience = {
+  slug: string;
+  name: string;
+  summary: string;
+  intro: string;
+  challenges: string[];
+  services: string[];
+};
+
+export const audiences: Audience[] = [
+  {
+    slug: "f1-students",
+    name: "F-1 students and OPT",
+    summary: "From admission to your first US job, with a plan for skills, search and timing.",
+    intro:
+      "Your student years go fast. The choices you make about programs, skills and your first job shape everything that follows. We help you plan them together.",
+    challenges: [
+      "Choosing programs and funding for a master's or PhD",
+      "Building skills and real projects employers notice",
+      "Finding employers that sponsor",
+      "Timing your job search around OPT and STEM OPT, with your attorney",
+    ],
+    services: ["admissions", "training-and-job-search", "career-orchestration", "immigration-coordination"],
+  },
+  {
+    slug: "h1b-professionals",
+    name: "H-1B professionals",
+    summary: "Grow your career, protect your status and build wealth in two countries.",
+    intro:
+      "On H-1B, every career move touches your status and your green card process. We plan your career, your money and your EB-1A profile together, with attorneys handling the legal side.",
+    challenges: [
+      "Planning job switches and promotions without risking your status",
+      "Building an EB-1A or NIW profile while working full time",
+      "Investing across the US and India",
+      "Preparing for layoffs and the grace period",
+    ],
+    services: [
+      "career-orchestration",
+      "eb1a-profile-orchestration",
+      "wealth-management",
+      "immigration-coordination",
+    ],
+  },
+  {
+    slug: "h4-spouses",
+    name: "H-4 spouses",
+    summary: "Restart or grow your own career, with skills, a plan and support.",
+    intro:
+      "Many H-4 spouses put careers on hold. We help you rebuild with training, real projects and a job search, coordinated with your attorney on work authorization.",
+    challenges: [
+      "Restarting a career after a gap",
+      "Learning in-demand skills with real projects",
+      "Work authorization timing, with your attorney",
+      "Building a personal brand and network",
+    ],
+    services: ["training-and-job-search", "career-orchestration", "pr-and-digital-marketing", "immigration-coordination"],
+  },
+  {
+    slug: "property-owners",
+    name: "Families with property in India",
+    summary: "Your flat, house or plot in India, managed and protected while you live in the US.",
+    intro:
+      "Property back home needs tenants, repairs, taxes and paperwork. We manage it through a RERA-registered partner and handle the money side with you.",
+    challenges: [
+      "Finding and managing reliable tenants",
+      "Repairs, inspections and property tax from abroad",
+      "Selling, repatriating proceeds and tax",
+      "Inheritance and succession paperwork",
+    ],
+    services: ["property-in-india", "financial-advocacy", "financial-management", "wealth-management"],
+  },
+  {
+    slug: "returning-to-india",
+    name: "Returning to India",
+    summary: "Plan the move home: status, accounts, savings, career and timing.",
+    intro:
+      "Moving back is a project with tax, money and career pieces. We plan the timing with you and our partners so the move goes smoothly.",
+    challenges: [
+      "Residential status (RNOR) and tax timing, with our CPA partner",
+      "Converting accounts and moving retirement savings",
+      "Selling or keeping US assets",
+      "Finding the right role in India",
+    ],
+    services: ["wealth-management", "financial-management", "career-orchestration", "property-in-india"],
+  },
+];
+
+export const getAudience = (slug: string) => audiences.find((a) => a.slug === slug);
+
+export type Plan = {
+  key: string;
+  name: string;
+  desc: string;
+  price: string;
+  unit: string;
+  items: string[];
+  fine?: string;
+  payUrl?: string;
+};
+
+export const plans: Plan[] = [
+  {
+    key: "consultation",
+    name: "Strategy consultation",
+    desc: "A focused call across your career, money and status.",
+    price: "[YOUR PRICE]",
+    unit: "per session",
+    items: ["60-minute video or phone call", "Review of your current situation", "Written next-step summary"],
+    payUrl: process.env.NEXT_PUBLIC_PAY_CONSULTATION,
+  },
+  {
+    key: "career",
+    name: "Career orchestration",
+    desc: "Your five-year career plan, with one person accountable for it.",
+    price: "[YOUR PRICE]",
+    unit: "per quarter",
+    items: ["Assessment and five-year roadmap", "Visa-aware job switch timing", "Coaching sessions and quarterly review"],
+    payUrl: process.env.NEXT_PUBLIC_PAY_CAREER,
+  },
+  {
+    key: "eb1a",
+    name: "EB-1A Profile Orchestration",
+    desc: "A structured program to build the evidence the category asks for.",
+    price: "[YOUR PRICE]",
+    unit: "per program",
+    items: ["Criteria gap assessment", "Publication, judging and speaking roadmap", "Monthly progress check-ins"],
+    fine: "Attorney and USCIS fees are separate and billed directly by the partner law firm.",
+    payUrl: process.env.NEXT_PUBLIC_PAY_EB1A,
+  },
+  {
+    key: "admissions",
+    name: "Admissions package",
+    desc: "Undergrad, master's or PhD admissions support for one cycle.",
+    price: "[YOUR PRICE]",
+    unit: "per cycle",
+    items: ["School shortlist and strategy", "Statement of purpose and resume review", "Interview preparation"],
+    payUrl: process.env.NEXT_PUBLIC_PAY_ADMISSIONS,
+  },
+  {
+    key: "property",
+    name: "Property care in India",
+    desc: "Ongoing management of one property through our RERA-registered partner.",
+    price: "[YOUR PRICE]",
+    unit: "per month",
+    items: ["Tenant management and rent collection", "Periodic inspections with photos", "Maintenance and property tax follow-up"],
+    payUrl: process.env.NEXT_PUBLIC_PAY_PROPERTY,
+  },
+  {
+    key: "advocacy",
+    name: "Financial advocacy",
+    desc: "We take one stuck money problem and follow it until it is closed.",
+    price: "[YOUR PRICE]",
+    unit: "per case",
+    items: ["Bank, KYC, transfer or claim issue", "Follow-up with banks and offices in India", "Status updates until resolved"],
+    fine: "Investment advice fees, if any, are billed by our registered adviser partner.",
+    payUrl: process.env.NEXT_PUBLIC_PAY_ADVOCACY,
+  },
+];
+
+export const generalFaqs = [
+  {
+    q: "Are you a law firm?",
+    a: "No. NRI360 provides coordination and organization. Legal advice and representation before USCIS come from licensed immigration attorneys we work with.",
+  },
+  {
+    q: "Can I use only one service?",
+    a: "Yes. Many clients start with one service, such as career orchestration or property management, and add others later.",
+  },
+  {
+    q: "Do you give investment advice?",
+    a: "Investment advice is provided by our registered investment adviser partner. NRI360 builds the two-country picture, coordinates the plan and handles financial advocacy. Tax filings are handled by a CPA or Enrolled Agent.",
+  },
+  {
+    q: "Do you help NRIs who plan to return to India?",
+    a: "Yes. We coordinate residential status (RNOR) timing, account conversion, moving retirement savings and the career side of your move, with our partners.",
+  },
+  {
+    q: "Is my information safe?",
+    a: "We collect only what each service needs, never ask for passwords or one-time codes, and share information only with partners you approve.",
+  },
+];
+
+export const steps = [
+  { title: "Consultation", text: "A conversation about your career, finances and status, and what you want the next five years to look like." },
+  { title: "Assessment", text: "We review your situation and identify risks, deadlines and opportunities across all three areas." },
+  { title: "Your 360 plan", text: "A written plan with steps, owners and dates. Legal, investment and tax items go to licensed professionals." },
+  { title: "Ongoing support", text: "Regular check-ins as rules, markets and your life change." },
+];
+
+export const values = [
+  { title: "One plan, not four vendors", text: "Career, money, property and status decisions affect each other, so we plan them together." },
+  { title: "Licensed where it matters", text: "Legal, investment, tax and property transactions go to licensed professionals. We never practice law." },
+  { title: "Honest about outcomes", text: "No visa, admission, job or return is ever guaranteed. We tell you where you stand and what it will take." },
+  { title: "Two countries by default", text: "Every plan accounts for your life in the US and your family, property and money in India." },
+];
+
+export const partners = [
+  { area: "Immigration", text: "[Partner law firm], licensed immigration attorneys" },
+  { area: "Investments", text: "[Partner], registered investment adviser" },
+  { area: "Tax", text: "[CPA or Enrolled Agent firm], US and India tax" },
+  { area: "Property in India", text: "[Partner firm], RERA-registered in [state]" },
+];

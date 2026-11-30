@@ -1,0 +1,398 @@
+export type Pillar = "career" | "money" | "status";
+
+export type Service = {
+  slug: string;
+  pillar: Pillar;
+  name: string;
+  summary: string;
+  intro: string;
+  includes: string[];
+  steps: { title: string; text: string }[];
+  tags: string[];
+  partnerNote?: string;
+  faqs: { q: string; a: string }[];
+  pricingKey?: string;
+};
+
+export const pillars: Record<Pillar, { label: string; title: string; text: string }> = {
+  career: {
+    label: "Career",
+    title: "Plan it, land it, grow it",
+    text: "A career strategy built around your skills, your visa and your long-term goals.",
+  },
+  money: {
+    label: "Money",
+    title: "Grow it and protect it in two countries",
+    text: "Investments, accounts, property and paperwork across the US and India.",
+  },
+  status: {
+    label: "Status",
+    title: "Stay, change, or move up",
+    text: "Visa and green card work, led by licensed immigration attorneys.",
+  },
+};
+
+export const services: Service[] = [
+  {
+    slug: "career-orchestration",
+    pillar: "career",
+    name: "Career orchestration",
+    summary:
+      "One owner for your whole career plan: where you are, where you want to be in five years, and every move in between.",
+    intro:
+      "Most professionals change jobs reactively. Career orchestration plans each move: which skills to build, when to switch, how to negotiate, and how every step fits your visa and your family's plans.",
+    includes: [
+      "Career assessment and a written five-year roadmap",
+      "Job switch and promotion timing, aligned with your visa",
+      "Market positioning: target roles, companies and compensation bands",
+      "Personal brand: LinkedIn, speaking, articles and community visibility",
+      "Offer comparison and negotiation support",
+      "Leadership and executive coaching",
+      "Quarterly reviews as your goals and the market change",
+    ],
+    steps: [
+      { title: "Assess", text: "Skills audit and a clear picture of where you stand against the roles you want." },
+      { title: "Roadmap", text: "A written five-year plan with milestones, owners and dates." },
+      { title: "Execute", text: "Upskilling, brand building, job moves and negotiations, timed around your status." },
+      { title: "Review", text: "Quarterly check-ins to adjust the plan as life and the market change." },
+    ],
+    tags: ["5-year roadmap", "Quarterly reviews"],
+    faqs: [
+      {
+        q: "What is career orchestration?",
+        a: "A long-term career plan with one person accountable for it. We assess where you are, set a five-year roadmap, time your job moves around your visa, build your skills and brand, and review progress with you every quarter.",
+      },
+      {
+        q: "Do you give immigration advice on job switches?",
+        a: "No. We plan the career side and coordinate timing with your immigration attorney, who advises on status and filings.",
+      },
+    ],
+    pricingKey: "career",
+  },
+  {
+    slug: "admissions",
+    pillar: "career",
+    name: "Higher education and admissions",
+    summary: "Guidance for undergraduate, master's and PhD admissions in the US.",
+    intro:
+      "Choosing programs, telling your story and finding funding are the hard parts of US admissions. We guide students and families through each one, from the first shortlist to the final decision.",
+    includes: [
+      "School shortlist and admission strategy",
+      "Statement of purpose and resume review",
+      "PhD advisor outreach and research fit",
+      "Assistantship and scholarship search",
+      "Interview preparation",
+    ],
+    steps: [
+      { title: "Profile", text: "Academic record, goals, budget and target intake." },
+      { title: "Shortlist", text: "Reach, match and safer programs with clear reasons for each." },
+      { title: "Applications", text: "Statements, resumes and recommendation planning." },
+      { title: "Decision", text: "Comparing offers, funding and next steps." },
+    ],
+    tags: ["Undergrad", "MS", "PhD"],
+    partnerNote: "Student visa questions are referred to a licensed immigration attorney.",
+    faqs: [
+      {
+        q: "Do you guarantee admission?",
+        a: "No. No admission is ever guaranteed. We help you build the strongest application you can and choose programs that fit.",
+      },
+      {
+        q: "Do you help with PhD applications specifically?",
+        a: "Yes. PhD support includes research fit, advisor outreach and funding through assistantships and scholarships.",
+      },
+    ],
+    pricingKey: "admissions",
+  },
+  {
+    slug: "training-and-job-search",
+    pillar: "career",
+    name: "Training and job search",
+    summary:
+      "Build the skills employers are hiring for, prove them with real projects, then run a search focused on employers that sponsor.",
+    intro:
+      "Skills and search work best together. We train you in the technologies employers are hiring for, help you build real projects for your portfolio, then run a focused search with materials written for US hiring managers.",
+    includes: [
+      "Project-based training: cloud, data engineering, AI, GenAI and agentic AI",
+      "Real projects for your portfolio and certification prep",
+      "Resume and LinkedIn rewrite for US hiring managers",
+      "Sponsor-friendly employer targeting",
+      "Mock interviews, technical and behavioral",
+      "Offer review and salary negotiation",
+    ],
+    steps: [
+      { title: "Skill plan", text: "Pick the role and the skills that close the gap." },
+      { title: "Build", text: "Live cohorts or 1:1 mentoring with real projects." },
+      { title: "Position", text: "Resume, LinkedIn and portfolio that show the work." },
+      { title: "Search", text: "Targeted applications, interviews and offers." },
+    ],
+    tags: ["Live cohorts", "1:1 mentoring", "Real projects"],
+    partnerNote:
+      "Projects are real training work and are always presented as training. We never provide employment letters or act as an employer of record.",
+    faqs: [
+      {
+        q: "What does real project experience mean?",
+        a: "You build working projects as part of training and can show them in your portfolio and interviews. They are presented as training projects, not as employment.",
+      },
+      {
+        q: "Do you place candidates with employers?",
+        a: "We are not a staffing agency. We prepare you and run a focused search alongside you.",
+      },
+    ],
+  },
+  {
+    slug: "pr-and-digital-marketing",
+    pillar: "career",
+    name: "PR and digital marketing",
+    summary: "Visibility for professionals and small businesses, in the Indian community and beyond.",
+    intro:
+      "Good work deserves to be seen. We help professionals and small businesses build a public presence through media, speaking and digital channels.",
+    includes: [
+      "Media outreach and press features",
+      "Speaking and podcast placement",
+      "Social media and content strategy",
+      "Website, SEO and digital campaigns",
+    ],
+    steps: [
+      { title: "Story", text: "What you do, who should know, and why it matters." },
+      { title: "Channels", text: "The media, events and platforms that reach that audience." },
+      { title: "Launch", text: "Pitches, content and campaigns." },
+      { title: "Measure", text: "Coverage, reach and leads, reviewed monthly." },
+    ],
+    tags: ["Earned media", "Digital"],
+    faqs: [
+      {
+        q: "Can PR help my EB-1A case?",
+        a: "We do not sell media coverage as immigration evidence. Paid placements carry little weight with USCIS. We focus on genuine visibility for your work.",
+      },
+      {
+        q: "Do you work with small businesses?",
+        a: "Yes. We support local businesses and professionals with PR and digital marketing.",
+      },
+    ],
+  },
+  {
+    slug: "wealth-management",
+    pillar: "money",
+    name: "Wealth management",
+    summary:
+      "A two-country wealth plan that accounts for the chance you move back, with investment advice from our registered adviser partner.",
+    intro:
+      "Your money lives in two systems with different accounts, taxes and rules. We bring it into one view and build the plan with our registered investment adviser partner, who provides the investment advice.",
+    includes: [
+      "Goal-based financial plan across the US and India",
+      "Portfolio review: 401(k), IRA, mutual funds and NPS, with our adviser partner",
+      "Retirement and return-to-India planning",
+      "Insurance and estate planning review",
+      "PFIC-aware planning for Indian mutual funds",
+    ],
+    steps: [
+      { title: "Picture", text: "One balance sheet of US and India assets, accounts and obligations." },
+      { title: "Goals", text: "Home, education, retirement and a possible return to India." },
+      { title: "Plan", text: "Investment advice from our registered investment adviser partner." },
+      { title: "Review", text: "Regular reviews as rules and your life change." },
+    ],
+    tags: ["PFIC", "FEMA", "RNOR"],
+    partnerNote:
+      "Investment advice is provided by [Partner], a registered investment adviser. NRI360 coordinates the plan and is not a registered investment adviser.",
+    faqs: [
+      {
+        q: "Do you give investment advice?",
+        a: "Investment advice is provided by our registered investment adviser partner. NRI360 builds the two-country picture and coordinates the plan.",
+      },
+      {
+        q: "Can you help if I plan to return to India?",
+        a: "Yes. We coordinate residential status (RNOR) timing, account conversion and moving savings, with our adviser and CPA partners.",
+      },
+    ],
+  },
+  {
+    slug: "financial-advocacy",
+    pillar: "money",
+    name: "Financial advocacy",
+    summary:
+      "We take on the money problems that are hard to solve from abroad, and stay with them until they are resolved.",
+    intro:
+      "Frozen accounts, stuck transfers and unpaid claims are hard to fix from 8,000 miles away. We take the case, follow up with banks, insurers and offices in India, and keep you updated until it is closed.",
+    includes: [
+      "Indian bank, KYC and frozen account issues",
+      "Stuck transfers, refunds and repatriation",
+      "Insurance claims and maturity payouts",
+      "Inheritance, nominee and succession paperwork",
+      "Tax notices, coordinated with our CPA partner",
+    ],
+    steps: [
+      { title: "Open", text: "You tell us the problem and share the documents it needs." },
+      { title: "Plan", text: "We identify who to contact and what each side needs." },
+      { title: "Follow up", text: "Calls, letters and visits until the issue moves." },
+      { title: "Close", text: "Resolution confirmed and documented for you." },
+    ],
+    tags: ["KYC", "Succession", "Claims"],
+    partnerNote: "Legal disputes are referred to a licensed lawyer, and tax matters to our CPA partner.",
+    faqs: [
+      {
+        q: "What does financial advocacy cover?",
+        a: "Problems that are hard to fix from abroad: frozen or KYC-blocked accounts, stuck transfers and refunds, insurance claims, nominee and succession paperwork, and following up with Indian banks and offices until the issue is closed.",
+      },
+      {
+        q: "Do you need my bank passwords?",
+        a: "Never. We will never ask for passwords or one-time codes. We work with documents and authorizations you provide.",
+      },
+    ],
+    pricingKey: "advocacy",
+  },
+  {
+    slug: "financial-management",
+    pillar: "money",
+    name: "Financial management",
+    summary: "The day-to-day money work: accounts, transfers, compliance and budgets.",
+    intro:
+      "Keeping two countries' accounts in order takes steady work. We help you set up the right accounts, plan transfers and stay on top of reporting, with tax filings handled by our CPA partner.",
+    includes: [
+      "NRE, NRO and FCNR account setup and conversion",
+      "Repatriation and remittance planning",
+      "FBAR and FATCA reporting coordination",
+      "DTAA coordination with our CPA partner",
+      "Household budgets across two countries",
+    ],
+    steps: [
+      { title: "Inventory", text: "Every account and obligation in one list." },
+      { title: "Set up", text: "The right accounts for your status and plans." },
+      { title: "Calendar", text: "Reporting and filing dates, with reminders." },
+      { title: "Maintain", text: "Ongoing support as your situation changes." },
+    ],
+    tags: ["FBAR", "Form 8938", "15CA/CB"],
+    partnerNote: "Tax filings and tax advice are provided by a CPA or Enrolled Agent partner.",
+    faqs: [
+      {
+        q: "Do you file my taxes?",
+        a: "No. Tax filings are handled by our CPA or Enrolled Agent partner. We gather what they need and keep the calendar.",
+      },
+      {
+        q: "Which Indian accounts should I have?",
+        a: "It depends on your status and plans. We walk you through NRE, NRO and FCNR options with our partners.",
+      },
+    ],
+  },
+  {
+    slug: "property-in-india",
+    pillar: "money",
+    name: "Property in India",
+    summary: "Rentals, purchases, sales and upkeep, handled through a RERA-registered partner on the ground.",
+    intro:
+      "Owning property in India while living in the US means tenants, repairs, taxes and paperwork you cannot handle in person. We manage it through a RERA-registered partner in your city and keep you updated with photos and reports.",
+    includes: [
+      "Tenant search, agreements and rent collection",
+      "Buying and selling support",
+      "Periodic inspections with photos",
+      "Maintenance and property tax follow-up",
+      "Power of attorney coordination",
+      "Open plots, flats, apartments and independent houses",
+    ],
+    steps: [
+      { title: "Onboard", text: "Property details, documents and your goals." },
+      { title: "Inspect", text: "A first visit and a condition report with photos." },
+      { title: "Manage", text: "Tenants, rent, maintenance and taxes." },
+      { title: "Report", text: "Regular updates and an annual summary." },
+    ],
+    tags: ["RERA", "POA"],
+    partnerNote: "Property transactions are handled through [Partner firm], RERA-registered in [state].",
+    faqs: [
+      {
+        q: "Which cities do you cover?",
+        a: "[Your cities, for example Hyderabad, Bengaluru and Vijayawada.] Coverage depends on our partner network.",
+      },
+      {
+        q: "Can you help me sell a property?",
+        a: "Yes. Sales are handled through our RERA-registered partner, with tax and repatriation coordinated with our CPA partner.",
+      },
+    ],
+    pricingKey: "property",
+  },
+  {
+    slug: "immigration-coordination",
+    pillar: "status",
+    name: "Immigration coordination",
+    summary:
+      "Our partner attorneys give the legal advice and handle filings. We keep your documents organized and your deadlines on track.",
+    intro:
+      "Visa changes affect your career and your money. Licensed immigration attorneys advise and file; NRI360 keeps everything around the case organized, so nothing slips.",
+    includes: [
+      "Referral to a licensed immigration attorney",
+      "Document gathering for attorney filings",
+      "Visa change and status maintenance coordination",
+      "Priority date and visa bulletin tracking",
+      "B1/B2 visitor visa coordination",
+      "Career and money planning around your case",
+    ],
+    steps: [
+      { title: "Intake", text: "Your situation, goals and timelines." },
+      { title: "Attorney", text: "A licensed immigration attorney advises on options and filings." },
+      { title: "Organize", text: "We gather documents and track deadlines with you." },
+      { title: "Plan around it", text: "Career and money decisions timed to your case." },
+    ],
+    tags: ["Attorney-led"],
+    partnerNote:
+      "All immigration legal advice and filings are handled by licensed immigration attorneys. NRI360 is not a law firm.",
+    faqs: [
+      {
+        q: "Are you a law firm?",
+        a: "No. NRI360 provides coordination and organization. Legal advice and representation before USCIS come from licensed immigration attorneys we work with.",
+      },
+      {
+        q: "Who do I pay for legal work?",
+        a: "Attorney and USCIS fees are paid directly to the law firm and the government, not to NRI360.",
+      },
+    ],
+  },
+  {
+    slug: "eb1a-profile-orchestration",
+    pillar: "status",
+    name: "EB-1A Profile Orchestration",
+    summary: "A multi-year plan to build the record the extraordinary ability category asks for.",
+    intro:
+      "EB-1A needs no employer sponsor and no labor certification. It does need evidence. We help you map your achievements to the ten criteria and build what is missing; your attorney decides when and how to file.",
+    includes: [
+      "Criteria gap assessment",
+      "Publication, judging and speaking roadmap",
+      "Recommendation letter planning",
+      "Evidence organization for your attorney",
+      "Monthly progress check-ins",
+    ],
+    steps: [
+      { title: "Map", text: "Your achievements against the ten regulatory criteria." },
+      { title: "Roadmap", text: "Publications, judging, speaking and recognition to build over 12 to 24 months." },
+      { title: "Build", text: "Monthly check-ins as the record grows." },
+      { title: "Hand off", text: "Organized evidence for your attorney, who prepares and files the petition." },
+    ],
+    tags: ["EB-1A", "EB-2 NIW", "O-1A"],
+    partnerNote:
+      "USCIS asks for evidence meeting at least three of the ten criteria (8 CFR 204.5(h)(3)), or a one-time major internationally recognized award, plus sustained acclaim. Your attorney prepares and files the petition.",
+    faqs: [
+      {
+        q: "How long does EB-1A Profile Orchestration take?",
+        a: "It depends on where you start. Some clients already have strong evidence and need it organized. Others need 12 to 24 months to build publications, judging experience or press coverage.",
+      },
+      {
+        q: "Do you file the petition?",
+        a: "No. Your immigration attorney prepares and files the petition. We help you build and organize the evidence.",
+      },
+    ],
+    pricingKey: "eb1a",
+  },
+];
+
+export const getService = (slug: string) => services.find((s) => s.slug === slug);
+export const servicesByPillar = (p: Pillar) => services.filter((s) => s.pillar === p);
+
+export const eb1aCriteria = [
+  ["Awards", "Nationally or internationally recognized prizes"],
+  ["Memberships", "Associations that require outstanding achievement"],
+  ["Published material", "Articles about you and your work"],
+  ["Judging", "Reviewing the work of others in your field"],
+  ["Original contributions", "Work of major significance to the field"],
+  ["Scholarly articles", "Authorship in journals or major media"],
+  ["Exhibitions", "Display of your work at artistic showcases"],
+  ["Leading or critical role", "For organizations with a distinguished reputation"],
+  ["High salary", "Pay well above others in the field"],
+  ["Commercial success", "In the performing arts"],
+] as const;

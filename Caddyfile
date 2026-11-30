@@ -1,0 +1,12 @@
+# Caddy gets and renews HTTPS certificates automatically.
+# Point your domain's A record (and www) at the Linode IP before starting.
+{$DOMAIN}, www.{$DOMAIN} {
+	encode zstd gzip
+	@www host www.{$DOMAIN}
+	redir @www https://{$DOMAIN}{uri} permanent
+	reverse_proxy web:3000
+	log {
+		output stdout
+		format console
+	}
+}
