@@ -21,5 +21,6 @@ export const nav = [
   { href: "/who-we-help", label: "Who we help" },
   { href: "/pricing", label: "Pricing" },
   { href: "/resources", label: "Resources" },
+  { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
 ];

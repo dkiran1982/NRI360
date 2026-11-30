@@ -1,0 +1,201 @@
+from .conftest import INTERNAL
+import pytest
+
+
+async def add_account(session_factory, username, display_name, role):
+    from app.admin_auth import hash_password
+    from app.models import AdminUser
+
+    async with session_factory() as session:
+        account = AdminUser(
+            username=username,
+            display_name=display_name,
+            password_hash=hash_password("test-password-123"),
+            role=role,
+        )
+        session.add(account)
+        await session.commit()
+        await session.refresh(account)
+        return account.id
+
+
+async def login(client, username, password="test-password-123"):
+    response = await client.post(
+        "/v1/admin/blog/auth/login",
+        headers=INTERNAL,
+        json={"username": username, "password": password},
+    )
+    assert response.status_code == 200, response.text
+    cookie = response.headers["set-cookie"].split(";", 1)[0]
+    return {**INTERNAL, "Cookie": cookie}, response.json()
+
+
+async def test_named_admins_create_posts_and_super_admin_manages_accounts(client):
+    from app.db import SessionLocal
+
+    super_id = await add_account(SessionLocal, "owner", "Site Owner", "super_admin")
+    super_headers, super_profile = await login(client, "OWNER")
+    assert super_profile["id"] == str(super_id)
+    assert super_profile["role"] == "super_admin"
+    assert "password_hash" not in super_profile
+
+    created_account = await client.post(
+        "/v1/admin/blog/accounts",
+        headers=super_headers,
+        json={
+            "username": "writer",
+            "display_name": "Blog Writer",
+            "password": "new-writer-password-123",
+        },
+    )
+    assert created_account.status_code == 201, created_account.text
+    writer = created_account.json()
+    assert writer["role"] == "admin"
+    assert "password_hash" not in writer
+
+    writer_headers, _ = await login(client, "writer", "new-writer-password-123")
+    denied = await client.get("/v1/admin/blog/accounts", headers=writer_headers)
+    assert denied.status_code == 403
+
+    post_response = await client.post(
+        "/v1/admin/blog/posts",
+        headers=writer_headers,
+        json={
+            "title": "NRI planning update",
+            "excerpt": "A useful update",
+            "body": "First paragraph.\n\nSecond paragraph.",
+            "published": False,
+        },
+    )
+    assert post_response.status_code == 201, post_response.text
+    post = post_response.json()
+    assert post["author"] == "Blog Writer"
+    assert post["slug"].startswith("nri-planning-update-")
+    assert (await client.get("/v1/blog/posts", headers=INTERNAL)).json() == []
+
+    published = await client.patch(
+        f"/v1/admin/blog/posts/{post['id']}",
+        headers=writer_headers,
+        json={"published": True},
+    )
+    assert published.status_code == 200 and published.json()["published"] is True
+    comment_response = await client.post(
+        f"/v1/blog/posts/{post['slug']}/comments",
+        headers=INTERNAL,
+        json={"name": "Reader One", "body": "Thanks for sharing this."},
+    )
+    assert comment_response.status_code == 201
+    comment = comment_response.json()
+    assert comment["status"] == "pending"
+    article = await client.get(f"/v1/blog/posts/{post['slug']}", headers=INTERNAL)
+    assert article.status_code == 200 and article.json()["comments"] == []
+
+    pending = await client.get("/v1/admin/blog/comments?status=pending", headers=writer_headers)
+    assert len(pending.json()) == 1
+    approved = await client.patch(
+        f"/v1/admin/blog/comments/{comment['id']}",
+        headers=writer_headers,
+        json={"status": "approved"},
+    )
+    assert approved.status_code == 200
+    article = await client.get(f"/v1/blog/posts/{post['slug']}", headers=INTERNAL)
+    assert article.json()["comments"][0]["body"] == "Thanks for sharing this."
+
+    edited = await client.patch(
+        f"/v1/admin/blog/accounts/{writer['id']}",
+        headers=super_headers,
+        json={"display_name": "News Editor", "password": "updated-writer-password-456"},
+    )
+    assert edited.status_code == 200
+    assert edited.json()["display_name"] == "News Editor"
+    assert (await client.get("/v1/admin/blog/posts", headers=writer_headers)).status_code == 401
+    new_writer_headers, _ = await login(client, "writer", "updated-writer-password-456")
+    assert (await client.get("/v1/admin/blog/posts", headers=new_writer_headers)).status_code == 200
+
+    deactivated = await client.patch(
+        f"/v1/admin/blog/accounts/{writer['id']}",
+        headers=super_headers,
+        json={"is_active": False},
+    )
+    assert deactivated.status_code == 200 and deactivated.json()["is_active"] is False
+    assert (await client.get("/v1/admin/blog/posts", headers=new_writer_headers)).status_code == 401
+    assert (await client.post(
+        "/v1/admin/blog/auth/login",
+        headers=INTERNAL,
+        json={"username": "writer", "password": "updated-writer-password-456"},
+    )).status_code == 401
+
+    assert (await client.delete(f"/v1/admin/blog/posts/{post['id']}", headers=super_headers)).status_code == 204
+    assert (await client.get(f"/v1/blog/posts/{post['slug']}", headers=INTERNAL)).status_code == 404
+
+
+async def test_admin_requires_named_account_and_preserves_a_super_admin(client):
+    from app.db import SessionLocal
+
+    super_id = await add_account(SessionLocal, "owner", "Site Owner", "super_admin")
+    regular_id = await add_account(SessionLocal, "writer", "Blog Writer", "admin")
+    assert (await client.get("/v1/admin/blog/posts", headers=INTERNAL)).status_code == 401
+    super_headers, _ = await login(client, "owner")
+
+    last_super_admin = await client.patch(
+        f"/v1/admin/blog/accounts/{super_id}",
+        headers=super_headers,
+        json={"is_active": False},
+    )
+    assert last_super_admin.status_code == 409
+    assert (await client.patch(
+        f"/v1/admin/blog/accounts/{regular_id}",
+        headers=super_headers,
+        json={"username": "owner"},
+    )).status_code == 409
+
+    duplicate = await client.post(
+        "/v1/admin/blog/accounts",
+        headers=super_headers,
+        json={
+            "username": "writer",
+            "display_name": "Duplicate",
+            "password": "valid-password-123",
+        },
+    )
+    assert duplicate.status_code == 409
+
+
+async def test_login_rejects_bad_credentials_and_requires_internal_token(client):
+    from app.db import SessionLocal
+
+    await add_account(SessionLocal, "owner", "Site Owner", "super_admin")
+    assert (await client.post(
+        "/v1/admin/blog/auth/login",
+        json={"username": "owner", "password": "wrong-password"},
+    )).status_code == 401
+    assert (await client.post(
+        "/v1/admin/blog/auth/login",
+        headers=INTERNAL,
+        json={"username": "missing", "password": "wrong-password"},
+    )).status_code == 401
+
+
+async def test_logout_revokes_browser_session(client):
+    from app.db import SessionLocal
+
+    await add_account(SessionLocal, "owner", "Site Owner", "super_admin")
+    headers, _ = await login(client, "owner")
+    assert (await client.get("/v1/admin/blog/auth/me", headers=headers)).status_code == 200
+    assert (await client.post("/v1/admin/blog/auth/logout", headers=headers)).status_code == 204
+    assert (await client.get("/v1/admin/blog/auth/me", headers=headers)).status_code == 401
+
+
+async def test_bootstrap_creates_only_the_first_super_admin(client, monkeypatch):
+    from app.bootstrap_admin import create_first_super_admin
+
+    prompts = iter(["Site Owner", "owner"])
+    passwords = iter(["bootstrap-password-123", "bootstrap-password-123"])
+    monkeypatch.setattr("builtins.input", lambda _: next(prompts))
+    monkeypatch.setattr("app.bootstrap_admin.getpass", lambda _: next(passwords))
+
+    await create_first_super_admin()
+    _, profile = await login(client, "owner", "bootstrap-password-123")
+    assert profile["role"] == "super_admin"
+    with pytest.raises(SystemExit, match="Admin accounts already exist"):
+        await create_first_super_admin()

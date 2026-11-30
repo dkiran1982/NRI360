@@ -27,10 +27,10 @@ async def require_internal_token(x_internal_token: str = Header(default="")) -> 
 
 
 async def require_admin(x_api_key: str = Header(default="")) -> None:
-    expected = get_settings().admin_api_key
-    if not expected:
+    expected_keys = [key.strip() for key in get_settings().admin_api_key.split(",") if key.strip()]
+    if not expected_keys:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Not found")
-    if not hmac.compare_digest(x_api_key, expected):
+    if not any(hmac.compare_digest(x_api_key, key) for key in expected_keys):
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Unauthorized")
 
 

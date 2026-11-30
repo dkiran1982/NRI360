@@ -11,7 +11,7 @@ class Settings(BaseSettings):
 
     # Shared secret: only the Next.js server may call /v1/intake. Empty disables the check (local dev only).
     internal_token: str = ""
-    # Key for the admin endpoints (X-API-Key header). Empty disables admin endpoints.
+    # Optional key for the legacy intake-management API (X-API-Key header).
     admin_api_key: str = ""
     # Salt for hashing client IPs; raw IPs are never stored.
     ip_hash_salt: str = "change-me"

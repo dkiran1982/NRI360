@@ -9,6 +9,8 @@ visitor -> Caddy (HTTPS) -> Next.js web -> FastAPI api -> Postgres
 
 The website's `/api/intake` validates the form, then forwards it to the API with a shared `INTERNAL_TOKEN`. The API is never exposed to the internet.
 
+The blog uses the same private API. Readers can submit comments, which remain pending until an administrator approves them. Blog admins sign in at `/admin/blog` with named accounts. After the first deployment and database migration, create the initial super admin once with `docker compose exec api python -m app.bootstrap_admin`; the dashboard lets the super admin create, edit, deactivate and reset admin accounts. Passwords are hashed and no default credentials are shipped. `ADMIN_API_KEY` remains only for the legacy intake-management API.
+
 ## Pages
 
 | Route | Page |
@@ -19,6 +21,8 @@ The website's `/api/intake` validates the form, then forwards it to the API with
 | `/pricing` | Packages with Stripe Payment Links |
 | `/about` | Story, founder, values, partners |
 | `/resources` | Guides and checklists (coming soon) |
+| `/blog` and `/blog/[slug]` | Articles, news and reader comments |
+| `/admin/blog` | Admin blog editor and comment moderation |
 | `/contact` | Client intake form (`?service=` and `?plan=` preselect) |
 | `/legal/[slug]` | Privacy, terms, refunds, cookies, disclaimer (drafts for attorney review) |
 
