@@ -18,11 +18,11 @@ export default function Pricing() {
         text="Start with a consultation or go straight to a package. Payments run on a secure hosted checkout page; NRI360 never sees or stores your card details."
       />
       <section className="py-16">
-        <div className="wrap grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div id="packages" className="wrap grid scroll-mt-24 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {plans.map((p) => {
             const live = p.payUrl?.startsWith("https://");
             return (
-              <article key={p.key} className="card flex flex-col gap-4">
+              <article id={`plan-${p.key}`} key={p.key} className="card flex scroll-mt-24 flex-col gap-4">
                 <h2 className="text-lg font-semibold">{p.name}</h2>
                 <p className="text-sm text-muted">{p.desc}</p>
                 <p className="font-display text-3xl font-bold">{p.price} <span className="text-sm font-normal text-muted">{p.unit}</span></p>

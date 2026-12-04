@@ -157,6 +157,13 @@ export const plans: Plan[] = [
   },
 ];
 
+export const resourceGuides = [
+  { slug: "eb1a-evidence-checklist", title: "EB-1A evidence checklist", text: "A plain-language inventory of the ten criteria and the evidence that supports each." },
+  { slug: "nri-property-rental-checklist", title: "NRI property rental checklist", text: "Tenants, agreements, rent collection and tax for property in India." },
+  { slug: "returning-to-india-timing-guide", title: "Returning to India: the timing guide", text: "RNOR, accounts and savings, with what to ask your CPA." },
+  { slug: "h1b-layoff-career-checklist", title: "Layoff on H-1B: the career checklist", text: "Your job search plan during the grace period. Status questions go to your attorney." },
+];
+
 export const generalFaqs = [
   {
     q: "Are you a law firm?",

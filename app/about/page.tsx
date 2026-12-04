@@ -12,7 +12,7 @@ export default function About() {
   return (
     <>
       <PageHero eyebrow="About us" title="Built by an NRI, for NRIs" />
-      <section className="py-16">
+      <section id="our-story" className="scroll-mt-24 py-16">
         <div className="wrap grid gap-12 md:grid-cols-[1.15fr_.85fr]">
           <div className="space-y-4 text-muted">
             <p>
@@ -27,7 +27,7 @@ export default function About() {
             </p>
             <p>[Add your own story here: how you came to the US, what you saw friends and family struggle with, and why you started NRI360.]</p>
           </div>
-          <aside className="card space-y-4">
+          <aside id="founder" className="card scroll-mt-24 space-y-4">
             <div className="flex items-center gap-4">
               <div aria-hidden="true" className="grid h-16 w-16 place-items-center rounded-full bg-navy font-display text-xl font-bold text-white">KD</div>
               <div>
@@ -50,7 +50,7 @@ export default function About() {
           </aside>
         </div>
       </section>
-      <section className="border-y border-line bg-panel py-16">
+      <section id="values" className="scroll-mt-24 border-y border-line bg-panel py-16">
         <div className="wrap">
           <SectionHead eyebrow="Values" title="How we work" />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -63,7 +63,7 @@ export default function About() {
           </div>
         </div>
       </section>
-      <section className="py-16">
+      <section id="partners" className="scroll-mt-24 py-16">
         <div className="wrap">
           <SectionHead eyebrow="Partner network" title="Licensed where it matters" />
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
