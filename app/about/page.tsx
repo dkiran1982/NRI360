@@ -31,8 +31,8 @@ export default function About() {
             <div className="flex items-center gap-4">
               <div aria-hidden="true" className="grid h-16 w-16 place-items-center rounded-full bg-navy font-display text-xl font-bold text-white">KD</div>
               <div>
-                <h2 className="text-lg font-semibold">Kiran Dasari, PhD</h2>
-                <p className="text-sm font-semibold text-saffron-ink">Founder</p>
+                <h2 className="text-lg font-semibold">Dr. Kiran Dasari, Ph.D.</h2>
+                <p className="text-sm font-semibold text-saffron-ink">Founder &amp; President</p>
               </div>
             </div>
             <p className="text-sm text-muted">
