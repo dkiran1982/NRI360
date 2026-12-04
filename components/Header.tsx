@@ -14,6 +14,7 @@ const pillarOrder: Pillar[] = ["career", "education", "wealth-property", "immigr
 const aboutSections = [
   { title: "Our story", href: "/about#our-story" },
   { title: "Meet the founder", href: "/about#founder" },
+  { title: "Meet our leadership", href: "/about#leadership" },
   { title: "Our values", href: "/about#values" },
   { title: "Partner network", href: "/about#partners" },
 ];

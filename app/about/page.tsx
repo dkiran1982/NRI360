@@ -50,6 +50,45 @@ export default function About() {
           </aside>
         </div>
       </section>
+      <section id="leadership" className="scroll-mt-24 border-y border-line bg-panel py-16">
+        <div className="wrap">
+          <SectionHead eyebrow="Leadership" title="Meet our vice presidents" />
+          <div className="grid gap-6 md:grid-cols-2">
+            <article className="card space-y-4">
+              <div className="flex items-center gap-4">
+                <div aria-hidden="true" className="grid h-16 w-16 place-items-center rounded-full bg-navy font-display text-xl font-bold text-white">RB</div>
+                <div>
+                  <h3 className="text-lg font-semibold">Mr. Raj Kumar Bandi</h3>
+                  <p className="text-sm font-semibold text-saffron-ink">Vice President</p>
+                </div>
+              </div>
+              <p className="text-sm text-muted">
+                Raj has more than five years of experience in study-abroad consulting and has helped students gain admission to
+                prestigious universities around the world.
+              </p>
+              <p className="text-sm text-muted">
+                He leads NRI360&apos;s Higher Education and Admissions wing.
+              </p>
+            </article>
+            <article className="card space-y-4">
+              <div className="flex items-center gap-4">
+                <div aria-hidden="true" className="grid h-16 w-16 place-items-center rounded-full bg-navy font-display text-xl font-bold text-white">AK</div>
+                <div>
+                  <h3 className="text-lg font-semibold">Mr. Avinash Kompally</h3>
+                  <p className="text-sm font-semibold text-saffron-ink">Vice President</p>
+                </div>
+              </div>
+              <p className="text-sm text-muted">
+                Avi has more than five years of experience in property management and digital marketing in India. His interests
+                include real estate, property management, and branding.
+              </p>
+              <p className="text-sm text-muted">
+                He leads NRI360&apos;s Property Management wing.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
       <section id="values" className="scroll-mt-24 border-y border-line bg-panel py-16">
         <div className="wrap">
           <SectionHead eyebrow="Values" title="How we work" />
