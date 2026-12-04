@@ -2,25 +2,25 @@ import { z } from "zod";
 
 export const serviceGroups: { group: string; options: { value: string; label: string; more?: "eb1a" | "admissions" | "property" }[] }[] = [
   {
-    group: "Career and education",
+    group: "Career Orchestration & Professional Growth",
     options: [
       { value: "career-orchestration", label: "Career orchestration" },
-      { value: "admissions", label: "Admissions guidance: undergrad, grad, PhD", more: "admissions" },
       { value: "training-and-job-search", label: "Training and job search" },
       { value: "pr-and-digital-marketing", label: "PR and digital marketing" },
     ],
   },
   {
-    group: "Wealth and finance",
+    group: "Education & Admissions",
+    options: [
+      { value: "admissions", label: "Undergraduate, master's, and PhD admissions", more: "admissions" },
+    ],
+  },
+  {
+    group: "Wealth & Property Services",
     options: [
       { value: "wealth-management", label: "Wealth management (registered adviser partner)" },
       { value: "financial-advocacy", label: "Financial advocacy" },
       { value: "financial-management", label: "NRI accounts and tax coordination (CPA partner)" },
-    ],
-  },
-  {
-    group: "Property in India",
-    options: [
       { value: "property-rental", label: "Rental management", more: "property" },
       { value: "property-buy", label: "Buying a property", more: "property" },
       { value: "property-sell", label: "Selling a property", more: "property" },
@@ -28,7 +28,7 @@ export const serviceGroups: { group: string; options: { value: string; label: st
     ],
   },
   {
-    group: "Status and immigration",
+    group: "Immigration & Global Mobility",
     options: [
       { value: "immigration-coordination", label: "Immigration coordination (attorney-led)" },
       { value: "visitor-visa", label: "B1/B2 visitor visa coordination (attorney-led)" },

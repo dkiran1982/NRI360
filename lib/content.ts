@@ -181,14 +181,14 @@ export const generalFaqs = [
 ];
 
 export const steps = [
-  { title: "Consultation", text: "A conversation about your career, finances and status, and what you want the next five years to look like." },
-  { title: "Assessment", text: "We review your situation and identify risks, deadlines and opportunities across all three areas." },
+  { title: "Consultation", text: "A conversation about your career, education, wealth, property and immigration goals, and what you want the next five years to look like." },
+  { title: "Assessment", text: "We review your situation and identify risks, deadlines and opportunities across all four verticals." },
   { title: "Your 360 plan", text: "A written plan with steps, owners and dates. Legal, investment and tax items go to licensed professionals." },
   { title: "Ongoing support", text: "Regular check-ins as rules, markets and your life change." },
 ];
 
 export const values = [
-  { title: "One plan, not four vendors", text: "Career, money, property and status decisions affect each other, so we plan them together." },
+  { title: "One plan, not four vendors", text: "Career, education, wealth, property and immigration decisions affect each other, so we plan them together." },
   { title: "Licensed where it matters", text: "Legal, investment, tax and property transactions go to licensed professionals. We never practice law." },
   { title: "Honest about outcomes", text: "No visa, admission, job or return is ever guaranteed. We tell you where you stand and what it will take." },
   { title: "Two countries by default", text: "Every plan accounts for your life in the US and your family, property and money in India." },

@@ -4,16 +4,16 @@ import { pillars, servicesByPillar, type Pillar } from "@/lib/services";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Career orchestration, wealth management, financial advocacy, property in India, admissions, PR and attorney-led immigration coordination.",
+  description: "Explore NRI360's four verticals: career growth, education and admissions, wealth and property services, and immigration coordination.",
   alternates: { canonical: "/services" },
 };
 
-const order: Pillar[] = ["career", "money", "status"];
+const order: Pillar[] = ["career", "education", "wealth-property", "immigration"];
 
 export default function ServicesPage() {
   return (
     <>
-      <PageHero eyebrow="Services" title="Ten services, one plan" text="Pick one service or combine them. Every plan accounts for your career, your money and your status together." />
+      <PageHero eyebrow="Services" title="Four verticals, one coordinated plan" text="Explore career growth, education, wealth and property services, and immigration coordination. Choose what you need now and combine services when it helps." />
       <div className="wrap space-y-16 py-16">
         {order.map((p) => (
           <section key={p} aria-labelledby={`pillar-${p}`}>

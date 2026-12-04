@@ -1,4 +1,4 @@
-export type Pillar = "career" | "money" | "status";
+export type Pillar = "career" | "education" | "wealth-property" | "immigration";
 
 export type Service = {
   slug: string;
@@ -16,19 +16,24 @@ export type Service = {
 
 export const pillars: Record<Pillar, { label: string; title: string; text: string }> = {
   career: {
-    label: "Career",
-    title: "Plan it, land it, grow it",
-    text: "A career strategy built around your skills, your visa and your long-term goals.",
+    label: "Career Orchestration & Professional Growth",
+    title: "Build a career with direction",
+    text: "Career strategy, practical training, focused job-search support and professional visibility to help you grow.",
   },
-  money: {
-    label: "Money",
-    title: "Grow it and protect it in two countries",
-    text: "Investments, accounts, property and paperwork across the US and India.",
+  education: {
+    label: "Education & Admissions",
+    title: "Choose your next academic step",
+    text: "Make informed choices about programs, applications, funding and your future studies in the US.",
   },
-  status: {
-    label: "Status",
-    title: "Stay, change, or move up",
-    text: "Visa and green card work, led by licensed immigration attorneys.",
+  "wealth-property": {
+    label: "Wealth & Property Services",
+    title: "Plan across two countries",
+    text: "Coordinate wealth planning, financial matters and property in India with the right professional partners.",
+  },
+  immigration: {
+    label: "Immigration & Global Mobility",
+    title: "Navigate your next move",
+    text: "Coordinate immigration matters and long-term profile building with licensed attorney partners.",
   },
 };
 
@@ -71,7 +76,7 @@ export const services: Service[] = [
   },
   {
     slug: "admissions",
-    pillar: "career",
+    pillar: "education",
     name: "Higher education and admissions",
     summary: "Guidance for undergraduate, master's and PhD admissions in the US.",
     intro:
@@ -172,7 +177,7 @@ export const services: Service[] = [
   },
   {
     slug: "wealth-management",
-    pillar: "money",
+    pillar: "wealth-property",
     name: "Wealth management",
     summary:
       "A two-country wealth plan that accounts for the chance you move back, with investment advice from our registered adviser partner.",
@@ -207,7 +212,7 @@ export const services: Service[] = [
   },
   {
     slug: "financial-advocacy",
-    pillar: "money",
+    pillar: "wealth-property",
     name: "Financial advocacy",
     summary:
       "We take on the money problems that are hard to solve from abroad, and stay with them until they are resolved.",
@@ -242,7 +247,7 @@ export const services: Service[] = [
   },
   {
     slug: "financial-management",
-    pillar: "money",
+    pillar: "wealth-property",
     name: "Financial management",
     summary: "The day-to-day money work: accounts, transfers, compliance and budgets.",
     intro:
@@ -275,7 +280,7 @@ export const services: Service[] = [
   },
   {
     slug: "property-in-india",
-    pillar: "money",
+    pillar: "wealth-property",
     name: "Property in India",
     summary: "Rentals, purchases, sales and upkeep, handled through a RERA-registered partner on the ground.",
     intro:
@@ -310,7 +315,7 @@ export const services: Service[] = [
   },
   {
     slug: "immigration-coordination",
-    pillar: "status",
+    pillar: "immigration",
     name: "Immigration coordination",
     summary:
       "Our partner attorneys give the legal advice and handle filings. We keep your documents organized and your deadlines on track.",
@@ -346,7 +351,7 @@ export const services: Service[] = [
   },
   {
     slug: "eb1a-profile-orchestration",
-    pillar: "status",
+    pillar: "immigration",
     name: "EB-1A Profile Orchestration",
     summary: "A multi-year plan to build the record the extraordinary ability category asks for.",
     intro:

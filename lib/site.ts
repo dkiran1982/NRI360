@@ -1,9 +1,9 @@
 export const site = {
   name: "NRI360",
   tagline: "Your life across two countries, handled.",
-  headline: "Your career, your wealth and your status, planned as one.",
+  headline: "Your career, education, wealth and next move, planned as one.",
   description:
-    "Career orchestration, two-country wealth planning, financial advocacy, property care in India, admissions, PR and attorney-led immigration coordination for Indians in the US.",
+    "Career orchestration and professional growth, US education and admissions, wealth and property services, and attorney-led immigration coordination for Indians in the US.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
   phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "",
