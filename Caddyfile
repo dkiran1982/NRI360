@@ -1,6 +1,6 @@
 # Caddy gets and renews HTTPS certificates automatically.
-# Point your domain's A record (and www) at the Linode IP before starting.
-{$DOMAIN}, www.{$DOMAIN} {
+# Point the root, www, and four vertical subdomains at the Linode IP before starting.
+{$DOMAIN}, www.{$DOMAIN}, careerorch.{$DOMAIN}, edu.{$DOMAIN}, wealth.{$DOMAIN}, immi.{$DOMAIN} {
 	encode zstd gzip
 	@www host www.{$DOMAIN}
 	redir @www https://{$DOMAIN}{uri} permanent

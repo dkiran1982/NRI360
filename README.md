@@ -91,7 +91,7 @@ The project ships with a production Docker setup:
 ### One-time setup
 
 1. Create the Linode (Ubuntu 24.04) with your SSH key added.
-2. Point your domain's `A` records (`@` and `www`) to the Linode IP.
+2. Point your domain's `A` records (`@`, `www`, `careerorch`, `edu`, `wealth`, and `immi`) to the Linode IP. Caddy will provision HTTPS certificates for the root site and all four vertical subdomains. Set the GitHub Actions variable `NEXT_PUBLIC_SITE_URL` to `https://nri360.com` (the canonical root domain).
 3. Copy and run the setup script as root: `scp deploy/setup-server.sh root@<ip>:` then `ssh root@<ip> bash setup-server.sh`
 4. Copy the stack to the server:
    `scp docker-compose.yml Caddyfile deploy/backup-db.sh deploy@<ip>:/opt/nri360/`
@@ -101,6 +101,8 @@ The project ships with a production Docker setup:
    - Secrets: `LINODE_HOST` (IP), `LINODE_USER` (`deploy`), `LINODE_SSH_KEY` (private key for the deploy user), `GHCR_READ_TOKEN` (a token with `read:packages`; not needed if you make the package public)
    - Variables: every `NEXT_PUBLIC_*` value from `.env.example`
 6. Push to `main`. The workflow builds, pushes and deploys. Caddy fetches the HTTPS certificate on first start.
+
+The root domain serves the full NRI360 site. `careerorch.nri360.com`, `edu.nri360.com`, `wealth.nri360.com`, and `immi.nri360.com` each open a focused landing page for their vertical while using the same Next.js application and API.
 
 ### Day to day
 

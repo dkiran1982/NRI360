@@ -17,7 +17,7 @@ export default function ServicesPage() {
       <div className="wrap space-y-16 py-16">
         {order.map((p) => (
           <section key={p} aria-labelledby={`pillar-${p}`}>
-            <p className="eyebrow">{pillars[p].label}</p>
+            <a href={`https://${pillars[p].host}`} className="eyebrow hover:underline">{pillars[p].label}</a>
             <h2 id={`pillar-${p}`} className="mt-2 text-2xl font-semibold">{pillars[p].title}</h2>
             <p className="mt-2 max-w-2xl text-muted">{pillars[p].text}</p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -43,7 +43,11 @@ export default function Home() {
             </div>
             <ul className="mt-8 grid grid-cols-2 gap-2 text-sm">
               {order.map((p) => (
-                <li key={p} className="rounded-xl border border-white/10 px-3 py-2 text-center text-mist">{pillars[p].label}</li>
+                <li key={p}>
+                  <a href={`https://${pillars[p].host}`} className="block rounded-xl border border-white/10 px-3 py-2 text-center text-mist transition hover:border-saffron-soft hover:text-white">
+                    {pillars[p].label}
+                  </a>
+                </li>
               ))}
             </ul>
           </div>
@@ -61,7 +65,7 @@ export default function Home() {
             {order.map((p) => (
               <div key={p} className="grid gap-6 border-t-2 border-navy/15 pt-8 md:grid-cols-[14rem_1fr]">
                 <div className="space-y-2">
-                  <p className="eyebrow">{pillars[p].label}</p>
+                  <a href={`https://${pillars[p].host}`} className="eyebrow hover:underline">{pillars[p].label}</a>
                   <h3 className="text-xl font-semibold">{pillars[p].title}</h3>
                   <p className="text-sm text-muted">{pillars[p].text}</p>
                 </div>
