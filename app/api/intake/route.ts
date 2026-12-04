@@ -1,4 +1,7 @@
 import { NextResponse } from "next/server";
+import { randomUUID } from "node:crypto";
+import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import path from "node:path";
 import { intakeSchema, looksSensitive } from "@/lib/intake";
 
 // When NRI360_API_URL is set (Docker / Linode), submissions are saved by the FastAPI backend.
@@ -9,6 +12,69 @@ const INTERNAL_TOKEN = process.env.INTERNAL_TOKEN || "";
 const hits = new Map<string, { n: number; t: number }>();
 const WINDOW_MS = 10 * 60 * 1000;
 const LIMIT = 5;
+const LOCAL_STORE = path.join(process.cwd(), "backend", "nri360-local.json");
+
+type LocalSubmission = {
+  id: string;
+  status: "new";
+  submittedAt: string;
+  profile: Record<string, unknown>;
+};
+
+type LocalStore = {
+  clients: Record<string, Record<string, unknown>>;
+  submissions: LocalSubmission[];
+};
+
+let writeQueue: Promise<void> = Promise.resolve();
+
+async function readLocalStore(): Promise<LocalStore> {
+  try {
+    const raw = await readFile(LOCAL_STORE, "utf8");
+    const parsed = JSON.parse(raw) as Partial<LocalStore>;
+    return { clients: parsed.clients ?? {}, submissions: parsed.submissions ?? [] };
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") {
+      return { clients: {}, submissions: [] };
+    }
+    throw error;
+  }
+}
+
+async function saveLocalSubmission(payload: Record<string, unknown>): Promise<string> {
+  let submissionId = "";
+  const run = writeQueue.then(async () => {
+    const store = await readLocalStore();
+    const email = String(payload.email).toLowerCase();
+    const id = randomUUID();
+    submissionId = id;
+    const submittedAt = new Date().toISOString();
+
+    store.clients[email] = {
+      name: payload.name,
+      email,
+      phone: payload.phone,
+      contactPref: payload.contactPref,
+      city: payload.city,
+      status: payload.status,
+      updatedAt: submittedAt,
+    };
+    store.submissions.push({
+      id,
+      status: "new",
+      submittedAt,
+      profile: payload,
+    });
+
+    await mkdir(path.dirname(LOCAL_STORE), { recursive: true });
+    const temporary = `${LOCAL_STORE}.${process.pid}.tmp`;
+    await writeFile(temporary, `${JSON.stringify(store, null, 2)}\n`, "utf8");
+    await rename(temporary, LOCAL_STORE);
+  });
+  writeQueue = run.catch(() => undefined);
+  await run;
+  return submissionId;
+}
 
 export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "unknown";
@@ -64,6 +130,15 @@ export async function POST(req: Request) {
 
   const { website: _hp, ...payload } = data;
   const record = { ...payload, submittedAt: new Date().toISOString() };
+
+  let submissionId = "";
+  try {
+    submissionId = await saveLocalSubmission(record);
+  } catch (err) {
+    console.error("Could not persist local intake", err);
+    return NextResponse.json({ ok: false, error: "We could not save your profile. Please try again." }, { status: 500 });
+  }
+
   const hook = process.env.INTAKE_WEBHOOK_URL;
   if (hook) {
     try {
@@ -74,7 +149,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ ok: false, error: "We could not send your profile. Please try again or email us." }, { status: 502 });
     }
   } else {
-    console.info("Intake received (no backend or webhook configured):", { services: record.services, status: record.status });
+    console.info("Intake saved locally:", { id: submissionId, services: record.services, status: record.status });
   }
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, id: submissionId });
 }

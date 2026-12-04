@@ -7,3 +7,4 @@ out
 next-env.d.ts
 .vercel
 backend/nri360-local.db
+backend/nri360-local.json

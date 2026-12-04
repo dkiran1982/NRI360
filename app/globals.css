@@ -1,27 +1,34 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy: #1b2a4a;
-  --color-navy-deep: #13203a;
-  --color-navy-soft: #24365c;
-  --color-saffron: #f28c28;
-  --color-saffron-soft: #f5a04a;
-  --color-saffron-ink: #a3550f;
-  --color-paper: #faf8f4;
+  --color-navy: #18304a;
+  --color-navy-deep: #10243a;
+  --color-navy-soft: #294563;
+  --color-saffron: #f2a541;
+  --color-saffron-soft: #ffc267;
+  --color-saffron-ink: #98580f;
+  --color-paper: #f4f7fa;
   --color-panel: #ffffff;
-  --color-ink: #0e1b33;
-  --color-muted: #566176;
-  --color-line: #e4dfd5;
-  --color-mist: #c4cfdd;
+  --color-ink: #172b3f;
+  --color-muted: #586a7d;
+  --color-line: #dce4ec;
+  --color-mist: #d5e0ea;
 
-  --font-display: "Poppins", "Segoe UI", system-ui, sans-serif;
-  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "DM Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
-  body { @apply bg-paper text-ink font-sans antialiased; }
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    background-image:
+      radial-gradient(ellipse at 8% 0%, rgb(219 232 244 / 45%), transparent 36rem),
+      radial-gradient(ellipse at 94% 20%, rgb(255 235 207 / 28%), transparent 32rem);
+    letter-spacing: -0.01em;
+  }
   h1, h2, h3, h4 { @apply font-display tracking-tight; text-wrap: balance; }
+  ::selection { background: var(--color-saffron); color: var(--color-navy-deep); }
   :focus-visible { outline: 2px solid var(--color-saffron); outline-offset: 3px; border-radius: 4px; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -33,8 +40,48 @@
   .wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
   .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.14em] text-saffron-ink; }
   .chip { @apply inline-block rounded bg-navy/5 px-2 py-0.5 text-xs font-medium text-navy; }
-  .card { @apply rounded-2xl border border-line bg-panel p-6; }
+  .card {
+    @apply rounded-2xl border border-line bg-panel p-6;
+    box-shadow: 0 10px 28px -24px rgb(23 43 63 / 38%);
+  }
   .prose-nri p + p { @apply mt-4; }
   .prose-nri h2 { @apply mt-10 mb-3 text-2xl font-semibold; }
   .prose-nri ul { @apply mt-3 list-disc space-y-1 pl-5; }
+}
+
+/* Native select popups honor option colors differently across browsers.
+   These rules keep dropdown text readable and selected values highlighted. */
+select.form-select {
+  color-scheme: dark;
+  background-color: var(--color-navy-deep);
+  color: #fff;
+}
+
+select.form-select option,
+select.form-select optgroup {
+  background-color: var(--color-navy-deep);
+  color: #fff;
+}
+
+select.form-select option:checked {
+  background: linear-gradient(var(--color-saffron), var(--color-saffron));
+  background-color: var(--color-saffron);
+  color: var(--color-navy-deep);
+}
+
+select.admin-select {
+  color-scheme: light;
+  background-color: #fff;
+  color: var(--color-ink);
+}
+
+select.admin-select option {
+  background-color: #fff;
+  color: var(--color-ink);
+}
+
+select.admin-select option:checked {
+  background: linear-gradient(var(--color-saffron), var(--color-saffron));
+  background-color: var(--color-saffron);
+  color: var(--color-navy-deep);
 }

@@ -37,6 +37,8 @@ npm run dev                  # http://localhost:3000
 npm run build && npm start   # production build
 ```
 
+Without `NRI360_API_URL` or `INTAKE_WEBHOOK_URL`, client submissions are validated and saved locally in `backend/nri360-local.json`. The file keeps one client record per email plus the submission history. This local file is ignored by Git.
+
 ## Configure (`.env.local` or Vercel environment variables)
 
 - `NEXT_PUBLIC_SITE_URL`: your domain, used for canonical URLs, sitemap and Open Graph.

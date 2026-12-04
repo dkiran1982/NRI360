@@ -322,7 +322,7 @@ export function BlogAdmin() {
                   <input required={!editingAccountId} minLength={12} maxLength={128} type="password" autoComplete="new-password" value={accountForm.password} onChange={(event) => setAccountForm({ ...accountForm, password: event.target.value })} className="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2" />
                 </label>
                 <label className="block text-sm font-medium">Role
-                  <select value={accountForm.role} onChange={(event) => setAccountForm({ ...accountForm, role: event.target.value === "super_admin" ? "super_admin" : "admin" })} className="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2">
+                  <select value={accountForm.role} onChange={(event) => setAccountForm({ ...accountForm, role: event.target.value === "super_admin" ? "super_admin" : "admin" })} className="admin-select mt-1 w-full rounded-lg border border-line bg-white px-3 py-2">
                     <option value="admin">Admin</option>
                     <option value="super_admin">Super admin</option>
                   </select>

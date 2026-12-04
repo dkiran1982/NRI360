@@ -90,7 +90,6 @@ export function Header() {
           aria-label="Main"
           onPointerLeave={() => {
             hoveredMenuRef.current = null;
-            setOpenMenu(null);
           }}
           className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col gap-1 bg-navy px-4 pb-4 md:static md:flex md:flex-row md:items-center md:gap-6 md:p-0`}
         >
@@ -124,7 +123,7 @@ export function Header() {
                       setOpenMenu((current) => current === n.href ? null : n.href);
                     }
                   }}
-                  className={`flex w-full items-center justify-between border-b border-white/10 py-3 text-left text-sm font-semibold md:w-auto md:justify-start md:gap-1 md:border-0 md:py-0 ${active ? "text-white" : "text-mist hover:text-white"}`}
+                  className={`flex w-full items-center justify-between border-b border-white/10 py-3 text-left text-sm font-semibold md:w-auto md:justify-start md:gap-1 md:border-0 md:py-0 ${active || openMenu === n.href ? "text-white" : "text-mist hover:text-white"}`}
                 >
                   {n.label}
                   <span aria-hidden="true" className={`text-xs transition-transform ${openMenu === n.href ? "rotate-180" : ""}`}>⌄</span>

@@ -1,12 +1,77 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { serviceGroups, statuses } from "@/lib/intake";
 
 type Errors = Record<string, string>;
 
-const field = "w-full rounded-lg border border-white/20 bg-white/5 px-3 py-2.5 text-sm text-white placeholder:text-white/40 [color-scheme:dark]";
+const field = "form-select w-full rounded-lg border border-white/20 bg-navy-deep px-3 py-2.5 text-sm text-white placeholder:text-white/40";
 const labelCls = "grid gap-1.5 text-sm font-semibold text-mist";
+
+type DropdownOption = { value: string; label: string };
+
+function Dropdown({
+  name,
+  options,
+  defaultValue,
+}: {
+  name: string;
+  options: DropdownOption[];
+  defaultValue: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const [value, setValue] = useState(defaultValue);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const close = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, []);
+
+  const selected = options.find((option) => option.value === value) ?? options[0];
+
+  return (
+    <div ref={rootRef} className="relative">
+      <input type="hidden" name={name} value={value} />
+      <button
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        onClick={() => setOpen((current) => !current)}
+        className={`${field} flex items-center justify-between text-left`}
+      >
+        <span>{selected?.label ?? ""}</span>
+        <span aria-hidden="true" className="ml-3 text-saffron-soft">⌄</span>
+      </button>
+      {open && (
+        <div role="listbox" className="absolute left-0 top-full z-40 mt-1 max-h-60 w-full overflow-auto rounded-lg border border-saffron/40 bg-navy-deep p-1 shadow-2xl">
+          {options.map((option) => (
+            <button
+              type="button"
+              role="option"
+              aria-selected={value === option.value}
+              key={option.value}
+              onClick={() => {
+                setValue(option.value);
+                setOpen(false);
+              }}
+              className={`block w-full rounded-md px-3 py-2 text-left text-sm ${
+                value === option.value
+                  ? "bg-saffron text-navy"
+                  : "text-white hover:bg-saffron/20 hover:text-saffron-soft"
+              }`}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]; plan?: string }) {
   const [picked, setPicked] = useState<string[]>(preselect);
@@ -70,11 +135,23 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
           <label className={labelCls}>Email *<input name="email" type="email" required autoComplete="email" className={field} aria-invalid={!!errors.email} />{err("email")}</label>
           <label className={labelCls}>Phone / WhatsApp *<input name="phone" type="tel" required autoComplete="tel" placeholder="+1 214 555 0100" className={field} aria-invalid={!!errors.phone} />{err("phone")}</label>
           <label className={labelCls}>Preferred contact
-            <select name="contactPref" className={field}><option>WhatsApp</option><option>Phone call</option><option>Email</option></select>
+            <Dropdown
+              name="contactPref"
+              defaultValue="WhatsApp"
+              options={[
+                { value: "WhatsApp", label: "WhatsApp" },
+                { value: "Phone call", label: "Phone call" },
+                { value: "Email", label: "Email" },
+              ]}
+            />
           </label>
           <label className={labelCls}>City and state<input name="city" autoComplete="address-level2" placeholder="Dallas, TX" className={field} /></label>
           <label className={labelCls}>Current status
-            <select name="status" className={field} defaultValue="Other">{statuses.map((s) => <option key={s}>{s}</option>)}</select>
+            <Dropdown
+              name="status"
+              defaultValue="Other"
+              options={statuses.map((status) => ({ value: status, label: status }))}
+            />
           </label>
         </div>
       </fieldset>
@@ -101,14 +178,46 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
         <fieldset className="grid gap-4 rounded-xl border border-dashed border-saffron/50 p-4 sm:grid-cols-2">
           <legend className="px-1 text-xs font-semibold uppercase tracking-[0.14em] text-saffron-soft">EB-1A details</legend>
           <label className={labelCls}>Your field<input name="eb1aField" placeholder="e.g. AI / machine learning" className={field} /></label>
-          <label className={labelCls}>Highest degree<select name="eb1aDegree" className={field}><option>PhD</option><option>Master&apos;s</option><option>Bachelor&apos;s</option><option>Other</option></select></label>
+          <label className={labelCls}>Highest degree
+            <Dropdown
+              name="eb1aDegree"
+              defaultValue="PhD"
+              options={[
+                { value: "PhD", label: "PhD" },
+                { value: "Master's", label: "Master's" },
+                { value: "Bachelor's", label: "Bachelor's" },
+                { value: "Other", label: "Other" },
+              ]}
+            />
+          </label>
         </fieldset>
       )}
       {more.has("admissions") && (
         <fieldset className="grid gap-4 rounded-xl border border-dashed border-saffron/50 p-4 sm:grid-cols-2">
           <legend className="px-1 text-xs font-semibold uppercase tracking-[0.14em] text-saffron-soft">Admissions details</legend>
-          <label className={labelCls}>Program level<select name="admLevel" className={field}><option>Undergraduate</option><option>Master&apos;s</option><option>PhD</option></select></label>
-          <label className={labelCls}>Target intake<select name="admIntake" className={field}><option>Fall 2027</option><option>Spring 2028</option><option>Fall 2028</option><option>Not sure yet</option></select></label>
+          <label className={labelCls}>Program level
+            <Dropdown
+              name="admLevel"
+              defaultValue="Undergraduate"
+              options={[
+                { value: "Undergraduate", label: "Undergraduate" },
+                { value: "Master's", label: "Master's" },
+                { value: "PhD", label: "PhD" },
+              ]}
+            />
+          </label>
+          <label className={labelCls}>Target intake
+            <Dropdown
+              name="admIntake"
+              defaultValue="Fall 2027"
+              options={[
+                { value: "Fall 2027", label: "Fall 2027" },
+                { value: "Spring 2028", label: "Spring 2028" },
+                { value: "Fall 2028", label: "Fall 2028" },
+                { value: "Not sure yet", label: "Not sure yet" },
+              ]}
+            />
+          </label>
           <label className={`${labelCls} sm:col-span-2`}>Field of study<input name="admField" placeholder="e.g. Computer science" className={field} /></label>
         </fieldset>
       )}
@@ -116,7 +225,19 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
         <fieldset className="grid gap-4 rounded-xl border border-dashed border-saffron/50 p-4 sm:grid-cols-2">
           <legend className="px-1 text-xs font-semibold uppercase tracking-[0.14em] text-saffron-soft">Property details</legend>
           <label className={labelCls}>Property city in India<input name="propCity" placeholder="e.g. Hyderabad" className={field} /></label>
-          <label className={labelCls}>Property type<select name="propType" className={field}><option>Flat / apartment</option><option>Independent house</option><option>Villa</option><option>Open plot</option><option>Commercial</option></select></label>
+          <label className={labelCls}>Property type
+            <Dropdown
+              name="propType"
+              defaultValue="Flat / apartment"
+              options={[
+                { value: "Flat / apartment", label: "Flat / apartment" },
+                { value: "Independent house", label: "Independent house" },
+                { value: "Villa", label: "Villa" },
+                { value: "Open plot", label: "Open plot" },
+                { value: "Commercial", label: "Commercial" },
+              ]}
+            />
+          </label>
         </fieldset>
       )}
 
@@ -124,10 +245,31 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
         <legend className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-saffron-soft">3. Timing and notes</legend>
         <div className="grid gap-4 sm:grid-cols-2">
           <label className={labelCls}>How soon do you need help?
-            <select name="urgency" className={field}><option>Urgent: deadline within 2 weeks</option><option>Within 1 to 3 months</option><option>Within 3 to 6 months</option><option>Just exploring</option></select>
+            <Dropdown
+              name="urgency"
+              defaultValue="Urgent: deadline within 2 weeks"
+              options={[
+                { value: "Urgent: deadline within 2 weeks", label: "Urgent: deadline within 2 weeks" },
+                { value: "Within 1 to 3 months", label: "Within 1 to 3 months" },
+                { value: "Within 3 to 6 months", label: "Within 3 to 6 months" },
+                { value: "Just exploring", label: "Just exploring" },
+              ]}
+            />
           </label>
           <label className={labelCls}>How did you hear about us?
-            <select name="source" className={field}><option>WhatsApp group</option><option>LinkedIn</option><option>Instagram or YouTube</option><option>Friend or family</option><option>Community event</option><option>Google search</option><option>Other</option></select>
+            <Dropdown
+              name="source"
+              defaultValue="WhatsApp group"
+              options={[
+                { value: "WhatsApp group", label: "WhatsApp group" },
+                { value: "LinkedIn", label: "LinkedIn" },
+                { value: "Instagram or YouTube", label: "Instagram or YouTube" },
+                { value: "Friend or family", label: "Friend or family" },
+                { value: "Community event", label: "Community event" },
+                { value: "Google search", label: "Google search" },
+                { value: "Other", label: "Other" },
+              ]}
+            />
           </label>
         </div>
         <label className={labelCls}>Tell us about your situation
