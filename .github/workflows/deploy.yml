@@ -14,7 +14,24 @@ env:
   API_IMAGE: ghcr.io/${{ github.repository_owner }}/nri360-api
 
 jobs:
+  test-web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm test
+  test-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: for script in deploy/backup-db.sh deploy/verify-db-backup.sh deploy/setup-server.sh; do bash -n "$script"; done
   build:
+    needs: [test-web, test-deploy]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

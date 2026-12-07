@@ -104,10 +104,14 @@ The project ships with a production Docker setup:
 | `Caddyfile` | Serves your domain, redirects `www` to the bare domain |
 | `deploy/setup-server.sh` | One-time Ubuntu 24.04 hardening: updates, firewall, fail2ban, Docker, swap, deploy user, SSH keys only |
 | `deploy/server.env.example` | Server secrets and SMTP settings for client verification codes |
-| `deploy/backup-db.sh` | Nightly `pg_dump` with 14-day retention (add to cron) |
+| `deploy/backup.env.example` | Private Restic and S3-compatible storage credentials |
+| `deploy/backup-db.sh` | Nightly PostgreSQL dump, encrypted off-site with Restic; 14-day local retention |
+| `deploy/verify-db-backup.sh` | Weekly restore test in a disposable PostgreSQL container |
 | `.github/workflows/deploy.yml` | On push to `main`: test the API, build both images, push to GitHub Container Registry, deploy over SSH |
 
 **Recommended plan:** Linode Shared CPU 2 GB (Ubuntu 24.04). It runs the website, API and Postgres together; images are built in GitHub Actions, not on the server.
+
+For an already provisioned host, install Restic and Python before configuring the backup jobs: `sudo apt-get update && sudo apt-get install -y restic python3`.
 
 ### One-time setup
 
@@ -115,9 +119,20 @@ The project ships with a production Docker setup:
 2. Point your domain's `A` records (`@`, `www`, `careerorch`, `edu`, `wealth`, and `immi`) to the Linode IP. Caddy will provision HTTPS certificates for the root site and all four vertical subdomains. Set the GitHub Actions variable `NEXT_PUBLIC_SITE_URL` to `https://nri360.com` (the canonical root domain).
 3. Copy and run the setup script as root: `scp deploy/setup-server.sh root@<ip>:` then `ssh root@<ip> bash setup-server.sh`
 4. Copy the stack to the server:
-   `scp docker-compose.yml Caddyfile deploy/backup-db.sh deploy@<ip>:/opt/nri360/`
+   `scp docker-compose.yml Caddyfile deploy/backup-db.sh deploy/verify-db-backup.sh deploy@<ip>:/opt/nri360/`
    `scp deploy/server.env.example deploy@<ip>:/opt/nri360/.env` and fill it in on the server (generate each secret with `openssl rand -hex 32`).
-   Add the nightly backup: `crontab -e`, then `30 3 * * * /opt/nri360/backup-db.sh >> /opt/nri360/backups/backup.log 2>&1`
+   `scp deploy/backup.env.example deploy@<ip>:/opt/nri360/backup.env`
+   Create a dedicated Linode Object Storage bucket and access key. Set `RESTIC_REPOSITORY` to the bucket's region-specific S3 endpoint and prefix, plus `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_DEFAULT_REGION`, and a unique `RESTIC_PASSWORD` (for example, `openssl rand -hex 32`). Quote values containing shell-special characters. Restic encrypts the backup contents before upload. Store the Restic password and object-storage recovery credentials separately from the server.
+   Secure the environment file and initialize the remote repository as the deploy user:
+   `chmod 600 /opt/nri360/.env`
+   `chmod 600 /opt/nri360/backup.env`
+   `chmod 700 /opt/nri360/backup-db.sh /opt/nri360/verify-db-backup.sh`
+   `mkdir -p /opt/nri360/backups && chmod 700 /opt/nri360/backups`
+   `cd /opt/nri360 && set -a && . ./backup.env && set +a && restic init`
+   Run `/opt/nri360/backup-db.sh` followed by `/opt/nri360/verify-db-backup.sh` once and confirm the restore test reports success before scheduling recurring jobs.
+   Add both schedules with `crontab -e`:
+   `30 3 * * * /opt/nri360/backup-db.sh >> /opt/nri360/backups/backup.log 2>&1`
+   `0 4 * * 0 /opt/nri360/verify-db-backup.sh >> /opt/nri360/backups/restore-verification.log 2>&1`
 5. In GitHub, under Settings > Secrets and variables > Actions:
    - Secrets: `LINODE_HOST` (IP), `LINODE_USER` (`deploy`), `LINODE_SSH_KEY` (private key for the deploy user), `GHCR_READ_TOKEN` (a token with `read:packages`; not needed if you make the package public)
    - Variables: every `NEXT_PUBLIC_*` value from `.env.example`
@@ -134,6 +149,8 @@ The root domain serves the full NRI360 site. `careerorch.nri360.com`, `edu.nri36
 - Mark one contacted: `curl -X PATCH -H "X-API-Key: <key>" -H "Content-Type: application/json" -d '{"status":"contacted"}' http://localhost:8000/v1/admin/intakes/<id>`
 - Roll back: set `IMAGE=ghcr.io/<owner>/nri360-site:<older-sha>` in `/opt/nri360/.env`, then `docker compose up -d`.
 - Turn on Linode Backups for the server, and add an uptime check (Better Stack or UptimeRobot).
+
+The weekly verification fails if the latest snapshot is older than 26 hours, checks the Restic repository, and restores the encrypted dump into an isolated temporary PostgreSQL container. It imports the SQL and checks the full application table set plus client/intake queries; it does not modify the live database. Review `restore-verification.log` and investigate any failed run. For disaster recovery, restore a snapshot to a fresh PostgreSQL instance and validate it before switching production over; never import a full dump into a populated production database as a routine restore. Keep the Restic password and object-storage recovery credentials outside the server.
 
 `NEXT_PUBLIC_*` values are baked in at build time, so changing them means a new build (push or rerun the workflow). Server-only values in `/opt/nri360/.env` apply after `docker compose up -d`.
 

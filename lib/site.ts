@@ -1,7 +1,6 @@
 export const site = {
   name: "NRI360",
-  tagline: "Your life across two countries, handled.",
-  headline: "Your career, education, wealth and next move, planned as one.",
+  tagline: "Your one-stop partner for life across borders.",
   description:
     "Career orchestration and professional growth, US education and admissions, wealth and property services, and attorney-led immigration coordination for Indians in the US.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",

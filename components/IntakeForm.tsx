@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { getProfileApproach, serviceGroups, statuses, type ProfileApproach } from "@/lib/intake";
 
 type Errors = Record<string, string>;
@@ -19,57 +19,12 @@ function Dropdown({
   options: DropdownOption[];
   defaultValue: string;
 }) {
-  const [open, setOpen] = useState(false);
-  const [value, setValue] = useState(defaultValue);
-  const rootRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const close = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
-    };
-    document.addEventListener("pointerdown", close);
-    return () => document.removeEventListener("pointerdown", close);
-  }, []);
-
-  const selected = options.find((option) => option.value === value) ?? options[0];
-
   return (
-    <div ref={rootRef} className="relative">
-      <input type="hidden" name={name} value={value} />
-      <button
-        type="button"
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        onClick={() => setOpen((current) => !current)}
-        className={`${field} flex items-center justify-between text-left`}
-      >
-        <span>{selected?.label ?? ""}</span>
-        <span aria-hidden="true" className="ml-3 text-saffron-soft">⌄</span>
-      </button>
-      {open && (
-        <div role="listbox" className="absolute left-0 top-full z-40 mt-1 max-h-60 w-full overflow-auto rounded-lg border border-saffron/40 bg-navy-deep p-1 shadow-2xl">
-          {options.map((option) => (
-            <button
-              type="button"
-              role="option"
-              aria-selected={value === option.value}
-              key={option.value}
-              onClick={() => {
-                setValue(option.value);
-                setOpen(false);
-              }}
-              className={`block w-full rounded-md px-3 py-2 text-left text-sm ${
-                value === option.value
-                  ? "bg-saffron text-navy"
-                  : "text-white hover:bg-saffron/20 hover:text-saffron-soft"
-              }`}
-            >
-              {option.label}
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
+    <select name={name} defaultValue={defaultValue} className={field}>
+      {options.map((option) => (
+        <option key={option.value} value={option.value}>{option.label}</option>
+      ))}
+    </select>
   );
 }
 

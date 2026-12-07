@@ -62,7 +62,7 @@ flowchart TB
     ghActions["GitHub Actions<br/>test, build, publish, deploy"]
     registry["GitHub Container Registry"]
     server["Production Docker host<br/>Docker Compose"]
-    backups["Scheduled database backup<br/>pg_dump, 14-day retention"]
+    backups["Nightly pg_dump<br/>Restic-encrypted S3 copy<br/>weekly restore verification"]
   end
 
   visitor --> caddy --> web
@@ -146,4 +146,4 @@ flowchart TB
 - Client and named-admin sessions are cookie-based. The client portal only returns the signed-in client's submissions. Blog comments are pending until approved by an admin.
 - Pricing links, booking, analytics, email delivery, and intake webhooks are optional environment-configured integrations.
 - For standalone/local intake, the website can persist client and submission data to the ignored JSON file. When the backend is used locally, it supports SQLite; production uses PostgreSQL.
-- Production runs Caddy, the Next.js website, FastAPI, and PostgreSQL in Docker Compose. GitHub Actions builds and publishes the images; the backup script archives PostgreSQL data.
+- Production runs Caddy, the Next.js website, FastAPI, and PostgreSQL in Docker Compose. GitHub Actions builds and publishes the images; Restic encrypts database dumps before off-site storage, and a weekly job restores a copy into an isolated PostgreSQL container for verification.

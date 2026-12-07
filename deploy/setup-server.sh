@@ -8,7 +8,7 @@ APP_DIR="/opt/nri360"
 
 echo "==> Updating packages"
 apt-get update -y && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y
-apt-get install -y ca-certificates curl ufw fail2ban unattended-upgrades
+apt-get install -y ca-certificates curl ufw fail2ban unattended-upgrades restic python3
 
 echo "==> Automatic security updates"
 dpkg-reconfigure -f noninteractive unattended-upgrades

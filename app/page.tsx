@@ -14,9 +14,7 @@ export default function Home() {
         <div className="wrap grid items-center gap-12 py-16 md:grid-cols-[1.1fr_.9fr] md:py-24">
           <div>
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-saffron-soft">For Indians in the US · US ↔ India</p>
-            <h1 className="text-4xl font-bold leading-tight md:text-6xl">
-              Your career, education, wealth and next move, <span className="text-saffron-soft">planned as one.</span>
-            </h1>
+            <h1 className="text-4xl font-bold leading-tight md:text-6xl">{site.tagline}</h1>
             <p className="mt-6 max-w-xl text-lg text-mist">
               Get a clearer view of the decisions that shape life across two countries. NRI360 helps you organize next steps across
               career, education, wealth and property, with licensed professionals handling legal, investment and tax advice.
@@ -61,8 +59,8 @@ export default function Home() {
         <div className="wrap">
           <SectionHead
             eyebrow="Services"
-            title="Four verticals. One coordinated plan."
-            text="Start with the goal that matters most today. We help connect career, education, wealth, property and immigration decisions into practical next steps."
+            title={site.tagline}
+            text="Explore career, education, wealth, property, and immigration services in one place. Start with what matters now; we'll help connect the right support into practical next steps."
           />
           <div className="space-y-14">
             {order.map((p) => (

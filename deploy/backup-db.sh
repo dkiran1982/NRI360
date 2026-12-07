@@ -1,12 +1,39 @@
 #!/usr/bin/env bash
-# Nightly Postgres backup, keeps 14 days. Install on the server:
-#   crontab -e   then add:   30 3 * * * /opt/nri360/backup-db.sh >> /opt/nri360/backups/backup.log 2>&1
 set -euo pipefail
-cd /opt/nri360
+umask 077
+
+APP_DIR="/opt/nri360"
+ENV_FILE="$APP_DIR/backup.env"
+cd "$APP_DIR"
+
+if [[ ! -r "$ENV_FILE" ]]; then
+  echo "Cannot read $ENV_FILE" >&2
+  exit 1
+fi
+
+set -a
+. "$ENV_FILE"
+set +a
+: "${RESTIC_REPOSITORY:?Set RESTIC_REPOSITORY in /opt/nri360/backup.env}"
+: "${RESTIC_PASSWORD:?Set RESTIC_PASSWORD in /opt/nri360/backup.env}"
+
 mkdir -p backups
-file="backups/nri360-$(date +%Y%m%d-%H%M%S).sql.gz"
-docker compose exec -T db pg_dump -U nri360 -d nri360 | gzip > "$file"
+timestamp="$(date -u +%Y%m%d-%H%M%S)"
+file="backups/nri360-${timestamp}-$$.sql.gz"
+temporary="${file}.tmp"
+trap 'rm -f -- "$temporary"' EXIT
+
+docker compose exec -T db pg_dump -U nri360 -d nri360 | gzip -c > "$temporary"
+gzip -t "$temporary"
+mv -- "$temporary" "$file"
 chmod 600 "$file"
-find backups -name 'nri360-*.sql.gz' -mtime +14 -delete
-echo "Saved $file"
-# Copy offsite too (Linode Object Storage, S3 or similar), e.g.:  rclone copy backups remote:nri360-backups
+
+restic backup --tag nri360-postgres "$file"
+restic forget --tag nri360-postgres \
+  --keep-daily 7 \
+  --keep-weekly 4 \
+  --keep-monthly 12 \
+  --prune
+
+find backups -type f -name 'nri360-*.sql.gz' -mtime +14 -delete
+echo "Encrypted off-site database backup saved: $file"
