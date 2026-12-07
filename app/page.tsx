@@ -108,6 +108,23 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="border-y border-line bg-panel py-20">
+        <div className="wrap">
+          <SectionHead
+            eyebrow="Client feedback"
+            title="Client reviews and testimonials"
+            text="We'll share real client experiences here only after clients approve them for publication."
+          />
+          <div className="card mx-auto max-w-3xl border-dashed text-center">
+            <span className="chip">Coming soon</span>
+            <h3 className="mt-4 text-xl font-semibold">Real experiences, shared with permission</h3>
+            <p className="mt-2 text-sm text-muted">
+              Each review reflects one person's experience and does not guarantee similar results.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section className="pb-20">
         <div className="wrap">
           <SectionHead eyebrow="FAQ" title="Questions people ask first" />
