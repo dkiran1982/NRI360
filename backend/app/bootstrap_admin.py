@@ -9,14 +9,14 @@ from .models import AdminUser
 from .routers.blog import AdminAccountCreate
 
 
-async def create_first_super_admin() -> None:
+async def create_first_owner() -> None:
     async with SessionLocal() as session:
         existing = await session.scalar(select(func.count()).select_from(AdminUser))
         if existing:
             raise SystemExit("Admin accounts already exist. Create additional accounts from the admin dashboard.")
 
-        display_name = input("Super admin display name: ")
-        username = input("Super admin username: ")
+        display_name = input("Owner display name: ")
+        username = input("Owner username: ")
         password = getpass("Password (at least 12 characters): ")
         confirmation = getpass("Confirm password: ")
         if password != confirmation:
@@ -26,7 +26,7 @@ async def create_first_super_admin() -> None:
             username=username,
             display_name=display_name,
             password=password,
-            role="super_admin",
+            role="owner",
         )
         session.add(
             AdminUser(
@@ -34,11 +34,12 @@ async def create_first_super_admin() -> None:
                 display_name=account.display_name,
                 password_hash=hash_password(account.password),
                 role=account.role,
+                verticals=[],
             )
         )
         await session.commit()
-        print(f"Created super admin account '{account.username}'.")
+        print(f"Created owner account '{account.username}'.")
 
 
 if __name__ == "__main__":
-    asyncio.run(create_first_super_admin())
+    asyncio.run(create_first_owner())

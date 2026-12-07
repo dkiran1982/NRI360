@@ -202,7 +202,7 @@ export const services: Service[] = [
     ],
     tags: ["PFIC", "FEMA", "RNOR"],
     partnerNote:
-      "Investment advice is provided by [Partner], a registered investment adviser. NRI360 coordinates the plan and is not a registered investment adviser.",
+      "Investment advice, if needed, is provided by a registered investment adviser. NRI360 coordinates planning and does not provide investment advice.",
     faqs: [
       {
         q: "Do you give investment advice?",
@@ -304,11 +304,11 @@ export const services: Service[] = [
       { title: "Report", text: "Regular updates and an annual summary." },
     ],
     tags: ["RERA", "POA"],
-    partnerNote: "Property transactions are handled through [Partner firm], RERA-registered in [state].",
+    partnerNote: "Property transactions are handled through a RERA-registered partner. Confirm local coverage before engagement.",
     faqs: [
       {
         q: "Which cities do you cover?",
-        a: "[Your cities, for example Hyderabad, Bengaluru and Vijayawada.] Coverage depends on our partner network.",
+        a: "Coverage depends on the city and service. Contact us with the property's location and we will confirm availability.",
       },
       {
         q: "Can you help me sell a property?",

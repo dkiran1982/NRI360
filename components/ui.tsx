@@ -14,7 +14,7 @@ export function SectionHead({ eyebrow, title, text }: { eyebrow?: string; title:
 
 export function PageHero({ eyebrow, title, text, children }: { eyebrow?: string; title: string; text?: string; children?: ReactNode }) {
   return (
-    <section className="bg-navy text-white">
+    <section className="hero-backdrop text-white">
       <div className="wrap py-16 md:py-20">
         {eyebrow && <p className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-saffron-soft">{eyebrow}</p>}
         <h1 className="max-w-3xl text-4xl font-bold leading-tight md:text-5xl">{title}</h1>
@@ -40,7 +40,7 @@ export function ButtonLink({ href, children, variant = "primary" }: { href: stri
 
 export function ServiceCard({ s }: { s: Service }) {
   return (
-    <article className="card flex flex-col gap-3">
+    <article className="card interactive-card flex flex-col gap-3">
       <h3 className="text-lg font-semibold">
         <Link href={`/services/${s.slug}`} className="hover:text-saffron-ink">{s.name}</Link>
       </h3>
@@ -73,7 +73,7 @@ export function FaqList({ items }: { items: { q: string; a: string }[] }) {
 
 export function CtaBand({ title = "Start with one conversation", text = "Tell us where you are today. We reply within one business day to schedule your consultation." }: { title?: string; text?: string }) {
   return (
-    <section className="bg-navy text-white">
+    <section className="hero-backdrop text-white">
       <div className="wrap flex flex-col items-start justify-between gap-6 py-14 md:flex-row md:items-center">
         <div className="max-w-xl space-y-2">
           <h2 className="text-2xl font-semibold">{title}</h2>

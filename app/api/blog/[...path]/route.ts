@@ -14,7 +14,9 @@ async function proxy(req: Request, context: RouteContext) {
   const isAdmin = path[0] === "admin";
   const endpointPath = isAdmin ? path.slice(1) : path;
   const safePath = endpointPath.map((part) => encodeURIComponent(part)).join("/");
-  const prefix = isAdmin ? "/v1/admin/blog/" : "/v1/blog/";
+  const prefix = isAdmin
+    ? endpointPath[0] === "consultations" ? "/v1/admin/" : "/v1/admin/blog/"
+    : "/v1/blog/";
   const upstreamUrl = `${API_URL.replace(/\/$/, "")}${prefix}${safePath}${new URL(req.url).search}`;
   const headers = new Headers({ "X-Internal-Token": INTERNAL_TOKEN });
   const clientIp = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip");

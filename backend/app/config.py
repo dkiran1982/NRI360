@@ -15,6 +15,15 @@ class Settings(BaseSettings):
     admin_api_key: str = ""
     # Salt for hashing client IPs; raw IPs are never stored.
     ip_hash_salt: str = "change-me"
+    # Dedicated key for hashing client email verification codes.
+    client_auth_secret: str = ""
+    smtp_host: str = ""
+    smtp_port: int = 587
+    smtp_username: str = ""
+    smtp_password: str = ""
+    smtp_from_email: str = ""
+    smtp_from_name: str = "NRI360"
+    smtp_use_ssl: bool = False
     # Optional notification webhook (Slack, HubSpot workflow, Zapier) called after each new intake.
     intake_webhook_url: str = ""
 

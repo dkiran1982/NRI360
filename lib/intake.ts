@@ -72,6 +72,67 @@ export const intakeSchema = z.object({
 
 export type Intake = z.infer<typeof intakeSchema>;
 
+export type ProfileApproachCriteria = Pick<
+  Intake,
+  "services" | "status" | "urgency" | "admLevel" | "admIntake" | "admField" | "propCity" | "propType" | "eb1aField"
+>;
+
+export type ProfileApproach = {
+  steps: { service: string; action: string }[];
+  timing: string;
+  context: string;
+  focus: string[];
+};
+
+const serviceApproaches: Record<string, string> = {
+  "career-orchestration": "Clarify your target role and priorities, then map them into practical career milestones.",
+  "training-and-job-search": "Identify skill gaps, choose relevant project work, and outline a focused job-search plan.",
+  "pr-and-digital-marketing": "Define your audience and visibility goals, then choose suitable channels and content.",
+  admissions: "Confirm your program goals and intake, then organize a school shortlist and application timeline.",
+  "wealth-management": "Map your US and India financial goals and accounts; a registered adviser handles investment advice.",
+  "financial-advocacy": "Define the unresolved account, transfer, or claim and organize the follow-up needed to address it.",
+  "financial-management": "List the accounts or tax-coordination questions; qualified tax professionals handle tax advice and filings.",
+  "property-rental": "Confirm the property location and rental needs, then check local service availability and next steps.",
+  "property-buy": "Clarify your location, property requirements, and timing, then confirm local availability and process.",
+  "property-sell": "Outline the property and sale timeline, then coordinate local service availability and professional support.",
+  "property-maintenance": "Identify the property, inspection, or maintenance needs and confirm local coverage.",
+  "immigration-coordination": "Organize your question, records, and known deadlines; a licensed attorney assesses legal options.",
+  "visitor-visa": "Outline travel purpose and timing, then coordinate attorney-led guidance on applicable requirements.",
+  "eb1a-profile-orchestration": "Organize achievements and evidence for a planning discussion; a licensed attorney assesses eligibility and legal strategy.",
+};
+
+const serviceLabels = new Map(
+  serviceGroups.flatMap((group) => group.options.map((option) => [option.value, option.label] as const)),
+);
+
+export function getProfileApproach(criteria: ProfileApproachCriteria): ProfileApproach {
+  const focus: string[] = [];
+
+  if (criteria.admLevel || criteria.admIntake || criteria.admField) {
+    focus.push(
+      `Admissions focus: ${[criteria.admLevel, criteria.admIntake, criteria.admField].filter(Boolean).join(" · ")}`,
+    );
+  }
+  if (criteria.eb1aField) focus.push(`EB-1A field: ${criteria.eb1aField}`);
+  if (criteria.propCity || criteria.propType) {
+    focus.push(`Property focus: ${[criteria.propType, criteria.propCity].filter(Boolean).join(" · ")}`);
+  }
+
+  return {
+    steps: criteria.services.map((service) => ({
+      service: serviceLabels.get(service) ?? service,
+      action: serviceApproaches[service] ?? "Review your goals and identify practical next steps.",
+    })),
+    timing: criteria.urgency.startsWith("Urgent")
+      ? "You marked this request as urgent. Share any specific deadline during follow-up so it can be considered."
+      : criteria.urgency
+        ? `Your requested timeline (${criteria.urgency}) is noted for the follow-up.`
+        : "Your preferred timing will help guide the follow-up.",
+    context: `Your current status (${criteria.status}) is included as background for coordination; it does not determine eligibility.`,
+    focus,
+  };
+}
+
 // Patterns we never want stored: SSN, long digit runs (card or account numbers), passport-like ids.
 const sensitive = [/\b\d{3}-\d{2}-\d{4}\b/, /\b(?:\d[ -]?){13,19}\b/, /\bA\d{8,9}\b/i];
 export const looksSensitive = (text: string) => sensitive.some((re) => re.test(text));

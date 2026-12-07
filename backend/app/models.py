@@ -60,8 +60,37 @@ class IntakeService(Base):
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
     intake_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("intakes.id", ondelete="CASCADE"), index=True)
     service: Mapped[str] = mapped_column(String(60))
+    approval_status: Mapped[str] = mapped_column(String(20), default="pending", server_default="pending", index=True)
+    workflow_status: Mapped[str] = mapped_column(String(20), default="new", server_default="new", index=True)
 
     intake: Mapped[Intake] = relationship(back_populates="services")
+    messages: Mapped[list["CaseMessage"]] = relationship(back_populates="intake_service", cascade="all, delete-orphan")
+
+
+class ClientLoginCode(Base):
+    """A short-lived, single-use email verification code."""
+
+    __tablename__ = "client_login_codes"
+    __table_args__ = (Index("ix_client_login_codes_client_id", "client_id"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    client_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("clients.id", ondelete="CASCADE"))
+    code_hash: Mapped[str] = mapped_column(String(64))
+    attempts: Mapped[int] = mapped_column(default=0)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class ClientSession(Base):
+    """A revocable, hashed token for an authenticated client browser session."""
+
+    __tablename__ = "client_sessions"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    client_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("clients.id", ondelete="CASCADE"), index=True)
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
 class BlogPost(Base):
@@ -98,7 +127,7 @@ class BlogComment(Base):
 
 
 class AdminUser(Base):
-    """A named administrator permitted to manage blog content."""
+    """A named owner, vertical manager, or service administrator."""
 
     __tablename__ = "admin_users"
 
@@ -107,11 +136,56 @@ class AdminUser(Base):
     display_name: Mapped[str] = mapped_column(String(120))
     password_hash: Mapped[str] = mapped_column(String(256))
     role: Mapped[str] = mapped_column(String(20), default="admin", index=True)
+    verticals: Mapped[list[str]] = mapped_column(JSON, default=list)
+    service: Mapped[str | None] = mapped_column(String(60), nullable=True, index=True)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
 
     sessions: Mapped[list["AdminSession"]] = relationship(back_populates="admin", cascade="all, delete-orphan")
+
+
+class CaseMessage(Base):
+    """A message visible to the client and authorized admins for one approved service request."""
+
+    __tablename__ = "case_messages"
+    __table_args__ = (
+        Index("ix_case_messages_service_created", "intake_service_id", "created_at"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    intake_service_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("intake_services.id", ondelete="CASCADE"), index=True)
+    sender_role: Mapped[str] = mapped_column(String(20))
+    sender_admin_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("admin_users.id", ondelete="SET NULL"), nullable=True)
+    sender_client_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("clients.id", ondelete="SET NULL"), nullable=True)
+    body: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
+
+    intake_service: Mapped[IntakeService] = relationship(back_populates="messages")
+    sender_admin: Mapped[AdminUser | None] = relationship()
+    sender_client: Mapped[Client | None] = relationship()
+
+
+class CaseActivity(Base):
+    """An auditable profile, request, or approval change associated with a client case."""
+
+    __tablename__ = "case_activity"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    client_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("clients.id", ondelete="CASCADE"), index=True)
+    intake_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("intakes.id", ondelete="CASCADE"), nullable=True, index=True)
+    intake_service_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("intake_services.id", ondelete="CASCADE"), nullable=True, index=True)
+    actor_role: Mapped[str] = mapped_column(String(20))
+    actor_admin_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("admin_users.id", ondelete="SET NULL"), nullable=True)
+    event_type: Mapped[str] = mapped_column(String(40), index=True)
+    summary: Mapped[str] = mapped_column(String(300))
+    changes: Mapped[dict] = mapped_column(JSON, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
+
+    client: Mapped[Client] = relationship()
+    intake: Mapped[Intake | None] = relationship()
+    intake_service: Mapped[IntakeService | None] = relationship()
+    actor_admin: Mapped[AdminUser | None] = relationship()
 
 
 class AdminSession(Base):

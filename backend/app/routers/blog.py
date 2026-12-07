@@ -16,17 +16,26 @@ from ..admin_auth import (
     hash_session_token,
     new_session_token,
     require_current_admin,
-    require_super_admin,
+    require_owner,
+    require_vertical_manager,
     session_expiration,
     verify_password,
 )
+from ..access import ALL_SERVICES, ALL_VERTICALS, managed_services
 from ..config import get_settings
 from ..db import get_session
 from ..models import AdminSession, AdminUser, BlogComment, BlogPost
 from ..security import client_ip, limiter, require_internal_token
 
 CommentStatus = Literal["pending", "approved", "rejected"]
-AdminRole = Literal["admin", "super_admin"]
+AdminRole = Literal["owner", "super_user", "admin"]
+Vertical = Literal["career", "education", "wealth", "immigration"]
+Service = Literal[
+    "career-orchestration", "admissions", "training-and-job-search", "pr-and-digital-marketing",
+    "wealth-management", "financial-advocacy", "financial-management",
+    "property-rental", "property-buy", "property-sell", "property-maintenance",
+    "immigration-coordination", "visitor-visa", "eb1a-profile-orchestration",
+]
 _USERNAME = re.compile(r"^[a-z0-9][a-z0-9._-]{2,63}$")
 _DUMMY_PASSWORD_HASH = hash_password("invalid-login-timing-password")
 
@@ -84,6 +93,8 @@ class AdminAccountCreate(BaseModel):
     display_name: str = Field(min_length=2, max_length=120)
     password: str = Field(min_length=12, max_length=128)
     role: AdminRole = "admin"
+    verticals: list[Vertical] = Field(default_factory=list)
+    service: Service | None = None
     is_active: bool = True
 
     @field_validator("username")
@@ -102,6 +113,11 @@ class AdminAccountCreate(BaseModel):
             raise ValueError("Display name must contain at least 2 characters.")
         return value
 
+    @model_validator(mode="after")
+    def validate_role_scope(self):
+        validate_role_scope(self.role, self.verticals, self.service)
+        return self
+
 
 class AdminAccountUpdate(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -110,6 +126,8 @@ class AdminAccountUpdate(BaseModel):
     display_name: str | None = Field(default=None, min_length=2, max_length=120)
     password: str | None = Field(default=None, min_length=12, max_length=128)
     role: AdminRole | None = None
+    verticals: list[Vertical] | None = None
+    service: Service | None = None
     is_active: bool | None = None
 
     @field_validator("username")
@@ -134,7 +152,10 @@ class AdminAccountUpdate(BaseModel):
 
     @model_validator(mode="after")
     def reject_null_values(self):
-        if any(getattr(self, field) is None for field in self.model_fields_set):
+        if any(
+            getattr(self, field) is None and field != "service"
+            for field in self.model_fields_set
+        ):
             raise ValueError("Updated fields cannot be null")
         if not self.model_fields_set:
             raise ValueError("Provide at least one field to update")
@@ -173,6 +194,8 @@ class AdminAccountOut(BaseModel):
     username: str
     display_name: str
     role: str
+    verticals: list[str]
+    service: str | None
     is_active: bool
     created_at: datetime
 
@@ -184,6 +207,19 @@ class PostDetail(PostOut):
 def make_slug(title: str) -> str:
     slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
     return slug[:150].rstrip("-") or "article"
+
+
+def validate_role_scope(role: str, verticals: list[str], service: str | None) -> None:
+    if role == "owner":
+        valid = not verticals and service is None
+    elif role == "super_user":
+        valid = bool(verticals) and set(verticals) <= ALL_VERTICALS and service is None
+    elif role == "admin":
+        valid = not verticals and service in ALL_SERVICES
+    else:
+        valid = False
+    if not valid:
+        raise ValueError("Assign owner no scope, super users one or more verticals, and admins one service.")
 
 
 public_router = APIRouter(
@@ -267,9 +303,13 @@ async def admin_logout(
 @admin_router.get("/accounts", response_model=list[AdminAccountOut])
 async def list_admin_accounts(
     session: AsyncSession = Depends(get_session),
-    _: AdminUser = Depends(require_super_admin),
+    current_admin: AdminUser = Depends(require_vertical_manager),
 ):
-    result = await session.execute(select(AdminUser).order_by(AdminUser.display_name.asc()))
+    query = select(AdminUser)
+    if current_admin.role != "owner":
+        services = managed_services(current_admin)
+        query = query.where(AdminUser.role == "admin", AdminUser.service.in_(services))
+    result = await session.execute(query.order_by(AdminUser.display_name.asc()))
     return result.scalars().all()
 
 
@@ -277,8 +317,11 @@ async def list_admin_accounts(
 async def create_admin_account(
     body: AdminAccountCreate,
     session: AsyncSession = Depends(get_session),
-    _: AdminUser = Depends(require_super_admin),
+    current_admin: AdminUser = Depends(require_vertical_manager),
 ):
+    if current_admin.role != "owner":
+        if body.role != "admin" or body.service not in managed_services(current_admin):
+            raise HTTPException(403, "Super users may create service admins only within their assigned verticals")
     existing = (
         await session.execute(select(AdminUser.id).where(AdminUser.username == body.username))
     ).scalar_one_or_none()
@@ -289,6 +332,8 @@ async def create_admin_account(
         display_name=body.display_name,
         password_hash=hash_password(body.password),
         role=body.role,
+        verticals=list(dict.fromkeys(body.verticals)),
+        service=body.service,
         is_active=body.is_active,
     )
     session.add(admin)
@@ -306,12 +351,21 @@ async def update_admin_account(
     admin_id: uuid.UUID,
     body: AdminAccountUpdate,
     session: AsyncSession = Depends(get_session),
-    _: AdminUser = Depends(require_super_admin),
+    current_admin: AdminUser = Depends(require_vertical_manager),
 ):
     admin = await session.get(AdminUser, admin_id)
     if admin is None:
         raise HTTPException(404, "Admin account not found")
     changes = body.model_dump(exclude_unset=True)
+    if current_admin.role == "super_user":
+        assigned_services = managed_services(current_admin)
+        if admin.role != "admin" or admin.service not in assigned_services:
+            raise HTTPException(404, "Admin account not found")
+        requested_role = changes.get("role", admin.role)
+        requested_service = changes.get("service", admin.service)
+        if requested_role != "admin" or requested_service not in assigned_services:
+            raise HTTPException(403, "Super users may manage service admins only within their assigned verticals")
+
     username = changes.get("username")
     if username and username != admin.username:
         existing = (
@@ -321,27 +375,34 @@ async def update_admin_account(
             raise HTTPException(409, "That username is already in use")
 
     next_role = changes.get("role", admin.role)
+    next_verticals = changes.get("verticals", admin.verticals or [])
+    next_service = changes.get("service", admin.service)
+    try:
+        validate_role_scope(next_role, next_verticals, next_service)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
     next_active = changes.get("is_active", admin.is_active)
     role_changed = next_role != admin.role
-    if admin.role == "super_admin" and admin.is_active and (next_role != "super_admin" or not next_active):
-        other_super_admins = await session.scalar(
+    scope_changed = next_verticals != (admin.verticals or []) or next_service != admin.service
+    if admin.role == "owner" and admin.is_active and (next_role != "owner" or not next_active):
+        other_owners = await session.scalar(
             select(func.count())
             .select_from(AdminUser)
             .where(
                 AdminUser.id != admin.id,
-                AdminUser.role == "super_admin",
+                AdminUser.role == "owner",
                 AdminUser.is_active.is_(True),
             )
         )
-        if not other_super_admins:
-            raise HTTPException(409, "At least one active super admin account must remain")
+        if not other_owners:
+            raise HTTPException(409, "At least one active owner account must remain")
 
     password = changes.pop("password", None)
     for field, value in changes.items():
         setattr(admin, field, value)
     if password is not None:
         admin.password_hash = hash_password(password)
-    if password is not None or role_changed or not next_active:
+    if password is not None or role_changed or scope_changed or not next_active:
         await session.execute(delete(AdminSession).where(AdminSession.admin_id == admin.id))
     try:
         await session.commit()
@@ -406,7 +467,7 @@ async def create_comment(
 @admin_router.get("/posts", response_model=list[PostOut])
 async def list_all_posts(
     session: AsyncSession = Depends(get_session),
-    _: AdminUser = Depends(require_current_admin),
+    _: AdminUser = Depends(require_owner),
 ):
     result = await session.execute(select(BlogPost).order_by(BlogPost.created_at.desc()))
     return result.scalars().all()
@@ -416,7 +477,7 @@ async def list_all_posts(
 async def create_post(
     body: PostFields,
     session: AsyncSession = Depends(get_session),
-    admin: AdminUser = Depends(require_current_admin),
+    admin: AdminUser = Depends(require_owner),
 ):
     slug = make_slug(body.title)
     post = BlogPost(
@@ -435,7 +496,7 @@ async def update_post(
     post_id: uuid.UUID,
     body: PostUpdate,
     session: AsyncSession = Depends(get_session),
-    _: AdminUser = Depends(require_current_admin),
+    _: AdminUser = Depends(require_owner),
 ):
     post = await session.get(BlogPost, post_id)
     if post is None:
@@ -451,7 +512,7 @@ async def update_post(
 async def delete_post(
     post_id: uuid.UUID,
     session: AsyncSession = Depends(get_session),
-    _: AdminUser = Depends(require_current_admin),
+    _: AdminUser = Depends(require_owner),
 ):
     post = await session.get(BlogPost, post_id)
     if post is None:
@@ -466,7 +527,7 @@ async def list_comments(
     limit: int = Query(100, ge=1, le=200),
     offset: int = Query(0, ge=0),
     session: AsyncSession = Depends(get_session),
-    _: AdminUser = Depends(require_current_admin),
+    _: AdminUser = Depends(require_owner),
 ):
     query = select(BlogComment).order_by(BlogComment.created_at.desc())
     if status:
@@ -480,7 +541,7 @@ async def moderate_comment(
     comment_id: uuid.UUID,
     body: CommentStatusIn,
     session: AsyncSession = Depends(get_session),
-    _: AdminUser = Depends(require_current_admin),
+    _: AdminUser = Depends(require_owner),
 ):
     comment = await session.get(BlogComment, comment_id)
     if comment is None:

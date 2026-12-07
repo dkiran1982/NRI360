@@ -26,8 +26,18 @@ export default async function Contact({ searchParams }: Props) {
           <p className="text-mist">Tell us who you are and pick the services you need. We review every profile and reply within one business day to schedule your consultation.</p>
           <p className="text-mist">Immigration legal advice and filings are handled by licensed immigration attorneys we work with. Property work in India is handled through a RERA-registered partner.</p>
           <dl className="space-y-4 pt-4">
-            <div><dt className="text-xs uppercase tracking-[0.14em] text-saffron-soft">Email</dt><dd>{site.email || "[your email address]"}</dd></div>
-            <div><dt className="text-xs uppercase tracking-[0.14em] text-saffron-soft">Phone / WhatsApp</dt><dd>{site.phone || "[your phone number]"}</dd></div>
+            {site.email && (
+              <div>
+                <dt className="text-xs uppercase tracking-[0.14em] text-saffron-soft">Email</dt>
+                <dd><a href={`mailto:${site.email}`} className="hover:text-saffron-soft">{site.email}</a></dd>
+              </div>
+            )}
+            {site.phone && (
+              <div>
+                <dt className="text-xs uppercase tracking-[0.14em] text-saffron-soft">Phone / WhatsApp</dt>
+                <dd><a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`} className="hover:text-saffron-soft">{site.phone}</a></dd>
+              </div>
+            )}
             <div><dt className="text-xs uppercase tracking-[0.14em] text-saffron-soft">Office</dt><dd>{site.office}</dd></div>
           </dl>
           <div className="flex flex-wrap gap-3 pt-2">

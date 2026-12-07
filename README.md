@@ -7,9 +7,21 @@
 visitor -> Caddy (HTTPS) -> Next.js web -> FastAPI api -> Postgres
 ```
 
+For the detailed intake, client sign-in and admin inquiry paths, see the [overall flow diagram](./docs/overall-flow.md).
+For the full module and deployment view, see the [website architecture diagram](./docs/site-architecture.md).
+
 The website's `/api/intake` validates the form, then forwards it to the API with a shared `INTERNAL_TOKEN`. The API is never exposed to the internet.
 
-The blog uses the same private API. Readers can submit comments, which remain pending until an administrator approves them. Blog admins sign in at `/admin/blog` with named accounts. After the first deployment and database migration, create the initial super admin once with `docker compose exec api python -m app.bootstrap_admin`; the dashboard lets the super admin create, edit, deactivate and reset admin accounts. Passwords are hashed and no default credentials are shipped. `ADMIN_API_KEY` remains only for the legacy intake-management API.
+The blog uses the same private API. Readers can submit comments, which remain pending until an administrator approves them. Named administrators sign in at `/admin/blog`. For local or Docker instructions to create the initial owner account, see [Set up the first owner account](backend/README.md#set-up-the-first-owner-account). Passwords are hashed and no default credentials are shipped. `ADMIN_API_KEY` remains only for the legacy intake-management API.
+
+## Roles and case access
+
+- **Owner:** global access to all verticals, services, client requests, approvals, conversations, audit history, and team accounts.
+- **Super user:** access to assigned verticals; oversees service admins and their cases.
+- **Service admin:** access to assigned service cases; can update client/request details, set service progress, approve or reject that service, and communicate with the client after approval.
+- **Client:** separate email-code login; can view only their own profile, requests, service progress, messages, and activity history.
+
+The four verticals are Career Orchestration & Professional Growth, Education & Admissions, Wealth & Property Services, and Immigration & Global Mobility. Approval, progress, and conversation history are tracked independently for each selected service. Shared client/admin messages are retained on that service request and are enabled only after approval.
 
 ## Pages
 
@@ -23,6 +35,9 @@ The blog uses the same private API. Readers can submit comments, which remain pe
 | `/resources` | Guides and checklists (coming soon) |
 | `/blog` and `/blog/[slug]` | Articles, news and reader comments |
 | `/admin/blog` | Admin blog editor and comment moderation |
+| `/admin/login` | Dedicated admin sign-in for consultation requests |
+| `/portal` | Client email-code sign-in and own consultation requests |
+| `/admin/consultations` | Scoped admin view of client requests, service approvals, profile edits, activity and conversations |
 | `/contact` | Client intake form (`?service=` and `?plan=` preselect) |
 | `/legal/[slug]` | Privacy, terms, refunds, cookies, disclaimer (drafts for attorney review) |
 
@@ -36,6 +51,10 @@ cp .env.example .env.local   # fill in what you have
 npm run dev                  # http://localhost:3000
 npm run build && npm start   # production build
 ```
+
+To save local client profiles through FastAPI instead of the website's JSON fallback, follow the SQLite setup in [`backend/README.md`](./backend/README.md), then set `NRI360_API_URL=http://127.0.0.1:8000` and the same `INTERNAL_TOKEN` in the root `.env.local`. Restart the website after changing environment variables.
+
+Client portal sign-in requires SMTP sender credentials and a separate `CLIENT_AUTH_SECRET` in `backend/.env`. Signed-in clients can view their saved contact profile, service progress and approval decisions, shared messages, and activity history; they cannot access other clients' records. Admins can sign in at `/admin/login` and manage only their assigned scope at `/admin/consultations`; the current intake form submits inquiries and does not schedule appointments.
 
 Without `NRI360_API_URL` or `INTAKE_WEBHOOK_URL`, client submissions are validated and saved locally in `backend/nri360-local.json`. The file keeps one client record per email plus the submission history. This local file is ignored by Git.
 
@@ -84,7 +103,7 @@ The project ships with a production Docker setup:
 | `docker-compose.yml` | Caddy (HTTPS) + web + api + Postgres 16, with health checks |
 | `Caddyfile` | Serves your domain, redirects `www` to the bare domain |
 | `deploy/setup-server.sh` | One-time Ubuntu 24.04 hardening: updates, firewall, fail2ban, Docker, swap, deploy user, SSH keys only |
-| `deploy/server.env.example` | Server secrets: `DOMAIN`, `POSTGRES_PASSWORD`, `INTERNAL_TOKEN`, `ADMIN_API_KEY`, `IP_HASH_SALT` |
+| `deploy/server.env.example` | Server secrets and SMTP settings for client verification codes |
 | `deploy/backup-db.sh` | Nightly `pg_dump` with 14-day retention (add to cron) |
 | `.github/workflows/deploy.yml` | On push to `main`: test the API, build both images, push to GitHub Container Registry, deploy over SSH |
 

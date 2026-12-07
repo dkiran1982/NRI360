@@ -232,6 +232,13 @@ export function Header() {
           >
             Book a consultation
           </Link>
+          <Link
+            href="/portal"
+            onClick={closeMenus}
+            className="py-2 text-center text-sm font-semibold text-mist hover:text-white md:py-0"
+          >
+            Client login
+          </Link>
         </nav>
       </div>
     </header>

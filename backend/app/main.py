@@ -7,7 +7,7 @@ from sqlalchemy import text
 
 from .config import get_settings
 from .db import engine
-from .routers import admin, blog, intake
+from .routers import admin, blog, client_auth, consultations, intake
 
 logging.basicConfig(level=logging.INFO)
 settings = get_settings()
@@ -50,6 +50,8 @@ async def health():
 
 app.include_router(intake.router)
 app.include_router(admin.router)
+app.include_router(client_auth.router)
+app.include_router(consultations.router)
 app.include_router(blog.public_router)
 app.include_router(blog.auth_router)
 app.include_router(blog.admin_router)

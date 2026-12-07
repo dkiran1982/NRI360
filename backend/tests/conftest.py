@@ -4,6 +4,9 @@ import os
 os.environ["DATABASE_URL"] = os.environ.get("TEST_DATABASE_URL", "sqlite+aiosqlite:///./test.db")
 os.environ["INTERNAL_TOKEN"] = "test-internal"
 os.environ["ADMIN_API_KEY"] = "test-admin"
+os.environ["CLIENT_AUTH_SECRET"] = "test-client-auth-secret-with-32-bytes"
+os.environ["SMTP_HOST"] = "mail.test"
+os.environ["SMTP_FROM_EMAIL"] = "portal@nri360.test"
 os.environ["ENVIRONMENT"] = "test"
 
 import pytest  # noqa: E402

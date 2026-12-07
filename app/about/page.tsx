@@ -25,7 +25,10 @@ export default function About() {
               and we work with licensed professionals for the parts that need them: immigration attorneys for legal advice and filings,
               a registered investment adviser for investment advice, CPAs for tax, and a RERA-registered partner for property.
             </p>
-            <p>[Add your own story here: how you came to the US, what you saw friends and family struggle with, and why you started NRI360.]</p>
+            <p>
+              Our approach is practical: understand your priorities, map the decisions that affect one another, and turn them into
+              clear next steps. You can begin with one service and bring in qualified partners when your situation calls for them.
+            </p>
           </div>
           <aside id="founder" className="card scroll-mt-24 space-y-4">
             <div className="flex items-center gap-4">
@@ -46,7 +49,6 @@ export default function About() {
             <div className="flex flex-wrap gap-1.5">
               <span className="chip">PhD, Chemical Physics</span><span className="chip">AI architect</span><span className="chip">Dallas, TX</span>
             </div>
-            <p className="text-xs text-muted">[Replace the KD circle with a professional photo.]</p>
           </aside>
         </div>
       </section>

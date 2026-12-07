@@ -14,8 +14,8 @@ export default function Pricing() {
     <>
       <PageHero
         eyebrow="Pricing and payments"
-        title="Clear packages, secure payment"
-        text="Start with a consultation or go straight to a package. Payments run on a secure hosted checkout page; NRI360 never sees or stores your card details."
+        title="A clear place to start"
+        text="Explore the services and choose a package to discuss. Pricing depends on scope; we will confirm the recommended package, fees and next steps before you commit."
       />
       <section className="py-16">
         <div id="packages" className="wrap grid scroll-mt-24 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -49,12 +49,12 @@ export default function Pricing() {
         </div>
         <div className="wrap mt-8 grid gap-6 md:grid-cols-[1.2fr_.8fr]">
           <div className="card">
-            <h2 className="font-semibold">Ways to pay</h2>
-            <p className="mt-2 text-sm text-muted">US clients pay by card, Apple Pay, Google Pay or bank transfer (ACH). Clients paying from India can use UPI, cards or net banking.</p>
+            <h2 className="font-semibold">Payment options</h2>
+            <p className="mt-2 text-sm text-muted">Once the scope and fees are agreed, we will confirm the available payment options before work begins.</p>
           </div>
           <div className="card">
-            <h2 className="font-semibold">Paying an invoice?</h2>
-            <p className="mt-2 text-sm text-muted">For custom packages we email you a secure invoice link. See our <Link href="/legal/refunds" className="font-semibold text-saffron-ink hover:underline">refund and cancellation policy</Link>.</p>
+            <h2 className="font-semibold">What happens next?</h2>
+            <p className="mt-2 text-sm text-muted">Request a package to discuss scope and pricing. Before you pay, review our <Link href="/legal/refunds" className="font-semibold text-saffron-ink hover:underline">refund and cancellation policy</Link>.</p>
           </div>
         </div>
       </section>

@@ -94,11 +94,19 @@ async def require_current_admin(
     return record.admin
 
 
-async def require_super_admin(
+async def require_owner(
     admin: AdminUser = Depends(require_current_admin),
 ) -> AdminUser:
-    if admin.role != "super_admin":
-        raise HTTPException(status.HTTP_403_FORBIDDEN, "Super admin access required")
+    if admin.role != "owner":
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Owner access required")
+    return admin
+
+
+async def require_vertical_manager(
+    admin: AdminUser = Depends(require_current_admin),
+) -> AdminUser:
+    if admin.role not in {"owner", "super_user"}:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Owner or super user access required")
     return admin
 
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { serviceGroups, statuses } from "@/lib/intake";
+import { getProfileApproach, serviceGroups, statuses, type ProfileApproach } from "@/lib/intake";
 
 type Errors = Record<string, string>;
 
@@ -78,6 +78,7 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
   const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [msg, setMsg] = useState("");
+  const [approach, setApproach] = useState<ProfileApproach | null>(null);
 
   const more = useMemo(() => {
     const set = new Set<string>();
@@ -96,12 +97,24 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
       consentContact: f.get("consentContact") === "on",
       consentLegal: f.get("consentLegal") === "on",
     };
+    const nextApproach = getProfileApproach({
+      services: picked,
+      status: statuses.find((status) => status === f.get("status")) ?? "Other",
+      urgency: String(f.get("urgency") || ""),
+      admLevel: String(f.get("admLevel") || ""),
+      admIntake: String(f.get("admIntake") || ""),
+      admField: String(f.get("admField") || ""),
+      propCity: String(f.get("propCity") || ""),
+      propType: String(f.get("propType") || ""),
+      eb1aField: String(f.get("eb1aField") || ""),
+    });
     setState("sending");
     setErrors({});
     try {
       const res = await fetch("/api/intake", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       const json = await res.json();
       if (res.ok && json.ok) {
+        setApproach(nextApproach);
         setState("done");
         setMsg("Thank you. We received your profile and will reply within one business day.");
         return;
@@ -116,7 +129,44 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
   }
 
   if (state === "done") {
-    return <p role="status" className="rounded-2xl border border-saffron-soft bg-saffron/10 p-6 text-white">{msg}</p>;
+    return (
+      <section aria-labelledby="profile-approach-title" className="rounded-2xl border border-saffron/40 bg-navy-deep/90 p-6 text-white shadow-xl">
+        <p role="status" className="text-sm font-semibold text-saffron-soft">{msg}</p>
+        <div className="mt-5">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-saffron-soft">Based on your profile</p>
+          <h2 id="profile-approach-title" className="mt-2 text-2xl font-bold">Suggested coordination approach</h2>
+          <p className="mt-2 text-sm text-mist">These are practical starting points for the services you selected.</p>
+        </div>
+        <ol className="mt-5 grid gap-3">
+          {approach?.steps.map((step, index) => (
+            <li key={step.service} className="flex gap-3 rounded-xl border border-white/10 bg-white/5 p-4">
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-saffron text-sm font-bold text-navy">
+                {index + 1}
+              </span>
+              <div>
+                <h3 className="font-semibold text-white">{step.service}</h3>
+                <p className="mt-1 text-sm leading-6 text-mist">{step.action}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        {approach && (
+          <div className="mt-4 rounded-xl border border-white/10 p-4">
+            <h3 className="font-semibold text-white">Timing and context</h3>
+            <p className="mt-2 text-sm leading-6 text-mist">{approach.timing}</p>
+            <p className="mt-2 text-sm leading-6 text-mist">{approach.context}</p>
+            {approach.focus.length > 0 && (
+              <ul className="mt-3 space-y-1 text-sm text-mist">
+                {approach.focus.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            )}
+          </div>
+        )}
+        <p className="mt-4 text-xs leading-5 text-mist">
+          These suggestions are general coordination guidance, not legal, investment, or tax advice. They do not assess eligibility or guarantee an outcome; qualified professionals provide advice in their respective areas.
+        </p>
+      </section>
+    );
   }
 
   const err = (k: string) => errors[k] && <span className="text-xs font-normal text-[#ffb3a3]">{errors[k]}</span>;
