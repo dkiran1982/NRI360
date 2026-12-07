@@ -1,11 +1,19 @@
 export type Pillar = "career" | "education" | "wealth-property" | "immigration";
 
+export type CourseTrack = {
+  title: string;
+  summary: string;
+  courses: string[];
+  icon: "ai" | "cloud" | "digital";
+};
+
 export type Service = {
   slug: string;
   pillar: Pillar;
   name: string;
   summary: string;
   intro: string;
+  courseTracks?: CourseTrack[];
   includes: string[];
   steps: { title: string; text: string }[];
   tags: string[];
@@ -86,32 +94,47 @@ export const services: Service[] = [
     slug: "admissions",
     pillar: "education",
     name: "Higher education and admissions",
-    summary: "Guidance for undergraduate, master's and PhD admissions in the US.",
+    summary: "Personalized US undergraduate, master's and PhD admissions guidance, from program research and application planning to comparing offers.",
     intro:
-      "Choosing programs, telling your story and finding funding are the hard parts of US admissions. We guide students and families through each one, from the first shortlist to the final decision.",
+      "A strong application starts with the right academic and personal fit, a realistic plan, and a clear way to tell your story. We help students and families navigate US undergraduate, master's and PhD admissions - from understanding goals, budget and timelines to researching programs, preparing applications and comparing offers.",
     includes: [
-      "School shortlist and admission strategy",
-      "Statement of purpose and resume review",
-      "PhD advisor outreach and research fit",
-      "Assistantship and scholarship search",
-      "Interview preparation",
+      "Academic profile, interests, goals, budget and timeline assessment",
+      "A balanced program shortlist based on fit, requirements, cost and selectivity",
+      "Application calendar, deadline tracking and document checklist",
+      "Feedback on student-authored essays, statements of purpose, resumes/CVs and recommendation plans",
+      "PhD research-fit exploration and faculty outreach strategy",
+      "Scholarship and assistantship research, plus funding comparison",
+      "Interview preparation and offer evaluation",
     ],
     steps: [
-      { title: "Profile", text: "Academic record, goals, budget and target intake." },
-      { title: "Shortlist", text: "Reach, match and safer programs with clear reasons for each." },
-      { title: "Applications", text: "Statements, resumes and recommendation planning." },
-      { title: "Decision", text: "Comparing offers, funding and next steps." },
+      { title: "Understand your profile", text: "Review academics, interests, experience, goals, budget and target intake." },
+      { title: "Find the right fit", text: "Build a balanced shortlist and understand each program's requirements and deadlines." },
+      { title: "Prepare your applications", text: "Organize materials, refine student-authored essays and plan recommendations and interviews." },
+      { title: "Compare and decide", text: "Evaluate admission offers, funding, cost and next steps before you commit." },
     ],
-    tags: ["Undergrad", "MS", "PhD"],
-    partnerNote: "Student visa questions are referred to a licensed immigration attorney.",
+    tags: ["Undergrad", "Master's", "PhD", "Funding"],
+    partnerNote:
+      "We guide the admissions process but do not guarantee admission or funding. Student visa advice and filings are handled by licensed immigration attorneys.",
     faqs: [
       {
         q: "Do you guarantee admission?",
         a: "No. No admission is ever guaranteed. We help you build the strongest application you can and choose programs that fit.",
       },
       {
+        q: "Which degree levels do you support?",
+        a: "We support US undergraduate, master's and PhD applications. The right preparation depends on your academic background, target field and application cycle.",
+      },
+      {
+        q: "Do you write application essays for students?",
+        a: "No. Your essays and statements must be your own work. We provide feedback to help you communicate your experiences, goals and fit clearly.",
+      },
+      {
         q: "Do you help with PhD applications specifically?",
-        a: "Yes. PhD support includes research fit, advisor outreach and funding through assistantships and scholarships.",
+        a: "Yes. We help explore research fit, plan faculty outreach and identify potential assistantship and scholarship opportunities.",
+      },
+      {
+        q: "Can you help with student visas?",
+        a: "We can help you understand when visa guidance is needed and refer you to a licensed immigration attorney. We do not provide immigration legal advice or file visa applications.",
       },
     ],
     pricingKey: "admissions",
@@ -124,8 +147,28 @@ export const services: Service[] = [
       "Practical tech and Digital Marketing training for career advancement, restarting after a gap, starting a first career, or understanding technology applications in your business.",
     intro:
       "Whether you are updating skills to advance your career, restarting after a gap, preparing for your first role, or a business owner exploring technology applications, we match training to your goals. Tracks include Forward Deployed Engineer (FDE), AI/ML, DevOps, cloud data engineering, AWS, Digital Marketing, GenAI and agentic AI. Build practical projects, then get focused job-search support if you are pursuing a role.",
+    courseTracks: [
+      {
+        title: "AI & product engineering",
+        summary: "Build practical skills for designing and delivering useful AI-powered applications.",
+        courses: ["Forward Deployed Engineer (FDE)", "AI & machine learning (AI/ML)", "Generative AI", "Agentic AI"],
+        icon: "ai",
+      },
+      {
+        title: "Cloud, data & DevOps",
+        summary: "Learn the foundations behind cloud platforms, data pipelines and reliable deployments.",
+        courses: ["Cloud data engineering", "AWS", "DevOps"],
+        icon: "cloud",
+      },
+      {
+        title: "Digital marketing & business technology",
+        summary: "Grow digital marketing skills or explore practical technology use cases for your business.",
+        courses: ["Digital Marketing", "AI, cloud & data use cases"],
+        icon: "digital",
+      },
+    ],
     includes: [
-      "Training tracks: Forward Deployed Engineer (FDE), AI/ML, DevOps, cloud data engineering, AWS, Digital Marketing, GenAI and agentic AI",
+      "Goal-based training tracks across technology, cloud, data, DevOps and Digital Marketing",
       "Learning paths for career advancement, career restarts, students and young people starting out, and business owners exploring technology",
       "Hands-on projects for your portfolio and certification preparation",
       "For business owners: guided exploration of practical AI, cloud and data applications for your business",
@@ -163,30 +206,37 @@ export const services: Service[] = [
     slug: "pr-and-digital-marketing",
     pillar: "career",
     name: "PR and digital marketing",
-    summary: "Visibility for professionals and small businesses, in the Indian community and beyond.",
+    summary: "Build a credible public profile and reach the right audiences with a connected PR and digital marketing plan.",
     intro:
-      "Good work deserves to be seen. We help professionals and small businesses build a public presence through media, speaking and digital channels.",
+      "Public relations builds trust and visibility through earned media, thought leadership and community relationships. Digital marketing helps the right audiences find and engage with you online. We shape a connected plan for professionals growing their reputation and businesses building awareness and inquiries.",
     includes: [
-      "Media outreach and press features",
-      "Speaking and podcast placement",
-      "Social media and content strategy",
-      "Website, SEO and digital campaigns",
+      "PR strategy, brand story and key messages for the audiences you want to reach",
+      "Media relations, press materials and journalist outreach",
+      "Thought leadership through bylines, speaking, podcast outreach and interview preparation",
+      "Social media content strategy and an editorial calendar",
+      "Website messaging, search engine optimization (SEO) and online visibility",
+      "Digital campaign planning and execution across relevant channels",
+      "Performance reviews covering reach, engagement, site traffic and inquiries",
     ],
     steps: [
-      { title: "Story", text: "What you do, who should know, and why it matters." },
-      { title: "Channels", text: "The media, events and platforms that reach that audience." },
-      { title: "Launch", text: "Pitches, content and campaigns." },
-      { title: "Measure", text: "Coverage, reach and leads, reviewed monthly." },
+      { title: "Discover", text: "Clarify your goals, audience, strengths and current public presence." },
+      { title: "Plan", text: "Set your story, priority channels, content themes and measures of progress." },
+      { title: "Create and reach", text: "Prepare content, conduct media outreach and run relevant digital campaigns." },
+      { title: "Review and refine", text: "Review results together and adjust the plan based on what is resonating." },
     ],
-    tags: ["Earned media", "Digital"],
+    tags: ["Media relations", "Thought leadership", "SEO", "Digital campaigns"],
     faqs: [
       {
-        q: "Can PR help my EB-1A case?",
-        a: "We do not sell media coverage as immigration evidence. Paid placements carry little weight with USCIS. We focus on genuine visibility for your work.",
+        q: "Do you guarantee press coverage, rankings or leads?",
+        a: "No. Editorial coverage, search rankings and business results depend on factors outside our control. We plan and execute the work, track agreed measures and refine the approach without promising specific outcomes.",
       },
       {
         q: "Do you work with small businesses?",
-        a: "Yes. We support local businesses and professionals with PR and digital marketing.",
+        a: "Yes. We help small businesses clarify their story, reach the right audiences and build a practical mix of PR and digital marketing activity.",
+      },
+      {
+        q: "Can media coverage be used for an EB-1A case?",
+        a: "We do not sell media coverage as immigration evidence. Paid placements are different from independent recognition; a licensed immigration attorney should assess whether any material is relevant to a case.",
       },
     ],
   },
@@ -230,32 +280,46 @@ export const services: Service[] = [
     pillar: "wealth-property",
     name: "Financial advocacy",
     summary:
-      "We take on the money problems that are hard to solve from abroad, and stay with them until they are resolved.",
+      "Case-by-case administrative coordination for stuck banking, transfer, refund, insurance and paperwork issues in India, with clear follow-up and no outcome guarantees.",
     intro:
-      "Frozen accounts, stuck transfers and unpaid claims are hard to fix from 8,000 miles away. We take the case, follow up with banks, insurers and offices in India, and keep you updated until it is closed.",
+      "When a bank, insurer or service provider stops responding, distance can make every follow-up harder. We help organize the timeline and paperwork, identify the right contact points, and coordinate follow-ups with your authorization. The institution makes the decisions and controls its timelines; we cannot guarantee a resolution. We do not access your accounts or provide legal or tax advice.",
     includes: [
-      "Indian bank, KYC and frozen account issues",
-      "Stuck transfers, refunds and repatriation",
-      "Insurance claims and maturity payouts",
-      "Inheritance, nominee and succession paperwork",
-      "Tax notices, coordinated with our CPA partner",
+      "Administrative follow-up for Indian bank, KYC, account-service and frozen-account issues",
+      "Document and status follow-up for delayed transfers, refunds and repatriation requests",
+      "Insurance claim or maturity-payout paperwork coordination with the provider",
+      "Organization of nominee and succession documents, with legal questions referred to a licensed lawyer",
+      "A dated case timeline, contact log, document checklist and agreed next steps",
+      "Coordination with a CPA or Enrolled Agent when a matter involves a tax notice or tax question",
     ],
     steps: [
-      { title: "Open", text: "You tell us the problem and share the documents it needs." },
-      { title: "Plan", text: "We identify who to contact and what each side needs." },
-      { title: "Follow up", text: "Calls, letters and visits until the issue moves." },
-      { title: "Close", text: "Resolution confirmed and documented for you." },
+      { title: "Clarify the issue", text: "Describe what happened, the institution involved and the outcome you are seeking." },
+      { title: "Organize the record", text: "Build a timeline and checklist from the documents and correspondence you choose to share." },
+      { title: "Coordinate follow-up", text: "With your authorization, route questions and status requests through appropriate institution channels." },
+      { title: "Track next steps", text: "Record responses and open actions, then coordinate a suitable professional referral if the issue needs legal or tax advice." },
     ],
-    tags: ["KYC", "Succession", "Claims"],
-    partnerNote: "Legal disputes are referred to a licensed lawyer, and tax matters to our CPA partner.",
+    tags: ["Bank follow-up", "Transfers & claims", "Case tracking"],
+    partnerNote:
+      "This is administrative coordination, not legal, tax, investment or banking advice. Banks, insurers and other institutions control their decisions and timelines; we do not handle or transfer funds or guarantee outcomes. A licensed lawyer handles legal disputes, and a CPA or Enrolled Agent handles tax advice and filings. Never share bank passwords or one-time codes with us.",
     faqs: [
       {
-        q: "What does financial advocacy cover?",
-        a: "Problems that are hard to fix from abroad: frozen or KYC-blocked accounts, stuck transfers and refunds, insurance claims, nominee and succession paperwork, and following up with Indian banks and offices until the issue is closed.",
+        q: "What kinds of financial issues can you help coordinate?",
+        a: "Depending on the institution and authorization, we can help organize follow-up for bank or KYC issues, delayed transfers or refunds, insurance claims, and nominee or succession paperwork. Legal and tax questions go to licensed professionals.",
       },
       {
         q: "Do you need my bank passwords?",
-        a: "Never. We will never ask for passwords or one-time codes. We work with documents and authorizations you provide.",
+        a: "No. We never ask for passwords or one-time codes, and we do not log in to or operate your accounts. Share only the documents needed for the agreed follow-up, using an appropriate secure channel.",
+      },
+      {
+        q: "Can you guarantee that my account, transfer or claim will be resolved?",
+        a: "No. We can coordinate documented follow-up, but the bank, insurer or other institution controls its decisions and response times.",
+      },
+      {
+        q: "Do you handle legal disputes or tax notices?",
+        a: "We do not provide legal or tax advice or represent you in disputes. A licensed lawyer handles legal matters; a CPA or Enrolled Agent provides tax advice and responds to tax matters.",
+      },
+      {
+        q: "How is financial advocacy priced?",
+        a: "It is scoped as a case-by-case engagement. We confirm the proposed scope and quote before work begins; any fees charged by institutions or professional partners are separate.",
       },
     ],
     pricingKey: "advocacy",
@@ -264,32 +328,46 @@ export const services: Service[] = [
     slug: "financial-management",
     pillar: "wealth-property",
     name: "Financial management",
-    summary: "The day-to-day money work: accounts, transfers, compliance and budgets.",
+    summary: "Cross-border coordination for US and India accounts, transfers, reporting calendars and household cash flow, with qualified professionals providing tax and investment advice.",
     intro:
-      "Keeping two countries' accounts in order takes steady work. We help you set up the right accounts, plan transfers and stay on top of reporting, with tax filings handled by our CPA partner.",
+      "When your finances span the US and India, account paperwork, transfer timing and reporting dates can be hard to keep in one view. We help organize records, coordinate bank and professional follow-ups, and build a practical household cash-flow picture. Banks make account and transfer decisions; CPAs or Enrolled Agents handle tax advice and filings, and a registered adviser handles investment advice.",
     includes: [
-      "NRE, NRO and FCNR account setup and conversion",
-      "Repatriation and remittance planning",
-      "FBAR and FATCA reporting coordination",
-      "DTAA coordination with our CPA partner",
-      "Household budgets across two countries",
+      "A clear inventory of US and India accounts, recurring obligations and cross-border money flows",
+      "Bank-led coordination for NRE, NRO and FCNR account opening, updates or conversion; eligibility depends on your status and bank requirements",
+      "Transfer and repatriation paperwork coordination with your bank and qualified tax professional",
+      "Document organization and calendar coordination for FBAR, Form 8938, FATCA-related requests and 15CA/CB where applicable",
+      "DTAA-related document coordination with a CPA or Enrolled Agent, who determines tax treatment and prepares filings",
+      "A household cash-flow view for recurring expenses and planned transfers across both countries",
     ],
     steps: [
-      { title: "Inventory", text: "Every account and obligation in one list." },
-      { title: "Set up", text: "The right accounts for your status and plans." },
-      { title: "Calendar", text: "Reporting and filing dates, with reminders." },
-      { title: "Maintain", text: "Ongoing support as your situation changes." },
+      { title: "Map your picture", text: "List accounts, recurring obligations, upcoming transfers and the questions you want to resolve." },
+      { title: "Coordinate with partners", text: "Organize paperwork and follow-ups with your banks, CPA or Enrolled Agent, and registered adviser as needed." },
+      { title: "Build a calendar", text: "Track document requests, bank follow-ups and reporting dates confirmed by your professional partners." },
+      { title: "Review and update", text: "Keep records and cash-flow priorities current as your family, accounts or cross-border plans change." },
     ],
-    tags: ["FBAR", "Form 8938", "15CA/CB"],
-    partnerNote: "Tax filings and tax advice are provided by a CPA or Enrolled Agent partner.",
+    tags: ["NRE / NRO / FCNR", "Cross-border coordination", "Reporting calendar"],
+    partnerNote:
+      "NRI360 provides coordination, not tax or investment advice, tax-return preparation, banking services or money transfers. A CPA or Enrolled Agent provides tax advice and filings; a registered investment adviser provides investment advice; banks determine account and transfer requirements. Never share bank passwords or one-time codes with us.",
     faqs: [
       {
-        q: "Do you file my taxes?",
-        a: "No. Tax filings are handled by our CPA or Enrolled Agent partner. We gather what they need and keep the calendar.",
+        q: "Do you provide tax advice or file my tax returns?",
+        a: "No. A CPA or Enrolled Agent partner determines your tax obligations, provides tax advice and prepares filings. We can help organize records and coordinate follow-ups.",
       },
       {
         q: "Which Indian accounts should I have?",
-        a: "It depends on your status and plans. We walk you through NRE, NRO and FCNR options with our partners.",
+        a: "That depends on your residential status, goals, current rules and the bank's requirements. We can help organize the questions and coordinate with your bank and tax professional; they advise on suitability and eligibility.",
+      },
+      {
+        q: "Can you make transfers or log in to my accounts?",
+        a: "No. We do not access or operate your bank accounts, and we never ask for passwords or one-time codes. We can help organize paperwork and follow-ups; you use your bank or authorized provider to complete transactions.",
+      },
+      {
+        q: "How do you help with FBAR, Form 8938 or FATCA requests?",
+        a: "We help organize account records and track document requests. Your CPA or Enrolled Agent determines which filings apply to you and prepares any required returns or reports.",
+      },
+      {
+        q: "Do you provide investment advice?",
+        a: "No. Investment advice, when needed, is provided by a registered investment adviser partner under their own engagement.",
       },
     ],
   },
@@ -297,33 +375,51 @@ export const services: Service[] = [
     slug: "property-in-india",
     pillar: "wealth-property",
     name: "Property in India",
-    summary: "Rentals, purchases, sales and upkeep, handled through a RERA-registered partner on the ground.",
+    summary: "Coordinated support for buying, renting, managing and selling residential property in India through an on-the-ground partner.",
     intro:
-      "Owning property in India while living in the US means tenants, repairs, taxes and paperwork you cannot handle in person. We manage it through a RERA-registered partner in your city and keep you updated with photos and reports.",
+      "Buying, renting out, maintaining or selling a home in India from the US can involve many local moving parts. We coordinate with an on-the-ground real-estate partner, help organize decisions and approvals, and keep you informed with clear updates. Service availability varies by city; independent legal and tax professionals handle title, transaction advice and tax matters.",
     includes: [
-      "Tenant search, agreements and rent collection",
-      "Buying and selling support",
-      "Periodic inspections with photos",
-      "Maintenance and property tax follow-up",
-      "Power of attorney coordination",
-      "Open plots, flats, apartments and independent houses",
+      "Purchase support: requirements, property shortlists, site-visit coordination and offer follow-up",
+      "Rental support: listing preparation, tenant search, lease-document coordination and rent collection follow-up",
+      "Ongoing care: scheduled inspections with photos, maintenance coordination and owner-approved repairs",
+      "Property administration: follow-up on utility bills, society dues, property-tax dates and renewals",
+      "Sale support: local market review, listing and viewing coordination, offer follow-up and closing checklists",
+      "Residential support for flats, apartments, independent houses and open plots, subject to local coverage",
+      "Document and power-of-attorney coordination based on guidance from your independent lawyer",
     ],
     steps: [
-      { title: "Onboard", text: "Property details, documents and your goals." },
-      { title: "Inspect", text: "A first visit and a condition report with photos." },
-      { title: "Manage", text: "Tenants, rent, maintenance and taxes." },
-      { title: "Report", text: "Regular updates and an annual summary." },
+      { title: "Understand your plan", text: "Share the property location, ownership details, priorities and whether you plan to buy, rent, manage or sell." },
+      { title: "Confirm local support", text: "We check partner coverage, agree the scope and reporting cadence, and clarify which decisions need your approval." },
+      { title: "Coordinate the work", text: "The local partner coordinates agreed visits, tenant or buyer activity, maintenance and transaction follow-ups." },
+      { title: "Review and decide", text: "Receive updates, photos and open items so you can make informed decisions from wherever you are." },
     ],
-    tags: ["RERA", "POA"],
-    partnerNote: "Property transactions are handled through a RERA-registered partner. Confirm local coverage before engagement.",
+    tags: ["Buying & selling", "Rentals", "Property care", "Local partner"],
+    partnerNote:
+      "Property work is coordinated through our on-the-ground, RERA-registered real-estate partner; services and coverage vary by city. An independent lawyer should advise on title, contracts, conveyance and powers of attorney. A qualified tax professional should advise on tax and repatriation. We do not guarantee tenants, rental income, property value, sale timing or investment returns.",
     faqs: [
       {
-        q: "Which cities do you cover?",
-        a: "Coverage depends on the city and service. Contact us with the property's location and we will confirm availability.",
+        q: "Which cities and property types do you support?",
+        a: "Coverage depends on the property's location and the service needed. We can check availability for flats, apartments, independent houses and open plots before you engage.",
       },
       {
-        q: "Can you help me sell a property?",
-        a: "Yes. Sales are handled through our RERA-registered partner, with tax and repatriation coordinated with our CPA partner.",
+        q: "Can you help me buy or sell a property?",
+        a: "Yes. Our local partner can coordinate property search, visits, listing, buyer or seller follow-up and transaction checklists where available. Engage an independent lawyer for title checks, contract advice and conveyance; we do not guarantee a transaction or sale price.",
+      },
+      {
+        q: "Can you manage a rental while I live abroad?",
+        a: "Where local coverage is available, the partner can coordinate listing and tenant search, lease-document follow-up, rent tracking, inspections and maintenance. Scope, reporting and approval arrangements are agreed before work starts.",
+      },
+      {
+        q: "How are repairs and expenses approved?",
+        a: "We agree an approval and communication process with you before ongoing work begins. The partner shares the details of proposed work so you can review and approve expenses according to that arrangement.",
+      },
+      {
+        q: "How is the service priced?",
+        a: "Pricing depends on location and scope. The monthly quote shown is for ongoing property care; ask us for a scope-specific quote for buying, selling or one-time coordination.",
+      },
+      {
+        q: "Do you provide legal, tax or investment advice?",
+        a: "No. NRI360 coordinates property services. An independent lawyer advises on title, contracts and powers of attorney; a qualified tax professional advises on tax and repatriation. We do not provide investment advice or promise a financial return.",
       },
     ],
     pricingKey: "property",
@@ -333,34 +429,43 @@ export const services: Service[] = [
     pillar: "immigration",
     name: "Immigration coordination",
     summary:
-      "Our partner attorneys give the legal advice and handle filings. We keep your documents organized and your deadlines on track.",
+      "Keep immigration documents, agreed milestones and communication organized while licensed attorneys provide legal advice and handle filings.",
     intro:
-      "Visa changes affect your career and your money. Licensed immigration attorneys advise and file; NRI360 keeps everything around the case organized, so nothing slips.",
+      "Immigration matters can affect work, education, family and plans across the US and India. NRI360 helps you stay organized around your case: we coordinate with your licensed attorney, organize documents and attorney-confirmed milestones, and keep related career and financial plans in view. Your attorney - not NRI360 - advises on legal options and prepares or files immigration documents.",
     includes: [
-      "Referral to a licensed immigration attorney",
-      "Document gathering for attorney filings",
-      "Visa change and status maintenance coordination",
-      "Priority date and visa bulletin tracking",
-      "B1/B2 visitor visa coordination",
-      "Career and money planning around your case",
+      "Referral to a licensed immigration attorney or coordination with your existing counsel",
+      "Case intake and a summary of your goals, current stage and timeline for your attorney",
+      "Document checklist, collection and organization based on counsel's requirements",
+      "Administrative tracking of attorney-confirmed milestones, appointments and follow-ups",
+      "Priority date and Visa Bulletin monitoring where relevant, with case-specific interpretation left to your attorney",
+      "Visitor visa coordination, including document organization and interview logistics",
+      "Career, education and financial planning coordination around attorney guidance",
     ],
     steps: [
-      { title: "Intake", text: "Your situation, goals and timelines." },
-      { title: "Attorney", text: "A licensed immigration attorney advises on options and filings." },
-      { title: "Organize", text: "We gather documents and track deadlines with you." },
-      { title: "Plan around it", text: "Career and money decisions timed to your case." },
+      { title: "Map your situation", text: "Outline your goals, current case stage and key dates already confirmed by counsel." },
+      { title: "Connect with counsel", text: "Coordinate with a licensed attorney partner or your existing attorney." },
+      { title: "Organize the case", text: "Track document requests, appointments and agreed milestones in one clear checklist." },
+      { title: "Coordinate next steps", text: "Keep follow-ups moving and align related career, education or financial plans with attorney guidance." },
     ],
-    tags: ["Attorney-led"],
+    tags: ["Attorney-led", "Case coordination", "Document organization"],
     partnerNote:
-      "All immigration legal advice and filings are handled by licensed immigration attorneys. NRI360 is not a law firm.",
+      "NRI360 is not a law firm and does not provide immigration legal advice or representation. Licensed immigration attorneys provide legal advice and handle immigration filings.",
     faqs: [
       {
-        q: "Are you a law firm?",
-        a: "No. NRI360 provides coordination and organization. Legal advice and representation before USCIS come from licensed immigration attorneys we work with.",
+        q: "Does NRI360 provide immigration legal advice or file applications?",
+        a: "No. NRI360 provides coordination and organization, not legal advice or representation. A licensed immigration attorney advises on your options and prepares or files immigration applications.",
       },
       {
         q: "Who do I pay for legal work?",
         a: "Attorney and USCIS fees are paid directly to the law firm and the government, not to NRI360.",
+      },
+      {
+        q: "Can you coordinate with my current immigration attorney?",
+        a: "Yes. With your authorization, we can help organize documents and coordinate agreed updates and milestones with your existing counsel.",
+      },
+      {
+        q: "Can you guarantee an approval or a processing time?",
+        a: "No. Immigration decisions and processing times are determined by government agencies. We help keep coordination and agreed follow-ups organized but cannot guarantee an outcome or timeline.",
       },
     ],
   },
@@ -368,33 +473,42 @@ export const services: Service[] = [
     slug: "eb1a-profile-orchestration",
     pillar: "immigration",
     name: "EB-1A Profile Orchestration",
-    summary: "A multi-year plan to build the record the extraordinary ability category asks for.",
+    summary: "A long-term, evidence-led plan to develop and organize an authentic EB-1A profile for attorney review.",
     intro:
-      "EB-1A needs no employer sponsor and no labor certification. It does need evidence. We help you map your achievements to the ten criteria and build what is missing; your attorney decides when and how to file.",
+      "A strong EB-1A profile is built from genuine achievements, credible evidence and a clear account of their significance. We help map your record, plan meaningful next steps and organize supporting evidence for your licensed immigration attorney. Our ideal goal is a coherent profile prepared to support a strong final-merits determination; only USCIS decides the case, and approval is never guaranteed.",
     includes: [
-      "Criteria gap assessment",
-      "Publication, judging and speaking roadmap",
-      "Recommendation letter planning",
-      "Evidence organization for your attorney",
-      "Monthly progress check-ins",
+      "Achievement and evidence mapping against the EB-1A criteria, with legal interpretation left to your attorney",
+      "A personalized roadmap for authentic contributions, recognition, publications, judging or speaking",
+      "Milestones for documenting the significance and reach of your work over time",
+      "Recommendation-letter planning focused on independent, evidence-backed perspectives",
+      "Organized evidence files and progress summaries for your attorney's review",
+      "Monthly check-ins to review progress and adjust the development plan",
     ],
     steps: [
-      { title: "Map", text: "Your achievements against the ten regulatory criteria." },
-      { title: "Roadmap", text: "Publications, judging, speaking and recognition to build over 12 to 24 months." },
-      { title: "Build", text: "Monthly check-ins as the record grows." },
-      { title: "Hand off", text: "Organized evidence for your attorney, who prepares and files the petition." },
+      { title: "Map your record", text: "Inventory your achievements and supporting evidence; your attorney advises on legal criteria and eligibility." },
+      { title: "Set a roadmap", text: "Choose realistic, authentic milestones for building and documenting your work and recognition." },
+      { title: "Develop and document", text: "Track progress and gather credible evidence that shows the context and impact of your contributions." },
+      { title: "Prepare for review", text: "Organize the record for your licensed attorney to assess, advise on and, if appropriate, use in a petition." },
     ],
-    tags: ["EB-1A", "EB-2 NIW", "O-1A"],
+    tags: ["Evidence roadmap", "Sustained acclaim", "Attorney review"],
     partnerNote:
-      "USCIS asks for evidence meeting at least three of the ten criteria (8 CFR 204.5(h)(3)), or a one-time major internationally recognized award, plus sustained acclaim. Your attorney prepares and files the petition.",
+      "NRI360 is not a law firm. We do not provide immigration legal advice, determine eligibility or file petitions. A licensed immigration attorney independently assesses your case and handles legal strategy and filing.",
     faqs: [
       {
         q: "How long does EB-1A Profile Orchestration take?",
-        a: "It depends on where you start. Some clients already have strong evidence and need it organized. Others need 12 to 24 months to build publications, judging experience or press coverage.",
+        a: "It depends on your existing record and goals. Some profiles need organization; others may need 12 to 24 months or longer to develop and document meaningful achievements. A timeline cannot guarantee eligibility or approval.",
       },
       {
         q: "Do you file the petition?",
         a: "No. Your immigration attorney prepares and files the petition. We help you build and organize the evidence.",
+      },
+      {
+        q: "Is passing the final-merits determination guaranteed?",
+        a: "No. Our goal is to help you develop a coherent, well-documented profile for your attorney to assess. USCIS makes the final decision, and no service can guarantee an approval or a particular determination.",
+      },
+      {
+        q: "Do you create publications, awards or judging opportunities for clients?",
+        a: "No. Achievements and recognition must be genuine. We help plan legitimate professional development and organize evidence of work you actually do; we do not fabricate credentials or guarantee recognition.",
       },
     ],
     pricingKey: "eb1a",

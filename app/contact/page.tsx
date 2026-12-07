@@ -13,8 +13,7 @@ type Props = { searchParams: Promise<{ service?: string; plan?: string }> };
 
 export default async function Contact({ searchParams }: Props) {
   const { service, plan } = await searchParams;
-  const alias: Record<string, string> = { "property-in-india": "property-rental" };
-  const wanted = service ? alias[service] ?? service : "";
+  const wanted = service === "property-in-india" ? "" : service ?? "";
   const preselect = wanted && allServiceValues.includes(wanted) ? [wanted] : [];
   const wa = site.whatsapp.replace(/\D/g, "");
   return (

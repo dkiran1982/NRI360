@@ -158,10 +158,10 @@ export const plans: Plan[] = [
   {
     key: "admissions",
     name: "Admissions package",
-    desc: "Undergrad, master's or PhD admissions support for one cycle.",
+    desc: "Guidance from program research and application preparation through offer decisions.",
     price: "Custom quote",
     unit: "per cycle",
-    items: ["School shortlist and strategy", "Statement of purpose and resume review", "Interview preparation"],
+    items: ["Program shortlist and application calendar", "Feedback on student-authored essays and application materials", "Funding research and offer comparison"],
     payUrl: process.env.NEXT_PUBLIC_PAY_ADMISSIONS,
   },
   {
@@ -176,11 +176,11 @@ export const plans: Plan[] = [
   {
     key: "advocacy",
     name: "Financial advocacy",
-    desc: "We take one stuck money problem and follow it until it is closed.",
+    desc: "A scoped engagement to organize and coordinate follow-up on one financial issue.",
     price: "Custom quote",
     unit: "per case",
-    items: ["Bank, KYC, transfer or claim issue", "Follow-up with banks and offices in India", "Status updates until resolved"],
-    fine: "Investment advice fees, if any, are billed by our registered adviser partner.",
+    items: ["Issue intake and timeline", "Document and institution follow-up coordination", "Status updates and agreed next-step tracking"],
+    fine: "Any fees charged by banks, insurers or professional partners are separate.",
     payUrl: process.env.NEXT_PUBLIC_PAY_ADVOCACY,
   },
 ];
