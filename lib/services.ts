@@ -117,27 +117,34 @@ export const services: Service[] = [
     pillar: "career",
     name: "Training and job search",
     summary:
-      "Build the skills employers are hiring for, prove them with real projects, then run a search focused on employers that sponsor.",
+      "Practical tech and Digital Marketing training for career advancement, restarting after a gap, starting a first career, or understanding technology applications in your business.",
     intro:
-      "Skills and search work best together. We train you in the technologies employers are hiring for, help you build real projects for your portfolio, then run a focused search with materials written for US hiring managers.",
+      "Whether you are updating skills to advance your career, restarting after a gap, preparing for your first role, or a business owner exploring technology applications, we match training to your goals. Tracks include Forward Deployed Engineer (FDE), AI/ML, DevOps, cloud data engineering, AWS, Digital Marketing, GenAI and agentic AI. Build practical projects, then get focused job-search support if you are pursuing a role.",
     includes: [
-      "Project-based training: cloud, data engineering, AI, GenAI and agentic AI",
-      "Real projects for your portfolio and certification prep",
-      "Resume and LinkedIn rewrite for US hiring managers",
-      "Sponsor-friendly employer targeting",
-      "Mock interviews, technical and behavioral",
-      "Offer review and salary negotiation",
+      "Training tracks: Forward Deployed Engineer (FDE), AI/ML, DevOps, cloud data engineering, AWS, Digital Marketing, GenAI and agentic AI",
+      "Learning paths for career advancement, career restarts, students and young people starting out, and business owners exploring technology",
+      "Hands-on projects for your portfolio and certification preparation",
+      "For business owners: guided exploration of practical AI, cloud and data applications for your business",
+      "For job seekers: resume and LinkedIn support, employer targeting, interview prep, offer review and negotiation",
     ],
     steps: [
-      { title: "Skill plan", text: "Pick the role and the skills that close the gap." },
-      { title: "Build", text: "Live cohorts or 1:1 mentoring with real projects." },
-      { title: "Position", text: "Resume, LinkedIn and portfolio that show the work." },
-      { title: "Search", text: "Targeted applications, interviews and offers." },
+      { title: "Set a goal", text: "Choose a career goal, a first role or a business use case and identify the skills to build." },
+      { title: "Learn and build", text: "Live cohorts or 1:1 mentoring with hands-on projects." },
+      { title: "Apply your skills", text: "Build a portfolio or practice applying technology to a real business scenario." },
+      { title: "Plan your next step", text: "Prepare for a focused job search or define how to use your skills at work or in your business." },
     ],
     tags: ["Live cohorts", "1:1 mentoring", "Real projects"],
     partnerNote:
       "Projects are real training work and are always presented as training. We never provide employment letters or act as an employer of record.",
     faqs: [
+      {
+        q: "Who can benefit from this training?",
+        a: "It can support professionals upskilling for career growth, people returning after a career break, students and young people preparing for a first role, and business owners who want to understand practical technology applications in their businesses.",
+      },
+      {
+        q: "Which training tracks are available?",
+        a: "Tracks can include Forward Deployed Engineer (FDE), AI/ML, DevOps, cloud data engineering, AWS, Digital Marketing, GenAI and agentic AI. We help match the training and project work to your experience and target role.",
+      },
       {
         q: "What does real project experience mean?",
         a: "You build working projects as part of training and can show them in your portfolio and interviews. They are presented as training projects, not as employment.",

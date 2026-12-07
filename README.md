@@ -29,7 +29,7 @@ The four verticals are Career Orchestration & Professional Growth, Education & A
 |---|---|
 | `/` | Home |
 | `/services` and `/services/[slug]` | Services hub and 10 service pages |
-| `/who-we-help` and `/who-we-help/[slug]` | 5 audience pages |
+| `/who-we-help` and `/who-we-help/[slug]` | 7 audience pages |
 | `/pricing` | Packages with Stripe Payment Links |
 | `/about` | Story, founder, values, partners |
 | `/resources` | Guides and checklists (coming soon) |

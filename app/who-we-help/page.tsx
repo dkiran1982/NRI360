@@ -5,7 +5,8 @@ import { audiences } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Who we help",
-  description: "F-1 students, H-1B professionals, H-4 spouses, families with property in India and NRIs returning to India.",
+  description:
+    "F-1 students, H-1B professionals, H-4 spouses, Green Card holders, U.S. citizens, families with property in India and NRIs returning to India.",
   alternates: { canonical: "/who-we-help" },
 };
 

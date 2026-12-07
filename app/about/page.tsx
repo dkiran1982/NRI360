@@ -76,7 +76,7 @@ export default function About() {
               <div className="flex items-center gap-4">
                 <div aria-hidden="true" className="grid h-16 w-16 place-items-center rounded-full bg-navy font-display text-xl font-bold text-white">AK</div>
                 <div>
-                  <h3 className="text-lg font-semibold">Mr. Avinash Kompally</h3>
+                  <h3 className="text-lg font-semibold">Mr. Avinash Kolipaka</h3>
                   <p className="text-sm font-semibold text-saffron-ink">Vice President</p>
                 </div>
               </div>

@@ -56,6 +56,34 @@ export const audiences: Audience[] = [
     services: ["training-and-job-search", "career-orchestration", "pr-and-digital-marketing", "immigration-coordination"],
   },
   {
+    slug: "green-card-holders",
+    name: "Green Card holders",
+    summary: "Build in-demand IT skills and hands-on projects to move into or advance in technology roles.",
+    intro:
+      "Whether you are changing careers or advancing in tech, choose a training track that fits your goals, build practical projects and prepare to present your skills to employers.",
+    challenges: [
+      "Choosing an IT training track aligned with your career goals",
+      "Turning prior experience into relevant technical skills",
+      "Building projects that demonstrate practical ability",
+      "Preparing for technical interviews and a focused job search",
+    ],
+    services: ["training-and-job-search"],
+  },
+  {
+    slug: "us-citizens",
+    name: "U.S. citizens",
+    summary: "Build in-demand IT skills and hands-on projects to move into or advance in technology roles.",
+    intro:
+      "Whether you are changing careers or advancing in tech, choose a training track that fits your goals, build practical projects and prepare to present your skills to employers.",
+    challenges: [
+      "Choosing an IT training track aligned with your career goals",
+      "Turning prior experience into relevant technical skills",
+      "Building projects that demonstrate practical ability",
+      "Preparing for technical interviews and a focused job search",
+    ],
+    services: ["training-and-job-search"],
+  },
+  {
     slug: "property-owners",
     name: "Families with property in India",
     summary: "Your flat, house or plot in India, managed and protected while you live in the US.",
