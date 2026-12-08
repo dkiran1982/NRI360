@@ -8,7 +8,7 @@ export function Footer() {
     <footer className="border-t border-line bg-panel">
       <div className="wrap grid gap-10 py-12 md:grid-cols-[1.2fr_1fr_1fr_1fr]">
         <div className="space-y-3">
-          <Logo />
+          <Logo alt="NRI360" />
           <p className="text-sm text-muted">{site.tagline}</p>
           <p className="text-sm text-muted">{site.office}</p>
         </div>

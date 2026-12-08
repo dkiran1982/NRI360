@@ -71,7 +71,7 @@ export function Header() {
     <header className="sticky top-0 z-30 bg-navy text-white shadow-[0_1px_0_rgba(255,255,255,.08)]">
       <div className="wrap flex items-center justify-between gap-4 py-3">
         <Link href="/" aria-label="NRI360 home" onClick={closeMenus}>
-          <Logo light />
+          <Logo alt="" />
         </Link>
         <button
           type="button"

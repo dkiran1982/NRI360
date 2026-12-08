@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ButtonLink, CtaBand, FaqList, SectionHead, ServiceCard } from "@/components/ui";
-import { RingIcon } from "@/components/Logo";
+import { Logo } from "@/components/Logo";
 import { pillars, servicesByPillar, type Pillar } from "@/lib/services";
 import { audiences, generalFaqs, steps } from "@/lib/content";
 import { site } from "@/lib/site";
@@ -34,7 +34,7 @@ export default function Home() {
                 <p className="text-sm text-mist">where you live</p>
               </div>
               <div className="flex flex-col items-center gap-2">
-                <RingIcon size={84} light />
+                <Logo size={84} alt="" />
                 <p className="text-xs uppercase tracking-[0.14em] text-saffron-soft">One plan</p>
               </div>
               <div className="text-center">
@@ -50,6 +50,11 @@ export default function Home() {
                   </a>
                 </li>
               ))}
+              <li className="col-span-2">
+                <a href="#community-media-publicity" className="block rounded-xl border border-white/10 px-3 py-2 text-center text-mist transition hover:border-saffron-soft hover:text-white">
+                  Community Media &amp; Publicity
+                </a>
+              </li>
             </ul>
           </div>
         </div>
@@ -60,7 +65,7 @@ export default function Home() {
           <SectionHead
             eyebrow="Services"
             title={site.tagline}
-            text="Explore career, education, wealth, property, and immigration services in one place. Start with what matters now; we'll help connect the right support into practical next steps."
+            text="Explore career, education, wealth, property, immigration, and community media support in one place. Start with what matters now; we'll help connect the right support into practical next steps."
           />
           <div className="space-y-14">
             {order.map((p) => (
@@ -75,6 +80,39 @@ export default function Home() {
                 </div>
               </div>
             ))}
+            <section
+              id="community-media-publicity"
+              aria-labelledby="community-media-title"
+              className="grid gap-6 rounded-3xl border border-line bg-white/75 p-6 shadow-sm md:grid-cols-[14rem_1fr] md:p-8"
+            >
+              <div className="space-y-2">
+                <p className="eyebrow">Community Media &amp; Publicity</p>
+                <h3 id="community-media-title" className="text-xl font-semibold">Help local stories reach wider audiences</h3>
+                <p className="text-sm text-muted">
+                  Coordinate publicity for community groups with India-based newspapers, satellite channels, and social media platforms.
+                </p>
+                <Link href="/services/pr-and-digital-marketing" className="inline-flex pt-2 text-sm font-semibold text-saffron-ink hover:underline">
+                  Explore PR and digital marketing
+                </Link>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <article className="card">
+                  <h4 className="font-semibold">Press materials</h4>
+                  <p className="mt-2 text-sm text-muted">Prepare press releases, community announcements, and event briefs for your review.</p>
+                </article>
+                <article className="card">
+                  <h4 className="font-semibold">Media outreach</h4>
+                  <p className="mt-2 text-sm text-muted">Coordinate story pitches, interview planning, and follow-up with relevant media outlets.</p>
+                </article>
+                <article className="card">
+                  <h4 className="font-semibold">Social amplification</h4>
+                  <p className="mt-2 text-sm text-muted">Adapt approved announcements for social channels and community audiences.</p>
+                </article>
+              </div>
+              <p className="text-xs leading-5 text-muted md:col-span-2">
+                Media outlets control editorial decisions and publication. Any paid placements will be clearly identified; coverage is not guaranteed.
+              </p>
+            </section>
           </div>
         </div>
       </section>

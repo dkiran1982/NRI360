@@ -134,9 +134,12 @@ For an already provisioned host, install Restic and Python before configuring th
    `30 3 * * * /opt/nri360/backup-db.sh >> /opt/nri360/backups/backup.log 2>&1`
    `0 4 * * 0 /opt/nri360/verify-db-backup.sh >> /opt/nri360/backups/restore-verification.log 2>&1`
 5. In GitHub, under Settings > Secrets and variables > Actions:
-   - Secrets: `LINODE_HOST` (IP), `LINODE_USER` (`deploy`), `LINODE_SSH_KEY` (private key for the deploy user), `GHCR_READ_TOKEN` (a token with `read:packages`; not needed if you make the package public)
-   - Variables: every `NEXT_PUBLIC_*` value from `.env.example`
-6. Push to `main`. The workflow builds, pushes and deploys. Caddy fetches the HTTPS certificate on first start.
+   - Add repository secrets: `LINODE_HOST` (server IP or hostname, without `https://`), `LINODE_USER` (`deploy`), and `LINODE_SSH_KEY` (the deploy user's private SSH key; its public key must be authorized on the server). The workflow validates these before publishing production images and reports any missing names.
+   - Add `GHCR_READ_TOKEN` (a token with `read:packages`) only if the container packages are private; it is not needed for public packages.
+   - Set the required Actions variable `NEXT_PUBLIC_SITE_URL` to `https://nri360.com`. Production image builds stop with a clear error if it is missing or is not HTTPS.
+   - Optional public Actions variables, matching `.env.example`: `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_CONTACT_PHONE`, `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_OFFICE`, `NEXT_PUBLIC_BOOKING_URL`, `NEXT_PUBLIC_PAY_CONSULTATION`, `NEXT_PUBLIC_PAY_CAREER`, `NEXT_PUBLIC_PAY_EB1A`, `NEXT_PUBLIC_PAY_ADMISSIONS`, `NEXT_PUBLIC_PAY_PROPERTY`, `NEXT_PUBLIC_PAY_ADVOCACY`, and `NEXT_PUBLIC_PLAUSIBLE_DOMAIN`.
+   - `GITHUB_TOKEN` is provided automatically for publishing images. Keep application secrets such as `POSTGRES_PASSWORD`, `INTERNAL_TOKEN`, SMTP credentials, and client-auth keys only in `/opt/nri360/.env` on the server; do not add them as Actions variables.
+6. Pull requests targeting `main` run the web, API, and deployment-script checks without publishing images or connecting to the server. Pushes to `main` run those checks, build and publish both images, then deploy over SSH. Use **Actions > Build and deploy to Linode > Run workflow** on `main` for a manual production deployment. Caddy fetches the HTTPS certificate on first start.
 
 The root domain serves the full NRI360 site. `careerorch.nri360.com`, `edu.nri360.com`, `wealth.nri360.com`, and `immi.nri360.com` each open a focused landing page for their vertical while using the same Next.js application and API.
 
