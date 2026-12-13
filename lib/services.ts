@@ -27,25 +27,25 @@ export const pillars: Record<Pillar, { label: string; title: string; text: strin
     label: "Career Orchestration & Professional Growth",
     title: "Build a career with direction",
     text: "Career strategy, practical training, focused job-search support and professional visibility to help you grow.",
-    host: "careerorch.nri360.com",
+    host: "careerorch.nri360hub.com",
   },
   education: {
     label: "Education & Admissions",
     title: "Choose your next academic step",
     text: "Make informed choices about programs, applications, funding and your future studies in the US.",
-    host: "edu.nri360.com",
+    host: "edu.nri360hub.com",
   },
   "wealth-property": {
     label: "Wealth & Property Services",
     title: "Plan across two countries",
     text: "Coordinate wealth planning, financial matters and property in India with the right professional partners.",
-    host: "wealth.nri360.com",
+    host: "wealth.nri360hub.com",
   },
   immigration: {
     label: "Immigration & Global Mobility",
     title: "Navigate your next move",
     text: "Coordinate immigration matters and long-term profile building with licensed attorney partners.",
-    host: "immi.nri360.com",
+    host: "immi.nri360hub.com",
   },
 };
 

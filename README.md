@@ -116,7 +116,7 @@ For an already provisioned host, install Restic and Python before configuring th
 ### One-time setup
 
 1. Create the Linode (Ubuntu 24.04) with your SSH key added.
-2. Point your domain's `A` records (`@`, `www`, `careerorch`, `edu`, `wealth`, and `immi`) to the Linode IP. Caddy will provision HTTPS certificates for the root site and all four vertical subdomains. Set the GitHub Actions variable `NEXT_PUBLIC_SITE_URL` to `https://nri360.com` (the canonical root domain).
+2. Point your domain's `A` records (`@`, `www`, `careerorch`, `edu`, `wealth`, and `immi`) to the Linode IP. Caddy will provision HTTPS certificates for the root site and all four vertical subdomains. Set the GitHub Actions variable `NEXT_PUBLIC_SITE_URL` to `https://nri360hub.com` (the canonical root domain).
 3. Generate a dedicated deploy key pair locally (`ssh-keygen -t ed25519 -N "" -f deploy_key -C nri360-deploy`). Copy the public key and setup script to the server, then run setup with that public key so the deploy account accepts the matching Actions private key:
    `scp deploy/setup-server.sh deploy_key.pub root@<ip>:/root/`
    `ssh root@<ip> 'DEPLOY_SSH_PUBLIC_KEY="$(cat /root/deploy_key.pub)" bash /root/setup-server.sh'`
@@ -138,12 +138,12 @@ For an already provisioned host, install Restic and Python before configuring th
 5. In GitHub, under Settings > Secrets and variables > Actions:
    - Add repository secrets: `LINODE_HOST` (server IP or hostname, without `https://`), `LINODE_USER` (`deploy`), and `LINODE_SSH_KEY` (the contents of `deploy_key`, not `deploy_key.pub`). The public key from `deploy_key.pub` must be authorized for that user; setup installs it when `DEPLOY_SSH_PUBLIC_KEY` is provided. If deploy already exists, use the Linode console or another admin login to append `deploy_key.pub` to `/home/deploy/.ssh/authorized_keys`, then run `chown -R deploy:deploy /home/deploy/.ssh && chmod 700 /home/deploy/.ssh && chmod 600 /home/deploy/.ssh/authorized_keys`. The workflow validates these secrets are present before publishing production images.
    - Add `GHCR_READ_TOKEN` (a token with `read:packages`) only if the container packages are private; it is not needed for public packages.
-   - Set the required Actions variable `NEXT_PUBLIC_SITE_URL` to `https://nri360.com`. Production image builds stop with a clear error if it is missing or is not HTTPS.
+   - Set the required Actions variable `NEXT_PUBLIC_SITE_URL` to `https://nri360hub.com`. Production image builds stop with a clear error if it is missing or is not HTTPS.
    - Optional public Actions variables, matching `.env.example`: `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_CONTACT_PHONE`, `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_OFFICE`, `NEXT_PUBLIC_BOOKING_URL`, `NEXT_PUBLIC_PAY_CONSULTATION`, `NEXT_PUBLIC_PAY_CAREER`, `NEXT_PUBLIC_PAY_EB1A`, `NEXT_PUBLIC_PAY_ADMISSIONS`, `NEXT_PUBLIC_PAY_PROPERTY`, `NEXT_PUBLIC_PAY_ADVOCACY`, and `NEXT_PUBLIC_PLAUSIBLE_DOMAIN`.
    - `GITHUB_TOKEN` is provided automatically for publishing images. Keep application secrets such as `POSTGRES_PASSWORD`, `INTERNAL_TOKEN`, SMTP credentials, and client-auth keys only in `/opt/nri360/.env` on the server; do not add them as Actions variables.
 6. Pull requests targeting `main` run the web, API, and deployment-script checks without publishing images or connecting to the server. Pushes to `main` run those checks, build and publish both images, then deploy over SSH. Use **Actions > Build and deploy to Linode > Run workflow** on `main` for a manual production deployment. Caddy fetches the HTTPS certificate on first start.
 
-The root domain serves the full NRI360 site. `careerorch.nri360.com`, `edu.nri360.com`, `wealth.nri360.com`, and `immi.nri360.com` each open a focused landing page for their vertical while using the same Next.js application and API.
+The root domain serves the full NRI360 site. `careerorch.nri360hub.com`, `edu.nri360hub.com`, `wealth.nri360hub.com`, and `immi.nri360hub.com` each open a focused landing page for their vertical while using the same Next.js application and API.
 
 ### Day to day
 
