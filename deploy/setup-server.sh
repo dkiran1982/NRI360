@@ -4,7 +4,13 @@
 set -euo pipefail
 
 DEPLOY_USER="${DEPLOY_USER:-deploy}"
+DEPLOY_SSH_PUBLIC_KEY="${DEPLOY_SSH_PUBLIC_KEY:-}"
 APP_DIR="/opt/nri360"
+
+if [ -n "$DEPLOY_SSH_PUBLIC_KEY" ] && ! ssh-keygen -l -f <(printf '%s\n' "$DEPLOY_SSH_PUBLIC_KEY") >/dev/null 2>&1; then
+  echo "DEPLOY_SSH_PUBLIC_KEY is not a valid public SSH key." >&2
+  exit 1
+fi
 
 echo "==> Updating packages"
 apt-get update -y && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y
@@ -42,8 +48,19 @@ mkdir -p "/home/$DEPLOY_USER/.ssh"
 if [ -f /root/.ssh/authorized_keys ]; then
   cp /root/.ssh/authorized_keys "/home/$DEPLOY_USER/.ssh/authorized_keys"
 fi
+if [ -n "$DEPLOY_SSH_PUBLIC_KEY" ]; then
+  touch "/home/$DEPLOY_USER/.ssh/authorized_keys"
+  if ! grep -qxF -- "$DEPLOY_SSH_PUBLIC_KEY" "/home/$DEPLOY_USER/.ssh/authorized_keys"; then
+    printf '%s\n' "$DEPLOY_SSH_PUBLIC_KEY" >> "/home/$DEPLOY_USER/.ssh/authorized_keys"
+  fi
+fi
+if [ ! -s "/home/$DEPLOY_USER/.ssh/authorized_keys" ]; then
+  echo "No SSH public keys found for $DEPLOY_USER. Add one to /root/.ssh/authorized_keys or set DEPLOY_SSH_PUBLIC_KEY." >&2
+  exit 1
+fi
 chown -R "$DEPLOY_USER:$DEPLOY_USER" "/home/$DEPLOY_USER/.ssh"
-chmod 700 "/home/$DEPLOY_USER/.ssh"; chmod 600 "/home/$DEPLOY_USER/.ssh/authorized_keys" 2>/dev/null || true
+chmod 700 "/home/$DEPLOY_USER/.ssh"
+chmod 600 "/home/$DEPLOY_USER/.ssh/authorized_keys"
 
 echo "==> Disable password and root SSH login"
 sed -i 's/^#\?PasswordAuthentication .*/PasswordAuthentication no/' /etc/ssh/sshd_config
