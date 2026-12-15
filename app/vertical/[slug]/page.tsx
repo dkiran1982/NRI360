@@ -34,7 +34,7 @@ export default async function VerticalLandingPage({ params }: Props) {
   return (
     <>
       <PageHero eyebrow="NRI360 vertical" title={vertical.label} text={vertical.text}>
-        <p className="mt-4 text-sm text-mist">A coordinated approach for your life across the US and India.</p>
+        <p className="mt-4 text-sm text-muted">A coordinated approach for your life across the US and India.</p>
       </PageHero>
       <section className="py-14">
         <div className="wrap">

@@ -10,12 +10,12 @@ const order: Pillar[] = ["career", "education", "wealth-property", "immigration"
 export default function Home() {
   return (
     <>
-      <section className="hero-backdrop text-white">
+      <section className="hero-backdrop text-ink">
         <div className="wrap grid items-center gap-12 py-16 md:grid-cols-[1.1fr_.9fr] md:py-24">
           <div>
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-saffron-soft">For Indians in the US · US ↔ India</p>
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-saffron-ink">For Indians in the US · US ↔ India</p>
             <h1 className="text-4xl font-bold leading-tight md:text-6xl">{site.tagline}</h1>
-            <p className="mt-6 max-w-xl text-lg text-mist">
+            <p className="mt-6 max-w-xl text-lg leading-8 text-muted">
               Get a clearer view of the decisions that shape life across two countries. NRI360 helps you organize next steps across
               career, education, wealth and property, with licensed professionals handling legal, investment and tax advice.
             </p>
@@ -23,35 +23,35 @@ export default function Home() {
               <ButtonLink href="/contact">Book a consultation</ButtonLink>
               <ButtonLink href="/services" variant="ghost">See all services</ButtonLink>
             </div>
-            <p className="mt-6 text-sm font-medium text-mist">
-              One coordinated plan <span className="px-2 text-saffron-soft">·</span> US + India perspective <span className="px-2 text-saffron-soft">·</span> Licensed partners where needed
+            <p className="mt-6 text-sm font-medium text-muted">
+              One coordinated plan <span className="px-2 text-saffron-ink">·</span> US + India perspective <span className="px-2 text-saffron-ink">·</span> Licensed partners where needed
             </p>
           </div>
           <div className="hero-panel rounded-3xl p-8 md:p-10">
             <div className="flex items-center justify-between gap-4">
               <div className="text-center">
                 <p className="font-display text-2xl font-semibold">US</p>
-                <p className="text-sm text-mist">where you live</p>
+                <p className="text-sm text-muted">where you live</p>
               </div>
               <div className="flex flex-col items-center gap-2">
                 <Logo size={84} alt="" />
-                <p className="text-xs uppercase tracking-[0.14em] text-saffron-soft">One plan</p>
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-saffron-ink">One plan</p>
               </div>
               <div className="text-center">
                 <p className="font-display text-2xl font-semibold">India</p>
-                <p className="text-sm text-mist">home and family</p>
+                <p className="text-sm text-muted">home and family</p>
               </div>
             </div>
             <ul className="mt-8 grid grid-cols-2 gap-2 text-sm">
               {order.map((p) => (
                 <li key={p}>
-                  <a href={`https://${pillars[p].host}`} className="block rounded-xl border border-white/10 px-3 py-2 text-center text-mist transition hover:border-saffron-soft hover:text-white">
+                  <a href={`https://${pillars[p].host}`} className="block rounded-xl border border-line px-3 py-2 text-center text-sm font-medium text-navy transition hover:border-saffron hover:bg-paper hover:text-navy-deep">
                     {pillars[p].label}
                   </a>
                 </li>
               ))}
               <li className="col-span-2">
-                <a href="#community-media-publicity" className="block rounded-xl border border-white/10 px-3 py-2 text-center text-mist transition hover:border-saffron-soft hover:text-white">
+                <a href="#community-media-publicity" className="block rounded-xl border border-line px-3 py-2 text-center text-sm font-medium text-navy transition hover:border-saffron hover:bg-paper hover:text-navy-deep">
                   Community Media &amp; Publicity
                 </a>
               </li>
