@@ -5,8 +5,8 @@ import { getProfileApproach, serviceGroups, statuses, type ProfileApproach } fro
 
 type Errors = Record<string, string>;
 
-const field = "form-select w-full rounded-lg border border-white/20 bg-navy-deep px-3 py-2.5 text-sm text-white placeholder:text-white/40";
-const labelCls = "grid gap-1.5 text-sm font-semibold text-mist";
+const field = "form-select w-full rounded-xl border border-line bg-white px-3.5 py-3 text-sm text-ink shadow-sm placeholder:text-muted/70";
+const labelCls = "grid gap-1.5 text-sm font-semibold text-ink";
 
 type DropdownOption = { value: string; label: string };
 
@@ -85,56 +85,56 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
 
   if (state === "done") {
     return (
-      <section aria-labelledby="profile-approach-title" className="rounded-2xl border border-saffron/40 bg-navy-deep/90 p-6 text-white shadow-xl">
-        <p role="status" className="text-sm font-semibold text-saffron-soft">{msg}</p>
+      <section aria-labelledby="profile-approach-title" className="rounded-2xl border border-line bg-white p-6 text-ink shadow-lg">
+        <p role="status" className="text-sm font-semibold text-saffron-ink">{msg}</p>
         <div className="mt-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-saffron-soft">Based on your profile</p>
+          <p className="eyebrow">Based on your profile</p>
           <h2 id="profile-approach-title" className="mt-2 text-2xl font-bold">Suggested coordination approach</h2>
-          <p className="mt-2 text-sm text-mist">These are practical starting points for the services you selected.</p>
+          <p className="mt-2 text-sm text-muted">These are practical starting points for the services you selected.</p>
         </div>
         <ol className="mt-5 grid gap-3">
           {approach?.steps.map((step, index) => (
-            <li key={step.service} className="flex gap-3 rounded-xl border border-white/10 bg-white/5 p-4">
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-saffron text-sm font-bold text-navy">
+            <li key={step.service} className="flex gap-3 rounded-xl border border-line bg-paper p-4">
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-saffron text-sm font-bold text-navy-deep">
                 {index + 1}
               </span>
               <div>
-                <h3 className="font-semibold text-white">{step.service}</h3>
-                <p className="mt-1 text-sm leading-6 text-mist">{step.action}</p>
+                <h3 className="font-semibold text-ink">{step.service}</h3>
+                <p className="mt-1 text-sm leading-6 text-muted">{step.action}</p>
               </div>
             </li>
           ))}
         </ol>
         {approach && (
-          <div className="mt-4 rounded-xl border border-white/10 p-4">
-            <h3 className="font-semibold text-white">Timing and context</h3>
-            <p className="mt-2 text-sm leading-6 text-mist">{approach.timing}</p>
-            <p className="mt-2 text-sm leading-6 text-mist">{approach.context}</p>
+          <div className="mt-4 rounded-xl border border-line p-4">
+            <h3 className="font-semibold text-ink">Timing and context</h3>
+            <p className="mt-2 text-sm leading-6 text-muted">{approach.timing}</p>
+            <p className="mt-2 text-sm leading-6 text-muted">{approach.context}</p>
             {approach.focus.length > 0 && (
-              <ul className="mt-3 space-y-1 text-sm text-mist">
+              <ul className="mt-3 space-y-1 text-sm text-muted">
                 {approach.focus.map((item) => <li key={item}>{item}</li>)}
               </ul>
             )}
           </div>
         )}
-        <p className="mt-4 text-xs leading-5 text-mist">
+        <p className="mt-4 text-xs leading-5 text-muted">
           These suggestions are general coordination guidance, not legal, investment, or tax advice. They do not assess eligibility or guarantee an outcome; qualified professionals provide advice in their respective areas.
         </p>
       </section>
     );
   }
 
-  const err = (k: string) => errors[k] && <span className="text-xs font-normal text-[#ffb3a3]">{errors[k]}</span>;
+  const err = (k: string) => errors[k] && <span className="text-xs font-normal text-red-700">{errors[k]}</span>;
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid gap-6 rounded-2xl border border-white/10 bg-white/5 p-6">
+    <form onSubmit={onSubmit} noValidate className="grid gap-6 rounded-2xl border border-line bg-white p-6 shadow-lg sm:p-8">
       <input type="hidden" name="plan" value={plan} />
       <div aria-hidden="true" className="hidden">
         <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
       </div>
 
       <fieldset className="grid gap-4">
-        <legend className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-saffron-soft">1. Your details</legend>
+        <legend className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-saffron-ink">1. Your details</legend>
         <div className="grid gap-4 sm:grid-cols-2">
           <label className={labelCls}>Full name *<input name="name" required autoComplete="name" className={field} aria-invalid={!!errors.name} />{err("name")}</label>
           <label className={labelCls}>Email *<input name="email" type="email" required autoComplete="email" className={field} aria-invalid={!!errors.email} />{err("email")}</label>
@@ -162,15 +162,15 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
       </fieldset>
 
       <fieldset className="grid gap-3">
-        <legend className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-saffron-soft">2. Services you are looking for *</legend>
+        <legend className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-saffron-ink">2. Services you are looking for *</legend>
         {err("services")}
         <div className="grid gap-3 sm:grid-cols-2">
           {serviceGroups.map((g) => (
-            <div key={g.group} className="rounded-xl border border-white/10 p-4">
-              <p className="mb-2 text-sm font-bold text-white">{g.group}</p>
+            <div key={g.group} className="rounded-xl border border-line bg-paper p-4">
+              <p className="mb-2 text-sm font-bold text-ink">{g.group}</p>
               {g.options.map((o) => (
-                <label key={o.value} className="flex cursor-pointer items-start gap-2.5 py-1.5 text-sm text-white">
-                  <input type="checkbox" name="services" value={o.value} checked={picked.includes(o.value)} onChange={() => toggle(o.value)} className="mt-0.5 h-4 w-4 accent-saffron" />
+                <label key={o.value} className="flex cursor-pointer items-start gap-2.5 py-1.5 text-sm text-ink">
+                  <input type="checkbox" name="services" value={o.value} checked={picked.includes(o.value)} onChange={() => toggle(o.value)} className="mt-0.5 h-4 w-4 accent-navy" />
                   {o.label}
                 </label>
               ))}
@@ -181,7 +181,7 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
 
       {more.has("eb1a") && (
         <fieldset className="grid gap-4 rounded-xl border border-dashed border-saffron/50 p-4 sm:grid-cols-2">
-          <legend className="px-1 text-xs font-semibold uppercase tracking-[0.14em] text-saffron-soft">EB-1A details</legend>
+          <legend className="px-1 text-xs font-bold uppercase tracking-[0.14em] text-saffron-ink">EB-1A details</legend>
           <label className={labelCls}>Your field<input name="eb1aField" placeholder="e.g. AI / machine learning" className={field} /></label>
           <label className={labelCls}>Highest degree
             <Dropdown
@@ -199,7 +199,7 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
       )}
       {more.has("admissions") && (
         <fieldset className="grid gap-4 rounded-xl border border-dashed border-saffron/50 p-4 sm:grid-cols-2">
-          <legend className="px-1 text-xs font-semibold uppercase tracking-[0.14em] text-saffron-soft">Admissions details</legend>
+          <legend className="px-1 text-xs font-bold uppercase tracking-[0.14em] text-saffron-ink">Admissions details</legend>
           <label className={labelCls}>Program level
             <Dropdown
               name="admLevel"
@@ -228,7 +228,7 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
       )}
       {more.has("property") && (
         <fieldset className="grid gap-4 rounded-xl border border-dashed border-saffron/50 p-4 sm:grid-cols-2">
-          <legend className="px-1 text-xs font-semibold uppercase tracking-[0.14em] text-saffron-soft">Property details</legend>
+          <legend className="px-1 text-xs font-bold uppercase tracking-[0.14em] text-saffron-ink">Property details</legend>
           <label className={labelCls}>Property city in India<input name="propCity" placeholder="e.g. Hyderabad" className={field} /></label>
           <label className={labelCls}>Property type
             <Dropdown
@@ -247,7 +247,7 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
       )}
 
       <fieldset className="grid gap-4">
-        <legend className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-saffron-soft">3. Timing and notes</legend>
+        <legend className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-saffron-ink">3. Timing and notes</legend>
         <div className="grid gap-4 sm:grid-cols-2">
           <label className={labelCls}>How soon do you need help?
             <Dropdown
@@ -281,21 +281,21 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
           <textarea name="message" rows={5} className={field} placeholder="For example: I'm on H-1B, my wife is on H-4, and we want to rent out our flat in Hyderabad." aria-invalid={!!errors.message} />
           {err("message")}
         </label>
-        <p className="text-xs text-mist">Please do not include passport numbers, A-numbers, SSNs or bank details. We will request documents securely if needed.</p>
+        <p className="text-xs leading-5 text-muted">Please do not include passport numbers, A-numbers, SSNs or bank details. We will request documents securely if needed.</p>
       </fieldset>
 
       <div className="grid gap-2">
-        <label className="flex items-start gap-2.5 text-sm text-white"><input type="checkbox" name="consentContact" required className="mt-0.5 h-4 w-4 accent-saffron" />I agree to be contacted by NRI360 about my request. *</label>
+        <label className="flex items-start gap-2.5 text-sm text-ink"><input type="checkbox" name="consentContact" required className="mt-0.5 h-4 w-4 accent-navy" />I agree to be contacted by NRI360 about my request. *</label>
         {err("consentContact")}
-        <label className="flex items-start gap-2.5 text-sm text-white"><input type="checkbox" name="consentLegal" required className="mt-0.5 h-4 w-4 accent-saffron" />I understand NRI360 is not a law firm. Immigration legal advice comes from licensed partner attorneys. *</label>
+        <label className="flex items-start gap-2.5 text-sm text-ink"><input type="checkbox" name="consentLegal" required className="mt-0.5 h-4 w-4 accent-navy" />I understand NRI360 is not a law firm. Immigration legal advice comes from licensed partner attorneys. *</label>
         {err("consentLegal")}
       </div>
 
       <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" disabled={state === "sending"} className="rounded-full bg-saffron px-6 py-3 text-sm font-bold text-navy hover:brightness-105 disabled:opacity-60">
+        <button type="submit" disabled={state === "sending"} className="rounded-xl bg-saffron px-6 py-3 text-sm font-bold text-navy-deep transition-colors hover:bg-saffron-soft disabled:opacity-60">
           {state === "sending" ? "Sending…" : "Submit client profile"}
         </button>
-        <p role="status" aria-live="polite" className="text-sm text-[#ffb3a3]">{state === "error" ? msg : ""}</p>
+        <p role="status" aria-live="polite" className="text-sm text-red-700">{state === "error" ? msg : ""}</p>
       </div>
     </form>
   );

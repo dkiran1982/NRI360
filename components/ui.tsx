@@ -4,21 +4,21 @@ import type { Service } from "@/lib/services";
 
 export function SectionHead({ eyebrow, title, text }: { eyebrow?: string; title: string; text?: string }) {
   return (
-    <div className="mb-10 max-w-2xl space-y-3">
+    <div className="mb-12 max-w-3xl space-y-4">
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <h2 className="text-3xl font-semibold leading-tight">{title}</h2>
-      {text && <p className="text-muted">{text}</p>}
+      <h2 className="text-3xl font-bold leading-tight sm:text-4xl">{title}</h2>
+      {text && <p className="max-w-2xl text-base leading-7 text-muted sm:text-lg">{text}</p>}
     </div>
   );
 }
 
 export function PageHero({ eyebrow, title, text, children }: { eyebrow?: string; title: string; text?: string; children?: ReactNode }) {
   return (
-    <section className="hero-backdrop text-white">
-      <div className="wrap py-16 md:py-20">
-        {eyebrow && <p className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-saffron-soft">{eyebrow}</p>}
-        <h1 className="max-w-3xl text-4xl font-bold leading-tight md:text-5xl">{title}</h1>
-        {text && <p className="mt-5 max-w-2xl text-lg text-mist">{text}</p>}
+    <section className="hero-backdrop relative overflow-hidden text-ink">
+      <div className="wrap relative py-20 md:py-24">
+        {eyebrow && <p className="mb-5 text-xs font-bold uppercase tracking-[0.16em] text-saffron-ink">{eyebrow}</p>}
+        <h1 className="max-w-4xl text-4xl font-bold leading-[1.08] md:text-6xl">{title}</h1>
+        {text && <p className="mt-6 max-w-2xl text-base leading-8 text-muted md:text-lg">{text}</p>}
         {children}
       </div>
     </section>
@@ -27,12 +27,12 @@ export function PageHero({ eyebrow, title, text, children }: { eyebrow?: string;
 
 export function ButtonLink({ href, children, variant = "primary" }: { href: string; children: ReactNode; variant?: "primary" | "ghost" | "outline" }) {
   const styles = {
-    primary: "bg-saffron text-navy hover:brightness-105",
-    ghost: "border border-white/30 text-white hover:bg-white/10",
-    outline: "border border-line bg-panel text-ink hover:border-navy/40",
+    primary: "bg-saffron text-navy-deep shadow-sm shadow-black/10 hover:bg-saffron-soft",
+    ghost: "border border-navy/20 text-navy hover:border-navy/35 hover:bg-navy/5",
+    outline: "border border-line bg-panel text-navy hover:border-navy/30 hover:bg-paper",
   }[variant];
   return (
-    <Link href={href} className={`inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-bold transition ${styles}`}>
+    <Link href={href} className={`inline-flex min-h-12 items-center justify-center rounded-lg px-5 py-3 text-sm font-bold transition-colors ${styles}`}>
       {children}
     </Link>
   );
@@ -73,11 +73,11 @@ export function FaqList({ items }: { items: { q: string; a: string }[] }) {
 
 export function CtaBand({ title = "Start with one conversation", text = "Tell us where you are today. We reply within one business day to schedule your consultation." }: { title?: string; text?: string }) {
   return (
-    <section className="hero-backdrop text-white">
-      <div className="wrap flex flex-col items-start justify-between gap-6 py-14 md:flex-row md:items-center">
+    <section className="hero-backdrop relative overflow-hidden text-ink">
+      <div className="wrap relative flex flex-col items-start justify-between gap-8 py-16 md:flex-row md:items-center md:py-20">
         <div className="max-w-xl space-y-2">
-          <h2 className="text-2xl font-semibold">{title}</h2>
-          <p className="text-mist">{text}</p>
+          <h2 className="text-2xl font-bold sm:text-3xl">{title}</h2>
+          <p className="leading-7 text-muted">{text}</p>
         </div>
         <div className="flex flex-wrap gap-3">
           <ButtonLink href="/contact">Start your client profile</ButtonLink>

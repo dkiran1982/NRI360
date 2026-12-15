@@ -32,7 +32,7 @@ export default function About() {
           </div>
           <aside id="founder" className="card scroll-mt-24 space-y-4">
             <div className="flex items-center gap-4">
-              <div aria-hidden="true" className="grid h-16 w-16 place-items-center rounded-full bg-navy font-display text-xl font-bold text-white">KD</div>
+              <div aria-hidden="true" className="grid h-16 w-16 place-items-center rounded-full bg-saffron/20 font-display text-xl font-bold text-saffron-ink">KD</div>
               <div>
                 <h2 className="text-lg font-semibold">Dr. Kiran Dasari, Ph.D.</h2>
                 <p className="text-sm font-semibold text-saffron-ink">Founder &amp; President</p>
@@ -58,7 +58,7 @@ export default function About() {
           <div className="grid gap-6 md:grid-cols-2">
             <article className="card space-y-4">
               <div className="flex items-center gap-4">
-                <div aria-hidden="true" className="grid h-16 w-16 place-items-center rounded-full bg-navy font-display text-xl font-bold text-white">RB</div>
+                <div aria-hidden="true" className="grid h-16 w-16 place-items-center rounded-full bg-saffron/20 font-display text-xl font-bold text-saffron-ink">RB</div>
                 <div>
                   <h3 className="text-lg font-semibold">Mr. Raj Kumar Bandi</h3>
                   <p className="text-sm font-semibold text-saffron-ink">Vice President</p>
@@ -74,7 +74,7 @@ export default function About() {
             </article>
             <article className="card space-y-4">
               <div className="flex items-center gap-4">
-                <div aria-hidden="true" className="grid h-16 w-16 place-items-center rounded-full bg-navy font-display text-xl font-bold text-white">AK</div>
+                <div aria-hidden="true" className="grid h-16 w-16 place-items-center rounded-full bg-saffron/20 font-display text-xl font-bold text-saffron-ink">AK</div>
                 <div>
                   <h3 className="text-lg font-semibold">Mr. Avinash Kolipaka</h3>
                   <p className="text-sm font-semibold text-saffron-ink">Vice President</p>

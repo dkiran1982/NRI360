@@ -330,7 +330,7 @@ export default async function ServicePage({ params }: Props) {
               {eb1aProfileStages.map((stage, index) => (
                 <article key={stage.title} className="card flex h-full flex-col gap-5">
                   <div className="flex items-center justify-between">
-                    <div className="grid h-14 w-14 place-items-center rounded-2xl bg-navy text-white">
+                    <div className="grid h-14 w-14 place-items-center rounded-2xl bg-nav/10 text-nav">
                       <Eb1aStageIcon icon={stage.icon} />
                     </div>
                     <p className="eyebrow">Stage {String(index + 1).padStart(2, "0")}</p>
@@ -361,7 +361,7 @@ export default async function ServicePage({ params }: Props) {
               {propertyJourneys.map((journey, index) => (
                 <article key={journey.title} className="card flex h-full flex-col gap-5">
                   <div className="flex items-center justify-between">
-                    <div className="grid h-14 w-14 place-items-center rounded-2xl bg-navy text-white">
+                    <div className="grid h-14 w-14 place-items-center rounded-2xl bg-nav/10 text-nav">
                       <PropertyJourneyIcon icon={journey.icon} />
                     </div>
                     <p className="eyebrow">0{index + 1}</p>
@@ -389,7 +389,7 @@ export default async function ServicePage({ params }: Props) {
               {financialManagementAreas.map((area, index) => (
                 <article key={area.title} className="card flex h-full flex-col gap-5">
                   <div className="flex items-center justify-between">
-                    <div className="grid h-14 w-14 place-items-center rounded-2xl bg-navy text-white">
+                    <div className="grid h-14 w-14 place-items-center rounded-2xl bg-nav/10 text-nav">
                       <FinancialManagementIcon icon={area.icon} />
                     </div>
                     <p className="eyebrow">0{index + 1}</p>
@@ -417,7 +417,7 @@ export default async function ServicePage({ params }: Props) {
               {financialAdvocacyStages.map((stage, index) => (
                 <article key={stage.title} className="card flex h-full flex-col gap-5">
                   <div className="flex items-center justify-between">
-                    <div className="grid h-14 w-14 place-items-center rounded-2xl bg-navy text-white">
+                    <div className="grid h-14 w-14 place-items-center rounded-2xl bg-nav/10 text-nav">
                       <FinancialAdvocacyIcon icon={stage.icon} />
                     </div>
                     <p className="eyebrow">0{index + 1}</p>
@@ -448,7 +448,7 @@ export default async function ServicePage({ params }: Props) {
               {s.courseTracks.map((track, index) => (
                 <article key={track.title} className="card flex h-full flex-col gap-5">
                   <div className="flex items-center justify-between">
-                    <div className="grid h-12 w-12 place-items-center rounded-xl bg-navy text-white">
+                    <div className="grid h-12 w-12 place-items-center rounded-xl bg-nav/10 text-nav">
                       <CourseTrackIcon icon={track.icon} />
                     </div>
                     <p className="eyebrow">Track {String(index + 1).padStart(2, "0")}</p>
@@ -483,7 +483,7 @@ export default async function ServicePage({ params }: Props) {
                     <svg aria-hidden="true" className="h-5 w-5 shrink-0 text-saffron-ink" viewBox="0 0 24 24" fill="none">
                       <path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" />
                     </svg>
-                    <span className="rounded-full bg-navy px-3 py-1.5 text-xs font-semibold text-white">{path.to}</span>
+                    <span className="rounded-full bg-nav/10 px-3 py-1.5 text-xs font-semibold text-nav">{path.to}</span>
                   </div>
                   <h3 className="text-lg font-semibold">{path.title}</h3>
                   <p className="text-sm text-muted">{path.text}</p>
