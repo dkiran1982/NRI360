@@ -131,3 +131,25 @@ async def test_research_free_text_is_screened_for_sensitive_numbers(client, vali
     body = {**valid, "services": ["research-academic-projects"], "resArea": "card 4111 1111 1111 1111"}
     r = await client.post("/v1/intake", json=body, headers=INTERNAL)
     assert r.status_code == 422
+
+
+async def test_ivy_pathway_intake_keeps_follow_up_details(client, valid):
+    body = {
+        **valid,
+        "propCity": "",
+        "propType": "",
+        "services": ["ivy-league-pathway"],
+        "ivyFocus": "Cornell, Penn; computer science",
+        "ivyLevel": "Grade 10",
+    }
+    r = await client.post("/v1/intake", json=body, headers=INTERNAL)
+    assert r.status_code == 200, r.text
+    row = (await client.get("/v1/admin/intakes", headers=ADMIN)).json()[0]
+    assert row["services"] == ["ivy-league-pathway"]
+    assert row["details"] == {"ivyFocus": "Cornell, Penn; computer science", "ivyLevel": "Grade 10"}
+
+
+async def test_ivy_free_text_is_screened_for_sensitive_numbers(client, valid):
+    body = {**valid, "services": ["ivy-league-pathway"], "ivyFocus": "ssn 123-45-6789"}
+    r = await client.post("/v1/intake", json=body, headers=INTERNAL)
+    assert r.status_code == 422

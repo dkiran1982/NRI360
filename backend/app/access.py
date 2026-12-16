@@ -7,7 +7,7 @@ VERTICAL_SERVICES: dict[str, set[str]] = {
         "training-and-job-search",
         "pr-and-digital-marketing",
     },
-    "education": {"admissions", "research-academic-projects"},
+    "education": {"admissions", "research-academic-projects", "ivy-league-pathway"},
     "wealth": {
         "wealth-management",
         "financial-advocacy",

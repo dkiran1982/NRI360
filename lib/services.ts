@@ -197,6 +197,63 @@ export const services: Service[] = [
     pricingKey: "research",
   },
   {
+    slug: "ivy-league-pathway",
+    pillar: "education",
+    name: "Pathway to Ivy League and top universities",
+    summary: "A long-term, student-led plan for applying to Ivy League and other highly selective universities, from course choices and activities to testing, essays and school lists.",
+    intro:
+      "Highly selective universities look for strong academics, real intellectual curiosity and sustained, authentic involvement. Those qualities take time to build, so the best results start early. We help students and families set realistic goals, plan coursework, testing, activities, research and summer experiences, and build a balanced school list and application calendar. The work, the essays and the story are always the student's own. Acceptance rates at these schools are very low, and no service can guarantee admission.",
+    includes: [
+      "Profile review and a long-term roadmap by grade or application stage, for first-year, transfer and graduate applicants",
+      "Coursework, grades and testing plans, checked against each school's current requirements",
+      "Guidance on building depth in activities, leadership, service and research, including projects of the student's own",
+      "Summer program, competition and project planning focused on genuine interest, not resume padding",
+      "A balanced school list across reach, target and likely schools, with early and regular round strategy",
+      "Feedback on student-authored essays, activity lists and recommendation plans",
+      "Interview preparation, financial aid research including policies for international students, and offer comparison",
+    ],
+    steps: [
+      { title: "Understand the student", text: "Review academics, interests, activities, goals, family priorities, budget and timeline." },
+      { title: "Build the roadmap", text: "Plan courses, testing, activities, research and summers year by year, with realistic targets." },
+      { title: "Develop the application", text: "Shape the school list and calendar, and give feedback on the student's own essays and materials." },
+      { title: "Apply and decide", text: "Prepare for interviews, track deadlines and compare offers, aid and cost before committing." },
+    ],
+    tags: ["Ivy League", "Selective universities", "Student-authored"],
+    partnerNote:
+      "We guide the process but do not guarantee admission or financial aid, and we do not write applications for students. Student visa advice and filings are handled by licensed immigration attorneys.",
+    faqs: [
+      {
+        q: "Do you guarantee admission to an Ivy League school?",
+        a: "No. Admission to these schools is extremely competitive, and many strong applicants are not admitted. We help you build the strongest authentic application and a balanced school list, but nothing is guaranteed.",
+      },
+      {
+        q: "When should we start?",
+        a: "Earlier is better. Grades 8 to 10 are ideal for planning courses, interests and projects, but we also help students in grades 11 and 12, transfer students and graduate applicants with a shorter timeline.",
+      },
+      {
+        q: "Do you write essays or fill in applications?",
+        a: "No. Essays, activity descriptions and answers must be the student's own work. We provide feedback to help the student communicate clearly and honestly.",
+      },
+      {
+        q: "Do you create activities, awards or recommendations?",
+        a: "No. Everything on an application must be genuine and accurate. We help plan real, meaningful involvement and never fabricate or exaggerate credentials.",
+      },
+      {
+        q: "Is financial aid available to international students?",
+        a: "Policies differ widely by school and can change, and some schools treat international applicants differently from US citizens. We research each school's current policy with you so there are no surprises.",
+      },
+      {
+        q: "Are SAT or ACT scores required?",
+        a: "Testing policies vary by school and change over time. We check each school's current requirements and plan testing around them.",
+      },
+      {
+        q: "Can this be combined with research projects?",
+        a: "Yes. Many students pair it with our research and academic projects service so a project can be described honestly in applications. The services are separate.",
+      },
+    ],
+    pricingKey: "ivy",
+  },
+  {
     slug: "training-and-job-search",
     pillar: "career",
     name: "Training and job search",

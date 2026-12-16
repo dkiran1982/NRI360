@@ -35,7 +35,7 @@ Service = Literal[
     "wealth-management", "financial-advocacy", "financial-management",
     "property-rental", "property-buy", "property-sell", "property-maintenance",
     "immigration-coordination", "visitor-visa", "eb1a-profile-orchestration", "niw-profile-building",
-    "research-academic-projects",
+    "research-academic-projects", "ivy-league-pathway",
 ]
 _USERNAME = re.compile(r"^[a-z0-9][a-z0-9._-]{2,63}$")
 _DUMMY_PASSWORD_HASH = hash_password("invalid-login-timing-password")

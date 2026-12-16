@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const serviceGroups: { group: string; options: { value: string; label: string; more?: "eb1a" | "niw" | "research" | "admissions" | "property" }[] }[] = [
+export const serviceGroups: { group: string; options: { value: string; label: string; more?: "eb1a" | "niw" | "research" | "ivy" | "admissions" | "property" }[] }[] = [
   {
     group: "Career Orchestration & Professional Growth",
     options: [
@@ -14,6 +14,7 @@ export const serviceGroups: { group: string; options: { value: string; label: st
     options: [
       { value: "admissions", label: "Undergraduate, master's, and PhD admissions", more: "admissions" },
       { value: "research-academic-projects", label: "Research and academic projects", more: "research" },
+      { value: "ivy-league-pathway", label: "Pathway to Ivy League and top universities", more: "ivy" },
     ],
   },
   {
@@ -62,6 +63,8 @@ export const intakeSchema = z.object({
   niwStage: optional(40),
   resArea: optional(120),
   resLevel: optional(40),
+  ivyLevel: optional(40),
+  ivyFocus: optional(120),
   admLevel: optional(40),
   admIntake: optional(40),
   admField: optional(120),
@@ -80,7 +83,7 @@ export type Intake = z.infer<typeof intakeSchema>;
 
 export type ProfileApproachCriteria = Pick<
   Intake,
-  "services" | "status" | "urgency" | "admLevel" | "admIntake" | "admField" | "propCity" | "propType" | "eb1aField" | "niwField" | "resArea"
+  "services" | "status" | "urgency" | "admLevel" | "admIntake" | "admField" | "propCity" | "propType" | "eb1aField" | "niwField" | "resArea" | "ivyFocus"
 >;
 
 export type ProfileApproach = {
@@ -95,6 +98,7 @@ const serviceApproaches: Record<string, string> = {
   "training-and-job-search": "Identify skill gaps, choose relevant project work, and outline a focused job-search plan.",
   "pr-and-digital-marketing": "Define your audience and visibility goals, then choose suitable channels and content.",
   "research-academic-projects": "Describe your interests and current level, then outline a focused project scope, a mentor outreach plan and realistic milestones; the work and authorship stay yours.",
+  "ivy-league-pathway": "Share your current level, interests and target schools, then outline a long-term plan for academics, activities, testing and applications; admission is never guaranteed and the work stays yours.",
   admissions: "Confirm your program goals and intake, then organize a school shortlist and application timeline.",
   "wealth-management": "Map your US and India financial goals and accounts; a registered adviser handles investment advice.",
   "financial-advocacy": "Define the unresolved account, transfer, or claim and organize the follow-up needed to address it.",
@@ -122,6 +126,7 @@ export function getProfileApproach(criteria: ProfileApproachCriteria): ProfileAp
     );
   }
   if (criteria.eb1aField) focus.push(`EB-1A field: ${criteria.eb1aField}`);
+  if (criteria.ivyFocus) focus.push(`Target schools and interests: ${criteria.ivyFocus}`);
   if (criteria.resArea) focus.push(`Research interest: ${criteria.resArea}`);
   if (criteria.niwField) focus.push(`NIW field and endeavor: ${criteria.niwField}`);
   if (criteria.propCity || criteria.propType) {
