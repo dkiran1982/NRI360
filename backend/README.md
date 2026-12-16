@@ -77,11 +77,11 @@ python -m alembic upgrade head
 python -m app.bootstrap_admin
 ```
 
-For Docker Compose:
+On the Linode systemd deployment, migrations run automatically during deployment. To create the first owner after the first successful deploy, SSH to the server and run:
 
 ```bash
-docker compose exec api python -m alembic upgrade head
-docker compose exec api python -m app.bootstrap_admin
+cd /opt/nri360/current/api
+.venv/bin/python -m app.bootstrap_admin
 ```
 
 The bootstrap command only works when there are no staff accounts yet. If it reports that accounts already exist, use an existing owner account if available. If there is no owner, have a database administrator review the existing accounts; do not delete them to rerun the bootstrap. Migration `0005` converts prior `super_admin` accounts to `owner`; existing `admin` accounts must be assigned a service before they can see consultation cases. The owner assigns verticals and services in the team-access panel, and at least one active owner must remain. The `ADMIN_API_KEY` setting remains only for the legacy intake-management API. Public blog comments are rate-limited and are not displayed until approved.

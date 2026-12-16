@@ -4,7 +4,13 @@ umask 077
 
 APP_DIR="/opt/nri360"
 ENV_FILE="$APP_DIR/backup.env"
+APP_ENV_FILE="$APP_DIR/.env"
 cd "$APP_DIR"
+
+if [[ ! -r "$APP_ENV_FILE" ]]; then
+  echo "Cannot read $APP_ENV_FILE" >&2
+  exit 1
+fi
 
 if [[ ! -r "$ENV_FILE" ]]; then
   echo "Cannot read $ENV_FILE" >&2
@@ -16,6 +22,9 @@ set -a
 set +a
 : "${RESTIC_REPOSITORY:?Set RESTIC_REPOSITORY in /opt/nri360/backup.env}"
 : "${RESTIC_PASSWORD:?Set RESTIC_PASSWORD in /opt/nri360/backup.env}"
+BACKUP_DB_PASSWORD="$(awk -F= '$1 == "BACKUP_DB_PASSWORD" { sub(/^[^=]*=/, ""); print; exit }' "$APP_ENV_FILE")"
+: "${BACKUP_DB_PASSWORD:?Missing BACKUP_DB_PASSWORD in /opt/nri360/.env}"
+export PGPASSWORD="$BACKUP_DB_PASSWORD"
 
 restic snapshots --json --tag nri360-postgres |
   python3 -c '
@@ -33,16 +42,16 @@ if age > 26 * 60 * 60:
 '
 
 restore_dir="$(mktemp -d)"
-container="nri360-restore-test-$(date +%s)-$$"
+restore_db="nri360_restore_test_$(date +%Y%m%d%H%M%S)_$$"
 
 cleanup() {
-  docker rm -f "$container" >/dev/null 2>&1 || true
+  dropdb --host=127.0.0.1 --username=nri360_backup --if-exists "$restore_db" >/dev/null 2>&1 || true
   rm -rf -- "$restore_dir"
 }
 trap cleanup EXIT
 
 restic check
-restic restore latest --target "$restore_dir"
+restic restore latest --tag nri360-postgres --target "$restore_dir"
 
 dump="$(find "$restore_dir" -type f -name 'nri360-*.sql.gz' -print -quit)"
 if [[ -z "$dump" ]]; then
@@ -51,33 +60,12 @@ if [[ -z "$dump" ]]; then
 fi
 gzip -t "$dump"
 
-docker run --detach \
-  --name "$container" \
-  --network none \
-  --env POSTGRES_USER=nri360 \
-  --env POSTGRES_PASSWORD=restore-test-only \
-  --env POSTGRES_DB=nri360 \
-  postgres:16-alpine >/dev/null
-
-ready=0
-for attempt in $(seq 1 30); do
-  if docker exec "$container" pg_isready -q -U nri360 -d nri360; then
-    ready=1
-    break
-  fi
-  sleep 2
-done
-if [[ "$ready" != "1" ]]; then
-  docker logs "$container" >&2
-  echo "Temporary PostgreSQL did not become ready." >&2
-  exit 1
-fi
-
+createdb --host=127.0.0.1 --username=nri360_backup --owner=nri360_backup "$restore_db"
 gzip -dc "$dump" |
-  docker exec -i "$container" psql -v ON_ERROR_STOP=1 -U nri360 -d nri360 >/dev/null
+  psql --host=127.0.0.1 --username=nri360_backup -v ON_ERROR_STOP=1 --dbname "$restore_db" >/dev/null
 
 tables_present="$(
-  docker exec "$container" psql -v ON_ERROR_STOP=1 -U nri360 -d nri360 -Atqc \
+  psql --host=127.0.0.1 --username=nri360_backup -v ON_ERROR_STOP=1 --dbname "$restore_db" -Atqc \
     "SELECT count(*) = 12
      FROM unnest(ARRAY[
        'alembic_version', 'admin_sessions', 'admin_users', 'blog_comments',
@@ -92,7 +80,7 @@ if [[ "$tables_present" != "t" ]]; then
 fi
 
 row_counts="$(
-  docker exec "$container" psql -v ON_ERROR_STOP=1 -U nri360 -d nri360 -Atqc \
+  psql --host=127.0.0.1 --username=nri360_backup -v ON_ERROR_STOP=1 --dbname "$restore_db" -Atqc \
     "SELECT 'clients=' || count(*) FROM clients
      UNION ALL SELECT 'intakes=' || count(*) FROM intakes"
 )"
