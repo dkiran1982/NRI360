@@ -10,6 +10,7 @@ const detailsByService: Record<string, string[]> = {
   admissions: ["admLevel", "admIntake", "admField"],
   "eb1a-profile-orchestration": ["eb1aField", "eb1aDegree"],
   "niw-profile-building": ["niwField", "niwStage"],
+  "research-academic-projects": ["resArea", "resLevel"],
   "property-rental": ["propCity", "propType"],
   "property-buy": ["propCity", "propType"],
   "property-sell": ["propCity", "propType"],

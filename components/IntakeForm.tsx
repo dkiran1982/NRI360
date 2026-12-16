@@ -63,6 +63,7 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
       propType: String(f.get("propType") || ""),
       eb1aField: String(f.get("eb1aField") || ""),
       niwField: String(f.get("niwField") || ""),
+      resArea: String(f.get("resArea") || ""),
     });
     setState("sending");
     setErrors({});
@@ -193,6 +194,25 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
                 { value: "Master's", label: "Master's" },
                 { value: "Bachelor's", label: "Bachelor's" },
                 { value: "Other", label: "Other" },
+              ]}
+            />
+          </label>
+        </fieldset>
+      )}
+      {more.has("research") && (
+        <fieldset className="grid gap-4 rounded-xl border border-dashed border-saffron/50 p-4 sm:grid-cols-2">
+          <legend className="px-1 text-xs font-bold uppercase tracking-[0.14em] text-saffron-ink">Research project details</legend>
+          <label className={labelCls}>Area of interest<input name="resArea" maxLength={120} placeholder="e.g. machine learning for climate data" className={field} /></label>
+          <label className={labelCls}>Your current level
+            <Dropdown
+              name="resLevel"
+              defaultValue="Undergraduate"
+              options={[
+                { value: "High school", label: "High school" },
+                { value: "Undergraduate", label: "Undergraduate" },
+                { value: "Master's", label: "Master's" },
+                { value: "PhD", label: "PhD" },
+                { value: "Working professional", label: "Working professional" },
               ]}
             />
           </label>

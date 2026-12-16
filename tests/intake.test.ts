@@ -44,6 +44,7 @@ test("provides service-specific guidance and flags sensitive numbers", () => {
     propType: "Flat / apartment",
     eb1aField: "",
     niwField: "",
+    resArea: "",
   });
 
   assert.equal(approach.steps[0].service, "Buying a property");
@@ -72,8 +73,37 @@ test("NIW profile building is selectable, accepted and summarized", () => {
     propType: "",
     eb1aField: "",
     niwField: "Cybersecurity for healthcare systems",
+    resArea: "",
   });
   assert.match(approach.steps[0].service, /NIW Profile Building/);
   assert.match(approach.steps[0].action, /licensed attorney/);
   assert.match(approach.focus[0], /NIW field and endeavor: Cybersecurity/);
+});
+
+test("research and academic projects is selectable, accepted and summarized", () => {
+  assert.ok(allServiceValues.includes("research-academic-projects"));
+  const parsed = intakeSchema.safeParse({
+    ...validIntake,
+    services: ["research-academic-projects"],
+    resArea: "Machine learning for climate data",
+    resLevel: "Undergraduate",
+  });
+  assert.equal(parsed.success, true);
+
+  const approach = getProfileApproach({
+    services: ["research-academic-projects"],
+    status: "F-1 / OPT / STEM OPT",
+    urgency: "",
+    admLevel: "",
+    admIntake: "",
+    admField: "",
+    propCity: "",
+    propType: "",
+    eb1aField: "",
+    niwField: "",
+    resArea: "Machine learning for climate data",
+  });
+  assert.match(approach.steps[0].service, /Research and academic projects/);
+  assert.match(approach.steps[0].action, /authorship stay yours/);
+  assert.match(approach.focus[0], /Research interest: Machine learning/);
 });

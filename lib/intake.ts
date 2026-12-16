@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const serviceGroups: { group: string; options: { value: string; label: string; more?: "eb1a" | "niw" | "admissions" | "property" }[] }[] = [
+export const serviceGroups: { group: string; options: { value: string; label: string; more?: "eb1a" | "niw" | "research" | "admissions" | "property" }[] }[] = [
   {
     group: "Career Orchestration & Professional Growth",
     options: [
@@ -13,6 +13,7 @@ export const serviceGroups: { group: string; options: { value: string; label: st
     group: "Education & Admissions",
     options: [
       { value: "admissions", label: "Undergraduate, master's, and PhD admissions", more: "admissions" },
+      { value: "research-academic-projects", label: "Research and academic projects", more: "research" },
     ],
   },
   {
@@ -59,6 +60,8 @@ export const intakeSchema = z.object({
   eb1aDegree: optional(40),
   niwField: optional(120),
   niwStage: optional(40),
+  resArea: optional(120),
+  resLevel: optional(40),
   admLevel: optional(40),
   admIntake: optional(40),
   admField: optional(120),
@@ -77,7 +80,7 @@ export type Intake = z.infer<typeof intakeSchema>;
 
 export type ProfileApproachCriteria = Pick<
   Intake,
-  "services" | "status" | "urgency" | "admLevel" | "admIntake" | "admField" | "propCity" | "propType" | "eb1aField" | "niwField"
+  "services" | "status" | "urgency" | "admLevel" | "admIntake" | "admField" | "propCity" | "propType" | "eb1aField" | "niwField" | "resArea"
 >;
 
 export type ProfileApproach = {
@@ -91,6 +94,7 @@ const serviceApproaches: Record<string, string> = {
   "career-orchestration": "Clarify your target role and priorities, then map them into practical career milestones.",
   "training-and-job-search": "Identify skill gaps, choose relevant project work, and outline a focused job-search plan.",
   "pr-and-digital-marketing": "Define your audience and visibility goals, then choose suitable channels and content.",
+  "research-academic-projects": "Describe your interests and current level, then outline a focused project scope, a mentor outreach plan and realistic milestones; the work and authorship stay yours.",
   admissions: "Confirm your program goals and intake, then organize a school shortlist and application timeline.",
   "wealth-management": "Map your US and India financial goals and accounts; a registered adviser handles investment advice.",
   "financial-advocacy": "Define the unresolved account, transfer, or claim and organize the follow-up needed to address it.",
@@ -118,6 +122,7 @@ export function getProfileApproach(criteria: ProfileApproachCriteria): ProfileAp
     );
   }
   if (criteria.eb1aField) focus.push(`EB-1A field: ${criteria.eb1aField}`);
+  if (criteria.resArea) focus.push(`Research interest: ${criteria.resArea}`);
   if (criteria.niwField) focus.push(`NIW field and endeavor: ${criteria.niwField}`);
   if (criteria.propCity || criteria.propType) {
     focus.push(`Property focus: ${[criteria.propType, criteria.propCity].filter(Boolean).join(" · ")}`);

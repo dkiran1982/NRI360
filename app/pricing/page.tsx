@@ -5,7 +5,7 @@ import { plans } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Pricing",
-  description: "Clear packages for consultations, career orchestration, EB-1A Profile Orchestration, NIW Profile Building, admissions, property care and financial advocacy.",
+  description: "Clear packages for consultations, career orchestration, EB-1A Profile Orchestration, NIW Profile Building, research project mentoring, admissions, property care and financial advocacy.",
   alternates: { canonical: "/pricing" },
 };
 

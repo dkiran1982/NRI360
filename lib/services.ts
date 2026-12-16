@@ -140,6 +140,63 @@ export const services: Service[] = [
     pricingKey: "admissions",
   },
   {
+    slug: "research-academic-projects",
+    pillar: "education",
+    name: "Research and academic projects",
+    summary: "Mentor-style guidance to plan, carry out and present a research-oriented academic project of your own, from a focused question to a poster, paper or portfolio piece.",
+    intro:
+      "Faculty, admissions committees and employers value students who have done real research. A good project starts with a focused question, the right mentor and a plan you can finish. We help students and early-career researchers scope a research-oriented project, identify suitable faculty or lab connections, structure the work and present the results. The research, analysis, writing and authorship are always yours, and no outcome such as admission, publication or funding is guaranteed.",
+    includes: [
+      "Interest and goals assessment to choose a focused, feasible research question",
+      "Literature-review planning and a project scope, timeline and milestone plan",
+      "Faculty, lab and research-program outreach strategy, including a professional first email",
+      "Guidance on methods, data, tools and reproducible, well-documented work",
+      "Regular check-ins to keep the project moving, with feedback on student-authored drafts and slides",
+      "Planning for posters, student journals, preprints, conferences, science fairs or capstone and thesis presentations",
+      "A clear, honest way to describe your project and contribution in applications, resumes and interviews",
+    ],
+    steps: [
+      { title: "Scope the project", text: "Turn your interests into a focused question, a realistic scope and a timeline that fits your schedule." },
+      { title: "Plan and find mentors", text: "Identify suitable faculty, labs or programs and prepare professional outreach." },
+      { title: "Carry out and document", text: "Do the work yourself with regular check-ins, clear notes and well-organized results." },
+      { title: "Share the results", text: "Choose where to present or publish, and describe your contribution accurately." },
+    ],
+    tags: ["Research mentoring", "High school to PhD", "Student-authored"],
+    partnerNote:
+      "We guide the project process but do not conduct research or write papers for students, and we do not guarantee publication, admission or funding. Student visa advice and filings are handled by licensed immigration attorneys.",
+    faqs: [
+      {
+        q: "Who is this for?",
+        a: "High school, undergraduate and graduate students, and early-career professionals who want to complete a research-oriented project, whether to learn, to strengthen an application or to prepare for a research career.",
+      },
+      {
+        q: "Do you do the research or write the paper?",
+        a: "No. The research, analysis and writing must be your own, and your school's academic integrity rules apply. We help you plan, stay on track and give feedback on student-authored work.",
+      },
+      {
+        q: "Does this guarantee publication or admission?",
+        a: "No. Journals and reviewers decide publication, and institutions decide admission and funding. A well-run project can strengthen your profile, but nothing is guaranteed.",
+      },
+      {
+        q: "Can you place me in a lab or get me a mentor?",
+        a: "We cannot promise placements. We help you identify suitable faculty, labs and programs, prepare your outreach and present your interests professionally. Mentors and institutions decide whom they work with.",
+      },
+      {
+        q: "How is authorship handled?",
+        a: "Authorship follows the norms of your field and your mentor's guidance, based on real contributions. We never add or buy authorship, and we do not work with services that do.",
+      },
+      {
+        q: "How long does a project take?",
+        a: "It depends on the scope and your schedule. Many focused projects take one to two semesters and some take longer. We agree on a realistic timeline in your plan.",
+      },
+      {
+        q: "Does this connect to admissions?",
+        a: "Many students pair it with our admissions guidance so the project can be described honestly in applications. The two services are separate.",
+      },
+    ],
+    pricingKey: "research",
+  },
+  {
     slug: "training-and-job-search",
     pillar: "career",
     name: "Training and job search",

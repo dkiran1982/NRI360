@@ -121,7 +121,7 @@ export async function POST(req: Request) {
 
   if (data.website) return NextResponse.json({ ok: true });
 
-  const freeText = [data.message, data.city, data.eb1aField, data.niwField, data.admField, data.propCity].join(" ");
+  const freeText = [data.message, data.city, data.eb1aField, data.niwField, data.resArea, data.admField, data.propCity].join(" ");
   if (looksSensitive(freeText)) {
     return NextResponse.json(
       { ok: false, errors: { message: "Please remove ID, card or account numbers. We will request documents securely if needed." } },
