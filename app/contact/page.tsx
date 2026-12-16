@@ -1,3 +1,4 @@
+import { HeroArt } from "@/components/visuals";
 import type { Metadata } from "next";
 import { IntakeForm } from "@/components/IntakeForm";
 import { allServiceValues } from "@/lib/intake";
@@ -21,6 +22,7 @@ export default async function Contact({ searchParams }: Props) {
       <div className="wrap grid gap-12 py-16 md:grid-cols-[.8fr_1.2fr]">
         <div className="space-y-5">
           <p className="eyebrow">Contact</p>
+          <div aria-hidden="true" className="hidden max-w-[16rem] md:block"><HeroArt variant="contact" /></div>
           <h1 className="text-4xl font-bold">Start your client profile</h1>
           <p className="text-muted">Tell us who you are and pick the services you need. We review every profile and reply within one business day to schedule your consultation.</p>
           <p className="text-muted">Immigration legal advice and filings are handled by licensed immigration attorneys we work with. Property work in India is handled through a RERA-registered partner.</p>

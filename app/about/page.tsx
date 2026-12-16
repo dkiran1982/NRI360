@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CtaBand, PageHero, SectionHead } from "@/components/ui";
+import { IconTile, TwoCountryPlan, partnerIcon, valueIcon } from "@/components/visuals";
 import { partners, values } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 export default function About() {
   return (
     <>
-      <PageHero eyebrow="About us" title="Built by an NRI, for NRIs" />
+      <PageHero art="hub" eyebrow="About us" title="Built by an NRI, for NRIs" />
       <section id="our-story" className="scroll-mt-24 py-16">
         <div className="wrap grid gap-12 md:grid-cols-[1.15fr_.85fr]">
           <div className="space-y-4 text-muted">
@@ -91,12 +92,19 @@ export default function About() {
           </div>
         </div>
       </section>
+      <section aria-label="Why one plan" className="py-16">
+        <div className="wrap">
+          <SectionHead eyebrow="Why it matters" title="Your decisions affect each other" text="Where you live, what you earn and what you own are connected across two countries. We plan them together instead of one at a time." />
+          <TwoCountryPlan />
+        </div>
+      </section>
       <section id="values" className="scroll-mt-24 border-y border-line bg-panel py-16">
         <div className="wrap">
           <SectionHead eyebrow="Values" title="How we work" />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v) => (
               <div key={v.title} className="space-y-2 border-t-2 border-saffron pt-4">
+                <IconTile name={valueIcon(v.title)} size="sm" tone="saffron" />
                 <h3 className="text-lg font-semibold">{v.title}</h3>
                 <p className="text-sm text-muted">{v.text}</p>
               </div>
@@ -110,7 +118,8 @@ export default function About() {
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {partners.map((p) => (
               <li key={p.area} className="card">
-                <p className="font-semibold">{p.area}</p>
+                <IconTile name={partnerIcon(p.area)} size="sm" />
+                <p className="mt-3 font-semibold">{p.area}</p>
                 <p className="mt-1 text-sm text-muted">{p.text}</p>
               </li>
             ))}

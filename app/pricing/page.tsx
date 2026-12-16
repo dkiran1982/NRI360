@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaBand, PageHero } from "@/components/ui";
+import { IconTile, planIcon } from "@/components/visuals";
 import { plans } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -13,6 +14,7 @@ export default function Pricing() {
   return (
     <>
       <PageHero
+        art="pricing"
         eyebrow="Pricing and payments"
         title="A clear place to start"
         text="Explore the services and choose a package to discuss. Pricing depends on scope; we will confirm the recommended package, fees and next steps before you commit."
@@ -23,6 +25,7 @@ export default function Pricing() {
             const live = p.payUrl?.startsWith("https://");
             return (
               <article id={`plan-${p.key}`} key={p.key} className="card flex scroll-mt-24 flex-col gap-4">
+                <IconTile name={planIcon(p.key)} />
                 <h2 className="text-lg font-semibold">{p.name}</h2>
                 <p className="text-sm text-muted">{p.desc}</p>
                 <p className="font-display text-3xl font-bold">{p.price} <span className="text-sm font-normal text-muted">{p.unit}</span></p>

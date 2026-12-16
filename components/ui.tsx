@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Service } from "@/lib/services";
+import { HeroArtSlot, IconTile, serviceIcon, type ArtVariant } from "@/components/visuals";
 
 export function SectionHead({ eyebrow, title, text }: { eyebrow?: string; title: string; text?: string }) {
   return (
@@ -12,14 +13,17 @@ export function SectionHead({ eyebrow, title, text }: { eyebrow?: string; title:
   );
 }
 
-export function PageHero({ eyebrow, title, text, children }: { eyebrow?: string; title: string; text?: string; children?: ReactNode }) {
+export function PageHero({ eyebrow, title, text, children, art }: { eyebrow?: string; title: string; text?: string; children?: ReactNode; art?: ArtVariant }) {
   return (
     <section className="hero-backdrop relative overflow-hidden text-ink">
-      <div className="wrap relative py-20 md:py-24">
-        {eyebrow && <p className="mb-5 text-xs font-bold uppercase tracking-[0.16em] text-saffron-ink">{eyebrow}</p>}
-        <h1 className="max-w-4xl text-4xl font-bold leading-[1.08] md:text-6xl">{title}</h1>
-        {text && <p className="mt-6 max-w-2xl text-base leading-8 text-muted md:text-lg">{text}</p>}
-        {children}
+      <div className={`wrap relative py-20 md:py-24 ${art ? "grid items-center gap-10 md:grid-cols-[1.3fr_.7fr]" : ""}`}>
+        <div>
+          {eyebrow && <p className="mb-5 text-xs font-bold uppercase tracking-[0.16em] text-saffron-ink">{eyebrow}</p>}
+          <h1 className="max-w-4xl text-4xl font-bold leading-[1.08] md:text-6xl">{title}</h1>
+          {text && <p className="mt-6 max-w-2xl text-base leading-8 text-muted md:text-lg">{text}</p>}
+          {children}
+        </div>
+        {art && <HeroArtSlot variant={art} />}
       </div>
     </section>
   );
@@ -41,6 +45,7 @@ export function ButtonLink({ href, children, variant = "primary" }: { href: stri
 export function ServiceCard({ s }: { s: Service }) {
   return (
     <article className="card interactive-card flex flex-col gap-3">
+      <IconTile name={serviceIcon(s.slug)} />
       <h3 className="text-lg font-semibold">
         <Link href={`/services/${s.slug}`} className="hover:text-saffron-ink">{s.name}</Link>
       </h3>

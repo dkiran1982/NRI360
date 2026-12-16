@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ButtonLink, CtaBand, PageHero, SectionHead, ServiceCard } from "@/components/ui";
+import { Icon } from "@/components/visuals";
 import { audiences, getAudience } from "@/lib/content";
 import { getService, type Service } from "@/lib/services";
 
@@ -24,14 +25,19 @@ export default async function AudiencePage({ params }: Props) {
   const svc = a.services.map(getService).filter((s): s is Service => Boolean(s));
   return (
     <>
-      <PageHero eyebrow="Who we help" title={a.name} text={a.intro}>
+      <PageHero art="people" eyebrow="Who we help" title={a.name} text={a.intro}>
         <div className="mt-8"><ButtonLink href="/contact">Start your client profile</ButtonLink></div>
       </PageHero>
       <section className="py-16">
         <div className="wrap">
           <SectionHead title="What we hear most often" />
           <ul className="grid gap-4 sm:grid-cols-2">
-            {a.challenges.map((c) => <li key={c} className="card text-sm">{c}</li>)}
+            {a.challenges.map((c) => (
+              <li key={c} className="card flex items-start gap-3 text-sm">
+                <span aria-hidden="true" className="mt-0.5 text-saffron-ink"><Icon name="check" className="h-5 w-5" /></span>
+                {c}
+              </li>
+            ))}
           </ul>
         </div>
       </section>

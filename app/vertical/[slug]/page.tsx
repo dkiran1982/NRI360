@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CtaBand, PageHero, ServiceCard } from "@/components/ui";
+import { CtaBand, PageHero, SectionHead, ServiceCard } from "@/components/ui";
+import { PillarJourney, StatusJourney, TwoCountryPlan } from "@/components/visuals";
 import { pillars, servicesByPillar, type Pillar } from "@/lib/services";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -33,7 +34,7 @@ export default async function VerticalLandingPage({ params }: Props) {
 
   return (
     <>
-      <PageHero eyebrow="NRI360 vertical" title={vertical.label} text={vertical.text}>
+      <PageHero art={slug as Pillar} eyebrow="NRI360 vertical" title={vertical.label} text={vertical.text}>
         <p className="mt-4 text-sm text-muted">A coordinated approach for your life across the US and India.</p>
       </PageHero>
       <section className="py-14">
@@ -47,6 +48,28 @@ export default async function VerticalLandingPage({ params }: Props) {
           </div>
         </div>
       </section>
+      {slug === "immigration" ? (
+        <section className="border-t border-line bg-panel py-14">
+          <div className="wrap">
+            <SectionHead eyebrow="A common path" title="How immigration status often moves" />
+            <StatusJourney />
+          </div>
+        </section>
+      ) : slug === "wealth-property" ? (
+        <section className="border-t border-line bg-panel py-14">
+          <div className="wrap">
+            <SectionHead eyebrow="Two countries" title="One plan across the US and India" />
+            <TwoCountryPlan />
+          </div>
+        </section>
+      ) : (
+        <section className="border-t border-line bg-panel py-14">
+          <div className="wrap">
+            <SectionHead eyebrow="How it usually goes" title="A typical journey" />
+            <PillarJourney pillar={slug as Pillar} />
+          </div>
+        </section>
+      )}
       <CtaBand title="Let’s plan your next step" />
     </>
   );
