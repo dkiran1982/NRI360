@@ -39,15 +39,15 @@ export default function Home() {
             <ul className="mt-8 grid grid-cols-2 gap-2 text-sm">
               {order.map((p) => (
                 <li key={p}>
-                  <a href={`https://${pillars[p].host}`} className="block rounded-xl border border-line px-3 py-2 text-center text-sm font-medium text-navy transition hover:border-saffron hover:bg-paper hover:text-navy-deep">
+                  <a href={pillars[p].href} className="block rounded-xl border border-line px-3 py-2 text-center text-sm font-medium text-navy transition hover:border-saffron hover:bg-paper hover:text-navy-deep">
                     {pillars[p].label}
                   </a>
                 </li>
               ))}
               <li className="col-span-2">
-                <a href="#community-media-publicity" className="block rounded-xl border border-line px-3 py-2 text-center text-sm font-medium text-navy transition hover:border-saffron hover:bg-paper hover:text-navy-deep">
+                <Link href="/media" className="block rounded-xl border border-line px-3 py-2 text-center text-sm font-medium text-navy transition hover:border-saffron hover:bg-paper hover:text-navy-deep">
                   Community Media &amp; Publicity
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -75,7 +75,7 @@ export default function Home() {
               <div key={p} className="grid gap-6 rounded-3xl border border-line bg-white/75 p-6 shadow-sm md:grid-cols-[14rem_1fr] md:p-8">
                 <div className="space-y-2">
                   <IconTile name={pillarIcon(p)} tone="saffron" />
-                  <a href={`https://${pillars[p].host}`} className="eyebrow mt-3 block hover:underline">{pillars[p].label}</a>
+                  <a href={pillars[p].href} className="eyebrow mt-3 block hover:underline">{pillars[p].label}</a>
                   <h3 className="text-xl font-semibold">{pillars[p].title}</h3>
                   <p className="text-sm text-muted">{pillars[p].text}</p>
                 </div>
@@ -95,8 +95,8 @@ export default function Home() {
                 <p className="text-sm text-muted">
                   Coordinate publicity for community groups with India-based newspapers, satellite channels, and social media platforms.
                 </p>
-                <Link href="/services/pr-and-digital-marketing" className="inline-flex pt-2 text-sm font-semibold text-saffron-ink hover:underline">
-                  Explore PR and digital marketing
+                <Link href="/media" className="inline-flex pt-2 text-sm font-semibold text-saffron-ink hover:underline">
+                  Explore Community Media &amp; Publicity
                 </Link>
               </div>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

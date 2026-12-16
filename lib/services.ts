@@ -1,4 +1,6 @@
-export type Pillar = "career" | "education" | "wealth-property" | "immigration";
+/** Four verticals (each has its own subdomain) plus the Media hub, which lives at /media on the main site. */
+export type Pillar = "career" | "education" | "wealth-property" | "immigration" | "media";
+export type Vertical = Exclude<Pillar, "media">;
 
 export type CourseTrack = {
   title: string;
@@ -22,32 +24,48 @@ export type Service = {
   pricingKey?: string;
 };
 
-export const pillars: Record<Pillar, { label: string; title: string; text: string; host: string }> = {
+export const pillars: Record<Pillar, { label: string; title: string; text: string; host?: string; href: string }> = {
   career: {
     label: "Career Orchestration & Professional Growth",
     title: "Build a career with direction",
     text: "Career strategy, practical training, focused job-search support and professional visibility to help you grow.",
     host: "careerorch.nri360hub.com",
+    href: "https://careerorch.nri360hub.com",
   },
   education: {
     label: "Education & Admissions",
     title: "Choose your next academic step",
     text: "Make informed choices about programs, applications, funding and your future studies in the US.",
     host: "edu.nri360hub.com",
+    href: "https://edu.nri360hub.com",
   },
   "wealth-property": {
     label: "Wealth & Property Services",
     title: "Plan across two countries",
     text: "Coordinate wealth planning, financial matters and property in India with the right professional partners.",
     host: "wealth.nri360hub.com",
+    href: "https://wealth.nri360hub.com",
   },
   immigration: {
     label: "Immigration & Global Mobility",
     title: "Navigate your next move",
     text: "Coordinate immigration matters and long-term profile building with licensed attorney partners.",
     host: "immi.nri360hub.com",
+    href: "https://immi.nri360hub.com",
+  },
+  media: {
+    label: "Community Media & Publicity",
+    title: "Help your story reach wider audiences",
+    text: "Coordinate publicity for community groups, businesses and professionals with media outlets and social platforms in India and the US.",
+    href: "/media",
   },
 };
+
+/** The verticals that have their own subdomain landing page. */
+export const verticals = (Object.keys(pillars) as Pillar[]).filter((p): p is Vertical => p !== "media");
+
+/** Where a service page lives: on its vertical's subdomain, or on the main site for the Media hub. */
+export const serviceHref = (p: Pillar, slug: string) => (pillars[p].host ? `${pillars[p].href}/services/${slug}` : `/services/${slug}`);
 
 export const services: Service[] = [
   {
@@ -318,7 +336,7 @@ export const services: Service[] = [
   },
   {
     slug: "pr-and-digital-marketing",
-    pillar: "career",
+    pillar: "media",
     name: "PR and digital marketing",
     summary: "Build a credible public profile and reach the right audiences with a connected PR and digital marketing plan.",
     intro:

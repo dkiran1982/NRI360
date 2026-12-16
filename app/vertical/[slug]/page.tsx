@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CtaBand, PageHero, SectionHead, ServiceCard } from "@/components/ui";
 import { PillarJourney, StatusJourney, TwoCountryPlan } from "@/components/visuals";
-import { pillars, servicesByPillar, type Pillar } from "@/lib/services";
+import { pillars, servicesByPillar, verticals, type Pillar } from "@/lib/services";
 
 type Props = { params: Promise<{ slug: string }> };
-const verticalSlugs = Object.keys(pillars) as Pillar[];
+const verticalSlugs: Pillar[] = verticals;
 
 export function generateStaticParams() {
   return verticalSlugs.map((slug) => ({ slug }));
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!verticalSlugs.includes(slug as Pillar)) return {};
 
   const vertical = pillars[slug as Pillar];
-  const canonical = `https://${vertical.host}/`;
+  const canonical = `${vertical.href}/`;
   return {
     title: vertical.label,
     description: vertical.text,

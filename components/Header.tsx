@@ -5,12 +5,12 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Logo } from "./Logo";
 import { nav } from "@/lib/site";
-import { pillars, servicesByPillar, type Pillar } from "@/lib/services";
+import { pillars, serviceHref, servicesByPillar, type Pillar } from "@/lib/services";
 import { audiences, plans, resourceGuides } from "@/lib/content";
 import type { BlogPost } from "@/lib/blog";
 import { responseError } from "@/lib/blog";
 
-const pillarOrder: Pillar[] = ["career", "education", "wealth-property", "immigration"];
+const pillarOrder: Pillar[] = ["career", "education", "wealth-property", "immigration", "media"];
 const aboutSections = [
   { title: "Our story", href: "/about#our-story" },
   { title: "Meet the founder", href: "/about#founder" },
@@ -140,17 +140,17 @@ export function Header() {
                     </Link>
                   </div>
                   {n.href === "/services" && (
-                    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
                       {pillarOrder.map((pillar) => (
                         <section key={pillar}>
-                          <a href={`https://${pillars[pillar].host}`} onClick={closeMenus} className="mb-2 block text-sm font-bold text-saffron-ink hover:underline">
+                          <a href={pillars[pillar].href} onClick={closeMenus} className="mb-2 block text-sm font-bold text-saffron-ink hover:underline">
                             {pillars[pillar].label}
                           </a>
                           <ul className="space-y-1">
                             {servicesByPillar(pillar).map((service) => (
                               <li key={service.slug}>
                                 <a
-                                  href={`https://${pillars[pillar].host}/services/${service.slug}`}
+                                  href={serviceHref(pillar, service.slug)}
                                   onClick={closeMenus}
                                   aria-current={path === `/services/${service.slug}` ? "page" : undefined}
                                   className="block rounded-md py-1 text-sm text-muted transition-colors hover:text-navy"
