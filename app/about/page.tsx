@@ -32,12 +32,17 @@ export default function About() {
             </p>
           </div>
           <aside id="founder" className="card scroll-mt-24 space-y-4">
-            <div className="flex items-center gap-4">
-              <div aria-hidden="true" className="grid h-16 w-16 place-items-center rounded-full bg-saffron/20 font-display text-xl font-bold text-saffron-ink">KD</div>
-              <div>
-                <h2 className="text-lg font-semibold">Dr. Kiran Dasari, Ph.D.</h2>
-                <p className="text-sm font-semibold text-saffron-ink">Founder &amp; President</p>
-              </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/kiran-dasari.jpg"
+              alt="Dr. Kiran Dasari, Founder and President of NRI360"
+              width={640}
+              height={693}
+              className="aspect-[4/3] w-full rounded-xl border border-line bg-white object-cover object-[50%_22%]"
+            />
+            <div>
+              <h2 className="text-lg font-semibold">Dr. Kiran Dasari, Ph.D.</h2>
+              <p className="text-sm font-semibold text-saffron-ink">Founder &amp; President</p>
             </div>
             <p className="text-sm text-muted">
               Kiran is an AI architect and agentic AI engineer with about seven years of experience building production AI and machine
