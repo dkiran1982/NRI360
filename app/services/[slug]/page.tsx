@@ -5,7 +5,8 @@ import { ButtonLink, CtaBand, FaqList, JsonLd, Notice, PageHero, SectionHead } f
 import { eb1aCriteria, getService, niwFramework, pillars, services, type CourseTrack } from "@/lib/services";
 import { audiences, plans } from "@/lib/content";
 import { site } from "@/lib/site";
-import { StatusJourney, StepFlow, type IconName } from "@/components/visuals";
+import { IconTile, StatusJourney, StepFlow, type IconName } from "@/components/visuals";
+import { mediaHighlights } from "@/lib/media-highlights";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -547,6 +548,23 @@ export default async function ServicePage({ params }: Props) {
           />
         </div>
       </section>
+
+      {s.slug === "pr-and-digital-marketing" && (
+        <section className="py-16">
+          <div className="wrap">
+            <SectionHead eyebrow="Where we focus" title="Media relations, press materials, interviews, podcasts and news coverage" text="Outlets decide what to publish or broadcast, so coverage is never guaranteed. Any paid placement is clearly identified." />
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {mediaHighlights.map((h) => (
+                <article key={h.title} className="card space-y-3">
+                  <IconTile name={h.icon} />
+                  <h3 className="text-base font-semibold">{h.title}</h3>
+                  <p className="text-sm text-muted">{h.text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {s.slug === "immigration-coordination" && (
         <section className="py-16">

@@ -6,7 +6,7 @@ import type { Pillar } from "@/lib/services";
 export type IconName =
   | "career" | "education" | "wealth" | "property" | "immigration" | "media" | "research" | "star"
   | "compass" | "shield" | "calculator" | "laptop" | "document" | "people" | "chat" | "check"
-  | "calendar" | "plan" | "search" | "repeat" | "landmark" | "plane" | "flag" | "scale";
+  | "mic" | "news" | "pen" | "calendar" | "plan" | "search" | "repeat" | "landmark" | "plane" | "flag" | "scale";
 
 const stroke = {
   fill: "none",
@@ -33,6 +33,9 @@ const glyphs: Record<IconName, ReactNode> = {
   people: (<><circle cx="9" cy="8" r="3.2" /><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" /><circle cx="17" cy="9" r="2.5" /><path d="M16 14.2c3 .3 5 2.4 5 5.8" /></>),
   chat: (<><path d="M4 5h16v11H9l-5 4V5Z" /><path d="M8 9.5h8M8 12.5h5" /></>),
   check: (<><circle cx="12" cy="12" r="9" /><path d="m8 12.5 2.8 2.8L16 9.5" /></>),
+  mic: (<><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6" /></>),
+  news: (<><path d="M5 4h11v16H7a2 2 0 0 1-2-2V4Z" /><path d="M16 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3" /></>),
+  pen: (<><path d="M4 20l1-4L16 5a2.1 2.1 0 0 1 3 3L8 19l-4 1Z" /><path d="m14 7 3 3" /></>),
   calendar: (<><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></>),
   plan: (<><circle cx="6" cy="18" r="2" /><circle cx="18" cy="6" r="2" /><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6" /></>),
   search: (<><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></>),
