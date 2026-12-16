@@ -10,10 +10,6 @@ on:
 permissions:
   contents: read
 
-env:
-  IMAGE: ghcr.io/${{ github.repository_owner }}/nri360-site
-  API_IMAGE: ghcr.io/${{ github.repository_owner }}/nri360-api
-
 jobs:
   test-web:
     runs-on: ubuntu-latest
@@ -26,54 +22,6 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run typecheck
       - run: npm test
-  test-deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: for script in deploy/backup-db.sh deploy/verify-db-backup.sh deploy/setup-server.sh; do bash -n "$script"; done
-  build:
-    needs: [test-web, test-deploy, test-api, validate-deployment-config]
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: docker/setup-buildx-action@v3
-
-      - uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Build and push image
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          push: true
-          tags: |
-            ${{ env.IMAGE }}:latest
-            ${{ env.IMAGE }}:${{ github.sha }}
-          cache-from: type=gha,scope=web
-          cache-to: type=gha,mode=max,scope=web
-          # Public values baked into the pages. Set them under Settings > Secrets and variables > Actions > Variables.
-          build-args: |
-            NEXT_PUBLIC_SITE_URL=${{ vars.NEXT_PUBLIC_SITE_URL }}
-            NEXT_PUBLIC_CONTACT_EMAIL=${{ vars.NEXT_PUBLIC_CONTACT_EMAIL }}
-            NEXT_PUBLIC_CONTACT_PHONE=${{ vars.NEXT_PUBLIC_CONTACT_PHONE }}
-            NEXT_PUBLIC_WHATSAPP_NUMBER=${{ vars.NEXT_PUBLIC_WHATSAPP_NUMBER }}
-            NEXT_PUBLIC_OFFICE=${{ vars.NEXT_PUBLIC_OFFICE }}
-            NEXT_PUBLIC_BOOKING_URL=${{ vars.NEXT_PUBLIC_BOOKING_URL }}
-            NEXT_PUBLIC_PAY_CONSULTATION=${{ vars.NEXT_PUBLIC_PAY_CONSULTATION }}
-            NEXT_PUBLIC_PAY_CAREER=${{ vars.NEXT_PUBLIC_PAY_CAREER }}
-            NEXT_PUBLIC_PAY_EB1A=${{ vars.NEXT_PUBLIC_PAY_EB1A }}
-            NEXT_PUBLIC_PAY_ADMISSIONS=${{ vars.NEXT_PUBLIC_PAY_ADMISSIONS }}
-            NEXT_PUBLIC_PAY_PROPERTY=${{ vars.NEXT_PUBLIC_PAY_PROPERTY }}
-            NEXT_PUBLIC_PAY_ADVOCACY=${{ vars.NEXT_PUBLIC_PAY_ADVOCACY }}
-            NEXT_PUBLIC_PLAUSIBLE_DOMAIN=${{ vars.NEXT_PUBLIC_PLAUSIBLE_DOMAIN }}
 
   test-api:
     runs-on: ubuntu-latest
@@ -88,6 +36,16 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: pytest -q
 
+  test-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check deployment shell scripts
+        run: |
+          for script in deploy/backup-db.sh deploy/verify-db-backup.sh deploy/setup-server.sh; do
+            bash -n "$script"
+          done
+
   validate-deployment-config:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -97,7 +55,7 @@ jobs:
           NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
         run: |
           if [[ -z "$NEXT_PUBLIC_SITE_URL" ]]; then
-            echo "::error::Set the NEXT_PUBLIC_SITE_URL Actions variable before building the production image."
+            echo "::error::Set the NEXT_PUBLIC_SITE_URL Actions variable before building the production release."
             exit 1
           fi
           if [[ "$NEXT_PUBLIC_SITE_URL" != https://* ]]; then
@@ -105,74 +63,141 @@ jobs:
             exit 1
           fi
 
-      - name: Validate deployment secrets
-        shell: bash
-        env:
-          LINODE_HOST: ${{ secrets.LINODE_HOST }}
-          LINODE_USER: ${{ secrets.LINODE_USER }}
-          LINODE_SSH_KEY: ${{ secrets.LINODE_SSH_KEY }}
-        run: |
-          missing=()
-          [[ -n "$LINODE_HOST" ]] || missing+=(LINODE_HOST)
-          [[ -n "$LINODE_USER" ]] || missing+=(LINODE_USER)
-          [[ -n "$LINODE_SSH_KEY" ]] || missing+=(LINODE_SSH_KEY)
-
-          if (( ${#missing[@]} > 0 )); then
-            echo "::error::Missing required repository Actions secret(s): ${missing[*]}"
-            echo "Add them under Settings > Secrets and variables > Actions, then rerun the workflow."
-            exit 1
-          fi
-
-  build-api:
-    needs: [test-web, test-deploy, test-api, validate-deployment-config]
+  build:
+    needs: [test-web, test-api, test-deploy, validate-deployment-config]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
     steps:
       - uses: actions/checkout@v4
-      - uses: docker/setup-buildx-action@v3
-      - uses: docker/login-action@v3
+      - uses: actions/setup-node@v4
         with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and push API image
-        uses: docker/build-push-action@v6
+          node-version: "22"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Build Next.js standalone release
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.NEXT_PUBLIC_CONTACT_EMAIL }}
+          NEXT_PUBLIC_CONTACT_PHONE: ${{ vars.NEXT_PUBLIC_CONTACT_PHONE }}
+          NEXT_PUBLIC_WHATSAPP_NUMBER: ${{ vars.NEXT_PUBLIC_WHATSAPP_NUMBER }}
+          NEXT_PUBLIC_OFFICE: ${{ vars.NEXT_PUBLIC_OFFICE }}
+          NEXT_PUBLIC_BOOKING_URL: ${{ vars.NEXT_PUBLIC_BOOKING_URL }}
+          NEXT_PUBLIC_PAY_CONSULTATION: ${{ vars.NEXT_PUBLIC_PAY_CONSULTATION }}
+          NEXT_PUBLIC_PAY_CAREER: ${{ vars.NEXT_PUBLIC_PAY_CAREER }}
+          NEXT_PUBLIC_PAY_EB1A: ${{ vars.NEXT_PUBLIC_PAY_EB1A }}
+          NEXT_PUBLIC_PAY_ADMISSIONS: ${{ vars.NEXT_PUBLIC_PAY_ADMISSIONS }}
+          NEXT_PUBLIC_PAY_PROPERTY: ${{ vars.NEXT_PUBLIC_PAY_PROPERTY }}
+          NEXT_PUBLIC_PAY_ADVOCACY: ${{ vars.NEXT_PUBLIC_PAY_ADVOCACY }}
+          NEXT_PUBLIC_PLAUSIBLE_DOMAIN: ${{ vars.NEXT_PUBLIC_PLAUSIBLE_DOMAIN }}
+        run: |
+          npm run build
+          mkdir -p .release/web/.next .release/api
+          cp -a .next/standalone/. .release/web/
+          cp -a .next/static .release/web/.next/static
+          cp -a public .release/web/public
+          cp -a backend/app backend/alembic backend/alembic.ini backend/requirements.txt .release/api/
+          tar -czf nri360-release.tar.gz -C .release .
+      - uses: actions/upload-artifact@v4
         with:
-          context: backend
-          push: true
-          tags: |
-            ${{ env.API_IMAGE }}:latest
-            ${{ env.API_IMAGE }}:${{ github.sha }}
-          cache-from: type=gha,scope=api
-          cache-to: type=gha,mode=max,scope=api
+          name: nri360-release
+          path: nri360-release.tar.gz
+          if-no-files-found: error
+          retention-days: 1
 
   deploy:
-    needs: [build, build-api]
+    needs: build
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, nri360-linode]
+    timeout-minutes: 30
     concurrency:
       group: production-deploy
       cancel-in-progress: false
     steps:
-      - name: Deploy over SSH
-        uses: appleboy/ssh-action@v1
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
         with:
-          host: ${{ secrets.LINODE_HOST }}
-          username: ${{ secrets.LINODE_USER }}
-          key: ${{ secrets.LINODE_SSH_KEY }}
-          script: |
-            set -e
-            cd /opt/nri360
-            if [ -n "${{ secrets.GHCR_READ_TOKEN }}" ]; then
-              echo "${{ secrets.GHCR_READ_TOKEN }}" | docker login ghcr.io -u "${{ github.repository_owner }}" --password-stdin
+          name: nri360-release
+          path: artifact
+      - name: Install release and restart systemd services
+        shell: bash
+        run: |
+          set -euo pipefail
+          APP_DIR=/opt/nri360
+          RELEASE_ID="${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          RELEASE="$APP_DIR/releases/$RELEASE_ID"
+          ARCHIVE="$GITHUB_WORKSPACE/artifact/nri360-release.tar.gz"
+          PREVIOUS_RELEASE="$(readlink -f "$APP_DIR/current" 2>/dev/null || true)"
+          DEPLOY_STARTED=0
+
+          rollback() {
+            status=$?
+            trap - EXIT
+            rm -f "$ARCHIVE"
+            if [[ "$status" -ne 0 && "$DEPLOY_STARTED" -eq 1 ]]; then
+              echo "Deployment failed; restoring the previous release." >&2
+              if [[ -n "$PREVIOUS_RELEASE" && -d "$PREVIOUS_RELEASE" ]]; then
+                ln -sfn "$PREVIOUS_RELEASE" "$APP_DIR/current.rollback"
+                mv -Tf "$APP_DIR/current.rollback" "$APP_DIR/current"
+                sudo -n systemctl restart nri360-api.service || true
+                sudo -n systemctl restart nri360-web.service || true
+              else
+                rm -f "$APP_DIR/current"
+                sudo -n systemctl stop nri360-web.service || true
+                sudo -n systemctl stop nri360-api.service || true
+              fi
             fi
-            touch .env
-            sed -i '/^IMAGE=/d;/^API_IMAGE=/d' .env
-            echo "IMAGE=${{ env.IMAGE }}:${{ github.sha }}" >> .env
-            echo "API_IMAGE=${{ env.API_IMAGE }}:${{ github.sha }}" >> .env
-            docker compose pull web api
-            docker compose up -d
-            docker image prune -f
+            exit "$status"
+          }
+          trap rollback EXIT
+
+          if [[ ! -r "$APP_DIR/.env" ]]; then
+            echo "Missing $APP_DIR/.env; run deploy/setup-server.sh first." >&2
+            exit 1
+          fi
+          if [[ ! -f "$ARCHIVE" ]]; then
+            echo "Release archive was not downloaded to $ARCHIVE." >&2
+            exit 1
+          fi
+
+          DEPLOY_STARTED=1
+          mkdir -p "$RELEASE"
+          tar -xzf "$ARCHIVE" -C "$RELEASE"
+          python3 -m venv "$RELEASE/api/.venv"
+          "$RELEASE/api/.venv/bin/python" -m pip install --upgrade pip
+          "$RELEASE/api/.venv/bin/python" -m pip install -r "$RELEASE/api/requirements.txt"
+          ln -s "$APP_DIR/.env" "$RELEASE/api/.env"
+          (cd "$RELEASE/api" && .venv/bin/alembic upgrade head)
+
+          ln -sfn "$RELEASE" "$APP_DIR/current.next"
+          mv -Tf "$APP_DIR/current.next" "$APP_DIR/current"
+          sudo -n systemctl restart nri360-api.service
+          sudo -n systemctl restart nri360-web.service
+
+          ready=0
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/health >/dev/null \
+              && curl -fsS http://127.0.0.1:3000/ >/dev/null; then
+              ready=1
+              break
+            fi
+            sleep 2
+          done
+          if [[ "$ready" -ne 1 ]]; then
+            echo "The API or website health check failed after deployment." >&2
+            exit 1
+          fi
+
+          install -m 0700 deploy/backup-db.sh "$APP_DIR/backup-db.sh"
+          install -m 0700 deploy/verify-db-backup.sh "$APP_DIR/verify-db-backup.sh"
+          install -m 0644 deploy/backup.env.example "$APP_DIR/backup.env.example"
+          if [[ ! -e "$APP_DIR/backup.env" ]]; then
+            install -m 0600 deploy/backup.env.example "$APP_DIR/backup.env"
+          fi
+
+          ls -1td "$APP_DIR"/releases/*/ | tail -n +4 |
+            while IFS= read -r old_release; do
+              rm -rf -- "$old_release"
+            done
+          rm -f "$ARCHIVE"
+          trap - EXIT
+          echo "Deployed release $RELEASE_ID successfully."

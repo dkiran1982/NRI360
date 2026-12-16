@@ -12,7 +12,7 @@ For the full module and deployment view, see the [website architecture diagram](
 
 The website's `/api/intake` validates the form, then forwards it to the API with a shared `INTERNAL_TOKEN`. The API is never exposed to the internet.
 
-The blog uses the same private API. Readers can submit comments, which remain pending until an administrator approves them. Named administrators sign in at `/admin/blog`. For local or Docker instructions to create the initial owner account, see [Set up the first owner account](backend/README.md#set-up-the-first-owner-account). Passwords are hashed and no default credentials are shipped. `ADMIN_API_KEY` remains only for the legacy intake-management API.
+The blog uses the same private API. Readers can submit comments, which remain pending until an administrator approves them. Named administrators sign in at `/admin/blog`. For local development or Linode instructions to create the initial owner account, see [Set up the first owner account](backend/README.md#set-up-the-first-owner-account). Passwords are hashed and no default credentials are shipped. `ADMIN_API_KEY` remains only for the legacy intake-management API.
 
 ## Roles and case access
 
@@ -92,72 +92,46 @@ Search for `[` to find every placeholder still to fill (prices, partner names, f
 3. Add the environment variables above.
 4. Add your domain and set `NEXT_PUBLIC_SITE_URL` to it.
 
-## Deploy to Linode (Docker)
+## Deploy to Linode (native systemd; no Docker)
 
-The project ships with a production Docker setup:
+The production workflow builds the website on GitHub-hosted runners, then deploys it through a GitHub Actions self-hosted runner installed on the Linode. The Linode runs Next.js, FastAPI, PostgreSQL, and Caddy as native services. Deployment does not use SSH keys, but the runner must be registered and authenticated with GitHub.
 
 | File | Purpose |
 |---|---|
-| `Dockerfile` | Website image: multi-stage build, Next.js standalone, non-root user |
-| `backend/Dockerfile` | API image: FastAPI, runs migrations on start, non-root user |
-| `docker-compose.yml` | Caddy (HTTPS) + web + api + Postgres 16, with health checks |
-| `Caddyfile` | Serves your domain, redirects `www` to the bare domain |
-| `deploy/setup-server.sh` | One-time Ubuntu 24.04 hardening: updates, firewall, fail2ban, Docker, swap, deploy user, SSH keys only |
-| `deploy/server.env.example` | Server secrets and SMTP settings for client verification codes |
-| `deploy/backup.env.example` | Private Restic and S3-compatible storage credentials |
-| `deploy/backup-db.sh` | Nightly PostgreSQL dump, encrypted off-site with Restic; 14-day local retention |
-| `deploy/verify-db-backup.sh` | Weekly restore test in a disposable PostgreSQL container |
-| `.github/workflows/deploy.yml` | On push to `main`: test the API, build both images, push to GitHub Container Registry, deploy over SSH |
+| `deploy/setup-server.sh` | One-time Ubuntu setup: Node.js 22+, Python 3.12+, PostgreSQL, Caddy, SSH hardening, and systemd services |
+| `deploy/server.env.example` | Documents optional server settings; setup generates the required secrets in `/opt/nri360/.env` |
+| `deploy/backup.env.example` | Restic and S3-compatible storage credentials |
+| `deploy/backup-db.sh` | PostgreSQL backup encrypted off-site with Restic; keeps 14 days of local dumps |
+| `deploy/verify-db-backup.sh` | Restores a dump into a temporary local PostgreSQL database and checks application tables |
+| `.github/workflows/deploy.yml` | Tests and builds on GitHub-hosted runners; deploys locally on the labeled Linode runner, migrates PostgreSQL, restarts systemd services, and checks health |
 
-**Recommended plan:** Linode Shared CPU 2 GB (Ubuntu 24.04). It runs the website, API and Postgres together; images are built in GitHub Actions, not on the server.
-
-For an already provisioned host, install Restic and Python before configuring the backup jobs: `sudo apt-get update && sudo apt-get install -y restic python3`.
+**Recommended plan:** Linode Shared CPU 2 GB with Ubuntu 24.04 LTS or newer. Builds run in GitHub Actions, so Docker is not required on the server.
 
 ### One-time setup
 
-1. Create the Linode (Ubuntu 24.04) with your SSH key added.
-2. Point your domain's `A` records (`@`, `www`, `careerorch`, `edu`, `wealth`, and `immi`) to the Linode IP. Caddy will provision HTTPS certificates for the root site and all four vertical subdomains. Set the GitHub Actions variable `NEXT_PUBLIC_SITE_URL` to `https://nri360hub.com` (the canonical root domain).
-3. Generate a dedicated deploy key pair locally (`ssh-keygen -t ed25519 -N "" -f deploy_key -C nri360-deploy`). Copy the public key and setup script to the server, then run setup with that public key so the deploy account accepts the matching Actions private key:
-   `scp deploy/setup-server.sh deploy_key.pub root@<ip>:/root/`
-   `ssh root@<ip> 'DEPLOY_SSH_PUBLIC_KEY="$(cat /root/deploy_key.pub)" bash /root/setup-server.sh'`
-4. Copy the stack to the server:
-   `scp docker-compose.yml Caddyfile deploy/backup-db.sh deploy/verify-db-backup.sh deploy@<ip>:/opt/nri360/`
-   `scp deploy/server.env.example deploy@<ip>:/opt/nri360/.env` and fill it in on the server (generate each secret with `openssl rand -hex 32`).
-   `scp deploy/backup.env.example deploy@<ip>:/opt/nri360/backup.env`
-   Create a dedicated Linode Object Storage bucket and access key. Set `RESTIC_REPOSITORY` to the bucket's region-specific S3 endpoint and prefix, plus `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_DEFAULT_REGION`, and a unique `RESTIC_PASSWORD` (for example, `openssl rand -hex 32`). Quote values containing shell-special characters. Restic encrypts the backup contents before upload. Store the Restic password and object-storage recovery credentials separately from the server.
-   Secure the environment file and initialize the remote repository as the deploy user:
-   `chmod 600 /opt/nri360/.env`
-   `chmod 600 /opt/nri360/backup.env`
-   `chmod 700 /opt/nri360/backup-db.sh /opt/nri360/verify-db-backup.sh`
-   `mkdir -p /opt/nri360/backups && chmod 700 /opt/nri360/backups`
-   `cd /opt/nri360 && set -a && . ./backup.env && set +a && restic init`
-   Run `/opt/nri360/backup-db.sh` followed by `/opt/nri360/verify-db-backup.sh` once and confirm the restore test reports success before scheduling recurring jobs.
-   Add both schedules with `crontab -e`:
+1. Create the Linode and point the `A` records for `@`, `www`, `careerorch`, `edu`, `wealth`, and `immi` to its IP. Caddy provisions HTTPS for the root domain and vertical subdomains.
+2. From the Linode Lish console or an existing admin session, run `deploy/setup-server.sh` as root. It creates the `deploy` account, PostgreSQL roles, systemd services, and application secrets, and disables root/password SSH login. You may set `DEPLOY_SSH_PUBLIC_KEY` to a separate administrator public key; omit it for console-only administration. This key is not used by GitHub Actions. Retain Lish access.
+3. In GitHub, open **Settings > Actions > Runners > New self-hosted runner**, select **Linux** and **x64**. From the Linode root console, switch to user `deploy` with `sudo -iu deploy`, then create and enter `~/actions-runner`. Run GitHub's displayed download/extract commands there and configure the runner for this repository with the label `nri360-linode`, using the one-time registration token shown by GitHub. Install and start it as a service from a root console:
+   `sudo /home/deploy/actions-runner/svc.sh install deploy`
+   `sudo /home/deploy/actions-runner/svc.sh start`
+   Confirm the runner appears online with the `nri360-linode` label. The registration token expires; do not store or share it. The runner needs outbound HTTPS access to GitHub.
+4. Protect `main` and restrict changes to trusted maintainers. The deployment job runs repository workflow code on the Linode as `deploy`; pull-request tests remain on GitHub-hosted runners and must not be changed to use the self-hosted runner. If this repository is public, do not expose the runner to fork pull requests; use GitHub runner/workflow access restrictions or a private deployment repository.
+5. Under **Settings > Secrets and variables > Actions**, set the required variable `NEXT_PUBLIC_SITE_URL` to an HTTPS URL. Optional public build variables are `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_CONTACT_PHONE`, `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_OFFICE`, `NEXT_PUBLIC_BOOKING_URL`, `NEXT_PUBLIC_PAY_CONSULTATION`, `NEXT_PUBLIC_PAY_CAREER`, `NEXT_PUBLIC_PAY_EB1A`, `NEXT_PUBLIC_PAY_ADMISSIONS`, `NEXT_PUBLIC_PAY_PROPERTY`, `NEXT_PUBLIC_PAY_ADVOCACY`, and `NEXT_PUBLIC_PLAUSIBLE_DOMAIN`. No `LINODE_HOST`, `LINODE_USER`, or `LINODE_SSH_KEY` secrets are needed.
+6. Push to `main` or run **Actions > Build and deploy to Linode**. The deployment job runs on the online Linode runner, applies migrations, restarts the services, and checks health. It retains the three latest releases and restores the previous release automatically if post-deploy health checks fail. Database migrations themselves are not rolled back; keep migrations backward-compatible.
+7. Configure optional mail settings with `sudoedit /opt/nri360/.env`, then restart the API with `sudo systemctl restart nri360-api.service`. The workflow installs the backup scripts after a successful deployment. Configure `/opt/nri360/backup.env` from the Linode console as `deploy`: add the Linode Object Storage S3 endpoint, credentials, region, and a unique `RESTIC_PASSWORD`; quote shell-special characters. Keep the Restic password and storage recovery credentials somewhere separate from the server. Run `cd /opt/nri360 && set -a && . ./backup.env && set +a && restic init`, then run both backup scripts after the first successful deployment. Schedule them with `crontab -e`:
    `30 3 * * * /opt/nri360/backup-db.sh >> /opt/nri360/backups/backup.log 2>&1`
    `0 4 * * 0 /opt/nri360/verify-db-backup.sh >> /opt/nri360/backups/restore-verification.log 2>&1`
-5. In GitHub, under Settings > Secrets and variables > Actions:
-   - Add repository secrets: `LINODE_HOST` (server IP or hostname, without `https://`), `LINODE_USER` (`deploy`), and `LINODE_SSH_KEY` (the contents of `deploy_key`, not `deploy_key.pub`). The public key from `deploy_key.pub` must be authorized for that user; setup installs it when `DEPLOY_SSH_PUBLIC_KEY` is provided. If deploy already exists, use the Linode console or another admin login to append `deploy_key.pub` to `/home/deploy/.ssh/authorized_keys`, then run `chown -R deploy:deploy /home/deploy/.ssh && chmod 700 /home/deploy/.ssh && chmod 600 /home/deploy/.ssh/authorized_keys`. The workflow validates these secrets are present before publishing production images.
-   - Add `GHCR_READ_TOKEN` (a token with `read:packages`) only if the container packages are private; it is not needed for public packages.
-   - Set the required Actions variable `NEXT_PUBLIC_SITE_URL` to `https://nri360hub.com`. Production image builds stop with a clear error if it is missing or is not HTTPS.
-   - Optional public Actions variables, matching `.env.example`: `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_CONTACT_PHONE`, `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_OFFICE`, `NEXT_PUBLIC_BOOKING_URL`, `NEXT_PUBLIC_PAY_CONSULTATION`, `NEXT_PUBLIC_PAY_CAREER`, `NEXT_PUBLIC_PAY_EB1A`, `NEXT_PUBLIC_PAY_ADMISSIONS`, `NEXT_PUBLIC_PAY_PROPERTY`, `NEXT_PUBLIC_PAY_ADVOCACY`, and `NEXT_PUBLIC_PLAUSIBLE_DOMAIN`.
-   - `GITHUB_TOKEN` is provided automatically for publishing images. Keep application secrets such as `POSTGRES_PASSWORD`, `INTERNAL_TOKEN`, SMTP credentials, and client-auth keys only in `/opt/nri360/.env` on the server; do not add them as Actions variables.
-6. Pull requests targeting `main` run the web, API, and deployment-script checks without publishing images or connecting to the server. Pushes to `main` run those checks, build and publish both images, then deploy over SSH. Use **Actions > Build and deploy to Linode > Run workflow** on `main` for a manual production deployment. Caddy fetches the HTTPS certificate on first start.
-
-The root domain serves the full NRI360 site. `careerorch.nri360hub.com`, `edu.nri360hub.com`, `wealth.nri360hub.com`, and `immi.nri360hub.com` each open a focused landing page for their vertical while using the same Next.js application and API.
 
 ### Day to day
 
-- Deploy: push to `main` (or run the workflow manually).
-- Logs: `ssh deploy@<ip> 'cd /opt/nri360 && docker compose logs -f --tail=100'`
-- See new intakes: open a tunnel `ssh -L 8000:127.0.0.1:8000 deploy@<ip>`, then
-  `curl -H "X-API-Key: <ADMIN_API_KEY>" http://localhost:8000/v1/admin/intakes`
-- Mark one contacted: `curl -X PATCH -H "X-API-Key: <key>" -H "Content-Type: application/json" -d '{"status":"contacted"}' http://localhost:8000/v1/admin/intakes/<id>`
-- Roll back: set `IMAGE=ghcr.io/<owner>/nri360-site:<older-sha>` in `/opt/nri360/.env`, then `docker compose up -d`.
-- Turn on Linode Backups for the server, and add an uptime check (Better Stack or UptimeRobot).
+- Deploy: push to `main` or run the workflow manually.
+- Logs: from the Linode console or a separate administrator session, run `sudo journalctl -u nri360-web.service -f`, `sudo journalctl -u nri360-api.service -f`, or `sudo journalctl -u caddy.service -f`.
+- See new intakes: from the Linode console, query `http://127.0.0.1:8000/v1/admin/intakes` with the configured `ADMIN_API_KEY`.
+- Roll back manually from the Linode console by selecting the previous directory under `/opt/nri360/releases`, repointing `/opt/nri360/current`, and restarting `nri360-api.service` and `nri360-web.service`. Keep Linode Backups enabled and add an uptime check.
 
-The weekly verification fails if the latest snapshot is older than 26 hours, checks the Restic repository, and restores the encrypted dump into an isolated temporary PostgreSQL container. It imports the SQL and checks the full application table set plus client/intake queries; it does not modify the live database. Review `restore-verification.log` and investigate any failed run. For disaster recovery, restore a snapshot to a fresh PostgreSQL instance and validate it before switching production over; never import a full dump into a populated production database as a routine restore. Keep the Restic password and object-storage recovery credentials outside the server.
+The weekly verification fails if the latest snapshot is older than 26 hours, checks the Restic repository, and restores the encrypted dump into a temporary local PostgreSQL database. It checks the application tables and client/intake queries without modifying production data. Review `restore-verification.log` after each run. For disaster recovery, restore a snapshot to a fresh PostgreSQL instance and validate it before switching production over.
 
-`NEXT_PUBLIC_*` values are baked in at build time, so changing them means a new build (push or rerun the workflow). Server-only values in `/opt/nri360/.env` apply after `docker compose up -d`.
+`NEXT_PUBLIC_*` values are baked in at build time, so changing them requires a new build. Server-only values in `/opt/nri360/.env` are read by systemd when the API service starts.
 
 ## Next steps (Phase 1 to 2)
 
