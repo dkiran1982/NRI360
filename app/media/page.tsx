@@ -69,7 +69,7 @@ export default function MediaHub() {
         </div>
       </PageHero>
 
-      <section className="py-16">
+      <section id="coordinate" className="scroll-mt-24 py-16">
         <div className="wrap">
           <SectionHead eyebrow="What we coordinate" title="Media relations, press materials, interviews, podcasts and news coverage" text="Publicity works best as a connected plan: a clear message, the right outlets and content you have approved. Coverage is never guaranteed." />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
