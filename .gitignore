@@ -12,3 +12,7 @@ __pycache__/
 *.py[cod]
 backend/nri360-local.db
 backend/nri360-local.json
+
+# nested git repo accidentally tracked before
+/NRI360/
+.DS_Store

@@ -12,6 +12,11 @@ services:
         NEXT_PUBLIC_OFFICE: ${NEXT_PUBLIC_OFFICE:-Dallas, TX}
     image: nri360-web:latest
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     environment:
       NRI360_API_URL: http://api:8000
       INTERNAL_TOKEN: ${INTERNAL_TOKEN:?set INTERNAL_TOKEN in .env}
@@ -32,6 +37,11 @@ services:
       context: ./backend
     image: nri360-api:latest
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     environment:
       ENVIRONMENT: production
       DATABASE_URL: postgresql+asyncpg://nri360:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/nri360
@@ -58,6 +68,11 @@ services:
   db:
     image: postgres:16-alpine
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     environment:
       POSTGRES_USER: nri360
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}

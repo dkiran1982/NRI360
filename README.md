@@ -92,6 +92,20 @@ Search for `[` to find every placeholder still to fill (prices, partner names, f
 3. Add the environment variables above.
 4. Add your domain and set `NEXT_PUBLIC_SITE_URL` to it.
 
+## Deploy on a VPS with Apache (current production)
+
+Production at nri360hub.com runs on a single VPS where **Apache** (not Caddy) owns ports 80/443 and terminates TLS (Let's Encrypt via `certbot --apache`, auto-renewed).
+Use [`docker-compose.vps.yml`](./docker-compose.vps.yml): it has no Caddy, binds `web` (3000) and `api` (8000) to `127.0.0.1` only, keeps Postgres internal, and caps container logs at 3 x 10 MB.
+
+1. Copy the project to `/opt/nri360` (exclude `node_modules`, `.next`, `.git`, `.env*`) and create `.env` from `deploy/server.env.example` (mode 600).
+2. `docker compose -f docker-compose.vps.yml build && docker compose -f docker-compose.vps.yml up -d`
+3. Apache vhost: proxy `/` to `http://127.0.0.1:3000/` with `ProxyPreserveHost On` and `X-Forwarded-Proto`; list the root and subdomains as `ServerAlias`; redirect HTTP to HTTPS and `www` to the apex.
+4. `certbot --apache -d nri360hub.com -d www... -d careerorch... -d edu... -d wealth... -d immi...`
+5. Create the first owner: `docker compose -f docker-compose.vps.yml exec api python -m app.bootstrap_admin`.
+6. `NEXT_PUBLIC_*` values are baked in at build time: rebuild `web` after changing them.
+
+The GitHub Actions deploy workflow targets the Caddy setup above; it is not used for the Apache VPS.
+
 ## Deploy to Linode (Docker)
 
 The project ships with a production Docker setup:
