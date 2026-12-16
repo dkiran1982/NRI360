@@ -14,9 +14,9 @@ function logoFor(name: string): string | null {
 
 function LogoTile({ name, src }: { name: string; src: string }) {
   return (
-    <li className="flex h-16 shrink-0 items-center rounded-xl border border-line bg-white px-4 shadow-sm">
+    <li className="flex h-28 shrink-0 items-center rounded-2xl border border-line bg-white px-6 shadow-sm">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={name} loading="lazy" className="h-11 w-auto max-w-[10rem] object-contain" />
+      <img src={src} alt={name} loading="lazy" className="h-20 w-auto max-w-[15rem] object-contain" />
     </li>
   );
 }
@@ -27,7 +27,7 @@ export function OutletStrip() {
   const logos = outlets.flatMap((o) => { const src = logoFor(o.name); return src ? [{ name: o.name, src }] : []; });
   return (
     <div className="space-y-8">
-      {logos.length > 0 && <div className="outlet-marquee relative overflow-hidden py-2" role="group" aria-label="Telugu media outlets and platforms, scrolling">
+      {logos.length > 0 && <div className="outlet-marquee relative overflow-hidden py-3" role="group" aria-label="Telugu media outlets and platforms, scrolling">
         <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-panel to-transparent" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-panel to-transparent" />
         <div className="outlet-track flex w-max gap-3" style={{ animationDuration: `${Math.max(40, logos.length * 3)}s` }}>
