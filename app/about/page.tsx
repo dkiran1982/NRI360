@@ -103,7 +103,14 @@ export default function About() {
           <div className="grid gap-6 md:grid-cols-2">
             <article className="card space-y-4">
               <div className="flex items-center gap-4">
-                <div aria-hidden="true" className="grid h-16 w-16 place-items-center rounded-full bg-saffron/20 font-display text-xl font-bold text-saffron-ink">RB</div>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/raj-kumar-bandi.jpg"
+                  alt="Mr. Raj Kumar Bandi, Vice President of NRI360"
+                  width={497}
+                  height={640}
+                  className="h-20 w-20 shrink-0 rounded-full border border-line bg-white object-cover object-[50%_20%]"
+                />
                 <div>
                   <h3 className="text-lg font-semibold">Mr. Raj Kumar Bandi</h3>
                   <p className="text-sm font-semibold text-saffron-ink">Vice President</p>
@@ -119,7 +126,14 @@ export default function About() {
             </article>
             <article className="card space-y-4">
               <div className="flex items-center gap-4">
-                <div aria-hidden="true" className="grid h-16 w-16 place-items-center rounded-full bg-saffron/20 font-display text-xl font-bold text-saffron-ink">AK</div>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/avinash-kolipaka.jpg"
+                  alt="Mr. Avinash Kolipaka, Vice President of NRI360"
+                  width={480}
+                  height={480}
+                  className="h-20 w-20 shrink-0 rounded-full border border-line bg-white object-cover object-[50%_30%]"
+                />
                 <div>
                   <h3 className="text-lg font-semibold">Mr. Avinash Kolipaka</h3>
                   <p className="text-sm font-semibold text-saffron-ink">Vice President</p>
