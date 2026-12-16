@@ -11,6 +11,12 @@ import type { BlogPost } from "@/lib/blog";
 import { responseError } from "@/lib/blog";
 
 const pillarOrder: Pillar[] = ["career", "education", "wealth-property", "immigration", "media"];
+const mediaMenu = [
+  { title: "Media hub overview", text: "Community media and publicity for groups, businesses and professionals.", href: "/media" },
+  { title: "What we coordinate", text: "Media relations, press materials, news articles, interviews, podcasts and news coverage.", href: "/media#coordinate" },
+  { title: "Telugu channels, print and social", text: "The major Telugu satellite channels, newspapers and platforms we plan outreach around.", href: "/media#outlets" },
+  { title: "PR and digital marketing", text: "The full service: strategy, outreach, content and performance reviews.", href: "/services/pr-and-digital-marketing" },
+];
 const aboutSections = [
   { title: "Our story", href: "/about#our-story" },
   { title: "Meet the founder", href: "/about#founder" },
@@ -75,7 +81,7 @@ export function Header() {
         </Link>
         <button
           type="button"
-          className="rounded-xl border border-white/25 px-3.5 py-2.5 text-sm font-semibold transition-colors hover:bg-white/10 md:hidden"
+          className="rounded-xl border border-white/25 px-3.5 py-2.5 text-sm font-semibold transition-colors hover:bg-white/10 lg:hidden"
           aria-expanded={open}
           aria-controls="site-nav"
           onClick={() => {
@@ -92,14 +98,14 @@ export function Header() {
           onPointerLeave={() => {
             hoveredMenuRef.current = null;
           }}
-          className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col gap-1 border-b border-line bg-paper px-4 pb-4 text-ink shadow-xl md:static md:flex md:flex-row md:items-center md:gap-6 md:border-0 md:bg-transparent md:p-0 md:text-white md:shadow-none`}
+          className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col gap-1 border-b border-line bg-paper px-4 pb-4 text-ink shadow-xl lg:static lg:flex lg:flex-row lg:items-center lg:gap-1 xl:gap-5 lg:border-0 lg:bg-transparent lg:p-0 lg:text-white lg:shadow-none`}
         >
           {nav.map((n) => {
             const active = path === n.href || path.startsWith(n.href + "/");
             return (
               <div
                 key={n.href}
-                className="relative w-full md:w-auto"
+                className="relative w-full lg:w-auto"
                 onPointerEnter={(event) => {
                   if (event.pointerType === "mouse") {
                     hoveredMenuRef.current = n.href;
@@ -124,14 +130,14 @@ export function Header() {
                       setOpenMenu((current) => current === n.href ? null : n.href);
                     }
                   }}
-                  className={`relative flex w-full items-center justify-between rounded-lg border-b border-line px-3 py-3 text-left text-sm font-semibold transition-colors md:w-auto md:justify-start md:gap-1 md:border-0 md:px-3 md:py-2.5 ${active || openMenu === n.href ? "bg-navy/5 text-navy md:bg-white/10 md:text-white md:after:absolute md:after:inset-x-3 md:after:bottom-0 md:after:h-0.5 md:after:rounded-full md:after:bg-saffron md:after:content-['']" : "text-muted hover:bg-navy/5 hover:text-navy md:text-mist md:hover:bg-white/10 md:hover:text-white"}`}
+                  className={`relative flex w-full items-center justify-between rounded-lg border-b border-line px-3 py-3 text-left text-sm font-semibold transition-colors lg:w-auto lg:justify-start lg:gap-1 lg:whitespace-nowrap lg:border-0 lg:px-2 lg:py-2.5 xl:px-3 ${active || openMenu === n.href ? "bg-navy/5 text-navy lg:bg-white/10 lg:text-white lg:after:absolute lg:after:inset-x-3 lg:after:bottom-0 lg:after:h-0.5 lg:after:rounded-full lg:after:bg-saffron lg:after:content-['']" : "text-muted hover:bg-navy/5 hover:text-navy lg:text-mist lg:hover:bg-white/10 lg:hover:text-white"}`}
                 >
                   {n.label}
                   <span aria-hidden="true" className={`text-xs transition-transform ${openMenu === n.href ? "rotate-180" : ""}`}>⌄</span>
                 </button>
                 <div
                   id={`nav-menu-${n.href.slice(1).replaceAll("/", "-")}`}
-                  className={`${openMenu === n.href ? "block" : "hidden"} mt-2 rounded-2xl border border-line bg-white p-4 text-ink shadow-2xl shadow-navy/15 md:fixed md:left-1/2 md:right-auto md:top-[4.75rem] md:z-50 md:mt-0 md:max-h-[calc(100vh-6rem)] md:w-[min(90vw,68rem)] md:-translate-x-1/2 md:overflow-y-auto md:p-6`}
+                  className={`${openMenu === n.href ? "block" : "hidden"} mt-2 rounded-2xl border border-line bg-white p-4 text-ink shadow-2xl shadow-navy/15 lg:fixed lg:left-1/2 lg:right-auto lg:top-[4.75rem] lg:z-50 lg:mt-0 lg:max-h-[calc(100vh-6rem)] lg:w-[min(90vw,68rem)] lg:-translate-x-1/2 lg:overflow-y-auto lg:p-6`}
                 >
                   <div className="mb-5 flex items-center justify-between border-b border-line pb-4">
                     <p className="text-sm font-bold text-ink">Explore {n.label.toLowerCase()}</p>
@@ -161,6 +167,16 @@ export function Header() {
                             ))}
                           </ul>
                         </section>
+                      ))}
+                    </div>
+                  )}
+                  {n.href === "/media" && (
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      {mediaMenu.map((item) => (
+                        <Link key={item.href} href={item.href} onClick={closeMenus} className="rounded-lg p-3 transition-colors hover:bg-paper">
+                          <span className="block text-sm font-semibold text-ink">{item.title}</span>
+                          <span className="mt-1 block text-xs leading-5 text-muted">{item.text}</span>
+                        </Link>
                       ))}
                     </div>
                   )}
@@ -228,7 +244,7 @@ export function Header() {
           <Link
             href="/contact"
             onClick={closeMenus}
-            className="mt-3 rounded-xl bg-saffron px-4 py-3 text-center text-sm font-bold text-navy-deep shadow-md shadow-black/10 transition-colors hover:bg-saffron-soft md:mt-0"
+            className="mt-3 rounded-xl bg-saffron px-4 py-3 text-center text-sm font-bold text-navy-deep shadow-md shadow-black/10 transition-colors hover:bg-saffron-soft lg:mt-0"
           >
             Book a consultation
           </Link>
@@ -236,7 +252,7 @@ export function Header() {
             href="/portal"
             onClick={closeMenus}
             aria-current={path === "/portal" || path.startsWith("/portal/") ? "page" : undefined}
-            className={`rounded-lg px-3 py-2 text-center text-sm font-semibold transition-colors md:px-3 md:py-2.5 ${path === "/portal" || path.startsWith("/portal/") ? "bg-navy/5 text-navy md:bg-white/10 md:text-white md:shadow-[inset_0_-2px_0_var(--color-saffron)]" : "text-muted hover:bg-navy/5 hover:text-navy md:text-mist md:hover:bg-white/10 md:hover:text-white"}`}
+            className={`rounded-lg px-3 py-2 text-center text-sm font-semibold transition-colors lg:px-3 lg:py-2.5 ${path === "/portal" || path.startsWith("/portal/") ? "bg-navy/5 text-navy lg:bg-white/10 lg:text-white lg:shadow-[inset_0_-2px_0_var(--color-saffron)]" : "text-muted hover:bg-navy/5 hover:text-navy lg:text-mist lg:hover:bg-white/10 lg:hover:text-white"}`}
           >
             Client login
           </Link>
