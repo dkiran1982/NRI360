@@ -3,9 +3,9 @@
 // Returns booleans only, so nothing internal is exposed.
 export const dynamic = "force-dynamic";
 
-const API_URL = process.env.NRI360_API_URL;
-
 export async function GET() {
+  // Read at request time (not import time) so the value is always current and the route is easy to test.
+  const API_URL = process.env.NRI360_API_URL;
   let api: boolean | "not-configured" = "not-configured";
   if (API_URL) {
     try {
