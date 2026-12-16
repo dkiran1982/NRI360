@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { IconTile } from "@/components/visuals";
-import { outletKinds, outletSlug, outlets, type Outlet, type OutletKind } from "@/lib/media-outlets";
+import { outletKinds, outletSlug, outlets, type OutletKind } from "@/lib/media-outlets";
 
 /** Finds a logo file the site owner has added for this outlet, if any. */
 function logoFor(name: string): string | null {
@@ -12,22 +12,11 @@ function logoFor(name: string): string | null {
   return null;
 }
 
-const dot: Record<OutletKind, string> = { tv: "bg-saffron", print: "bg-nav", digital: "bg-navy-soft" };
-
-function Chip({ o }: { o: Outlet }) {
-  const logo = logoFor(o.name);
-  if (logo) {
-    return (
-      <li className="flex h-16 shrink-0 items-center rounded-xl border border-line bg-white px-4 shadow-sm">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={logo} alt={o.name} loading="lazy" className="h-11 w-auto max-w-[10rem] object-contain" />
-      </li>
-    );
-  }
+function LogoTile({ name, src }: { name: string; src: string }) {
   return (
-    <li className="flex shrink-0 items-center gap-2.5 rounded-full border border-line bg-white px-5 py-2.5 shadow-sm">
-      <span aria-hidden="true" className={`h-2 w-2 rounded-full ${dot[o.kind]}`} />
-      <span className="whitespace-nowrap font-display text-base font-semibold tracking-tight text-navy">{o.name}</span>
+    <li className="flex h-16 shrink-0 items-center rounded-xl border border-line bg-white px-4 shadow-sm">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt={name} loading="lazy" className="h-11 w-auto max-w-[10rem] object-contain" />
     </li>
   );
 }
@@ -35,16 +24,17 @@ function Chip({ o }: { o: Outlet }) {
 /** A slow, pausable scrolling strip of outlet names, plus a static list for screen readers and reduced motion. */
 export function OutletStrip() {
   const kinds = Object.keys(outletKinds) as OutletKind[];
+  const logos = outlets.flatMap((o) => { const src = logoFor(o.name); return src ? [{ name: o.name, src }] : []; });
   return (
     <div className="space-y-8">
-      <div className="outlet-marquee relative overflow-hidden py-2" role="group" aria-label="Telugu media outlets and platforms, scrolling">
+      {logos.length > 0 && <div className="outlet-marquee relative overflow-hidden py-2" role="group" aria-label="Telugu media outlets and platforms, scrolling">
         <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-panel to-transparent" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-panel to-transparent" />
-        <div className="outlet-track flex w-max gap-3">
-          <ul className="flex shrink-0 gap-3">{outlets.map((o) => <Chip key={o.name} o={o} />)}</ul>
-          <ul aria-hidden="true" className="flex shrink-0 gap-3">{outlets.map((o) => <Chip key={`dup-${o.name}`} o={o} />)}</ul>
+        <div className="outlet-track flex w-max gap-3" style={{ animationDuration: `${Math.max(40, logos.length * 3)}s` }}>
+          <ul className="flex shrink-0 gap-3">{logos.map((l) => <LogoTile key={l.name} {...l} />)}</ul>
+          <ul aria-hidden="true" className="flex shrink-0 gap-3">{logos.map((l) => <LogoTile key={`dup-${l.name}`} {...l} />)}</ul>
         </div>
-      </div>
+      </div>}
 
       <div className="grid gap-4 md:grid-cols-3">
         {kinds.map((k) => (

@@ -11,7 +11,7 @@ export const outletKinds: Record<OutletKind, { label: string; text: string }> = 
 /**
  * Shown to help community groups picture where stories can reach. Showing a name or logo is not a partnership
  * or endorsement, and publication is always the outlet's decision. A logo appears only if a file named
- * `public/media-logos/<slug>.(svg|png|webp)` exists; otherwise the name is shown as text.
+ * `public/media-logos/<slug>.(svg|png|webp)` exists; outlets without a file are not shown in the scrolling strip but stay in the category lists.
  */
 export const outlets: Outlet[] = [
   { name: "ETV Telugu", kind: "tv" },
@@ -34,9 +34,21 @@ export const outlets: Outlet[] = [
   { name: "Andhra Jyothy", kind: "print" },
   { name: "Namasthe Telangana", kind: "print" },
   { name: "Nava Telangana", kind: "print" },
+  { name: "Surya", kind: "print" },
+  { name: "Vaartha", kind: "print" },
+  { name: "Prajajyothi", kind: "print" },
+  { name: "Prajapaksham", kind: "print" },
+  { name: "Satya Telangana", kind: "print" },
+  { name: "Merupu", kind: "print" },
+  { name: "Neti Dhatri", kind: "print" },
+  { name: "Akshara Jyothi", kind: "print" },
+  { name: "Disha", kind: "print" },
+  { name: "Dhvani", kind: "print" },
   { name: "Ayudham", kind: "print" },
   { name: "V6 Velugu", kind: "print" },
   { name: "Voice Today", kind: "digital" },
+  { name: "Spot Voice", kind: "digital" },
+  { name: "Q News", kind: "digital" },
   { name: "Tolivelugu", kind: "digital" },
   { name: "Mana Tolivelugu", kind: "digital" },
   { name: "YouTube", kind: "digital" },
