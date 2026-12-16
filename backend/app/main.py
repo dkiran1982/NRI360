@@ -1,4 +1,6 @@
+import asyncio
 import logging
+from contextlib import asynccontextmanager, suppress
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -7,12 +9,32 @@ from sqlalchemy import text
 
 from .config import get_settings
 from .db import engine
+from .maintenance import run_periodically
 from .routers import admin, blog, client_auth, consultations, intake
 
 logging.basicConfig(level=logging.INFO)
 settings = get_settings()
 
+if settings.is_production:
+    _problems = settings.production_problems()
+    if _problems:
+        # Fail closed: refuse to start rather than run production with open or default secrets.
+        raise RuntimeError("Insecure production configuration: " + "; ".join(_problems))
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    task = asyncio.create_task(run_periodically())
+    try:
+        yield
+    finally:
+        task.cancel()
+        with suppress(asyncio.CancelledError):
+            await task
+
+
 app = FastAPI(
+    lifespan=lifespan,
     title="NRI360 API",
     version="0.1.0",
     docs_url=None if settings.is_production else "/docs",

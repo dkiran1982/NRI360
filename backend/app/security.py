@@ -9,10 +9,20 @@ from .config import get_settings
 
 
 def client_ip(request: Request) -> str:
-    # The Next.js server forwards the visitor IP in X-Client-IP; fall back to the socket address.
-    fwd = request.headers.get("x-client-ip") or request.headers.get("x-forwarded-for", "")
-    ip = fwd.split(",")[0].strip()
-    return ip or (request.client.host if request.client else "unknown")
+    """Best-effort real client address, safe against spoofed headers.
+
+    Preferred: X-Client-IP, which the Next.js server sets (only callers holding the internal token reach
+    these routes) from the address its own reverse proxy appended. Fallback: the RIGHTMOST X-Forwarded-For
+    entry, i.e. the one our nearest proxy added. The leftmost entry is client-controlled and must never be
+    trusted, otherwise per-IP rate limits can be bypassed by sending a fake header.
+    """
+    direct = request.headers.get("x-client-ip", "").strip()
+    if direct:
+        return direct
+    forwarded = [part.strip() for part in request.headers.get("x-forwarded-for", "").split(",") if part.strip()]
+    if forwarded:
+        return forwarded[-1]
+    return request.client.host if request.client else "unknown"
 
 
 def hash_ip(ip: str) -> str:

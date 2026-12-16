@@ -51,15 +51,30 @@ async def create_intake(
 
     email = body.email.lower()
     client = (await session.execute(select(Client).where(Client.email == email))).scalar_one_or_none()
+    details = body.details()
     if client is None:
-        client = Client(email=email, name=body.name, phone=body.phone)
+        client = Client(
+            email=email, name=body.name, phone=body.phone, contact_pref=body.contactPref,
+            city=body.city, visa_status=body.status,
+        )
         session.add(client)
-    client.name, client.phone, client.contact_pref = body.name, body.phone, body.contactPref
-    client.city, client.visa_status = body.city, body.status
+    else:
+        # The form is unauthenticated, so anyone can type someone else's email. Never overwrite an existing
+        # profile from it: only fill gaps, and show staff what was submitted so they can reconcile it.
+        if not client.city:
+            client.city = body.city
+        if client.visa_status in ("", "Other"):
+            client.visa_status = body.status
+        if body.name != client.name:
+            details["submittedName"] = body.name
+        if body.phone != client.phone:
+            details["submittedPhone"] = body.phone
+        if body.contactPref != client.contact_pref:
+            details["submittedContactPref"] = body.contactPref
 
     intake = Intake(
         client=client,
-        details=body.details(),
+        details=details,
         urgency=body.urgency,
         source=body.source,
         plan=body.plan,

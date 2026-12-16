@@ -34,6 +34,19 @@ class Settings(BaseSettings):
     def is_production(self) -> bool:
         return self.environment == "production"
 
+    def production_problems(self) -> list[str]:
+        """Insecure or missing settings that must stop a production start (empty list = fine)."""
+        problems: list[str] = []
+        if not self.internal_token or len(self.internal_token) < 16:
+            problems.append("INTERNAL_TOKEN must be set (16+ characters); empty disables API authentication")
+        if self.ip_hash_salt in ("", "change-me") or len(self.ip_hash_salt) < 16:
+            problems.append("IP_HASH_SALT must be set to a random value (16+ characters)")
+        if len(self.client_auth_secret) < 32:
+            problems.append("CLIENT_AUTH_SECRET must be set (32+ characters)")
+        if "nri360:nri360@" in self.database_url:
+            problems.append("DATABASE_URL still uses the default development password")
+        return problems
+
 
 @lru_cache
 def get_settings() -> Settings:
