@@ -9,8 +9,9 @@ export const outletKinds: Record<OutletKind, { label: string; text: string }> = 
 };
 
 /**
- * Names are shown as plain text to help community groups picture where stories can reach.
- * They are NOT logos, partnerships or endorsements, and publication is always the outlet's decision.
+ * Shown to help community groups picture where stories can reach. Showing a name or logo is not a partnership
+ * or endorsement, and publication is always the outlet's decision. A logo appears only if a file named
+ * `public/media-logos/<slug>.(svg|png|webp)` exists; otherwise the name is shown as text.
  */
 export const outlets: Outlet[] = [
   { name: "ETV Telugu", kind: "tv" },
@@ -32,3 +33,5 @@ export const outlets: Outlet[] = [
   { name: "YouTube", kind: "digital" },
   { name: "WhatsApp Channels", kind: "digital" },
 ];
+
+export const outletSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

@@ -1,9 +1,29 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { IconTile } from "@/components/visuals";
-import { outletKinds, outlets, type Outlet, type OutletKind } from "@/lib/media-outlets";
+import { outletKinds, outletSlug, outlets, type Outlet, type OutletKind } from "@/lib/media-outlets";
+
+/** Finds a logo file the site owner has added for this outlet, if any. */
+function logoFor(name: string): string | null {
+  const slug = outletSlug(name);
+  for (const ext of ["svg", "png", "webp"]) {
+    if (existsSync(path.join(process.cwd(), "public", "media-logos", `${slug}.${ext}`))) return `/media-logos/${slug}.${ext}`;
+  }
+  return null;
+}
 
 const dot: Record<OutletKind, string> = { tv: "bg-saffron", print: "bg-nav", digital: "bg-navy-soft" };
 
 function Chip({ o }: { o: Outlet }) {
+  const logo = logoFor(o.name);
+  if (logo) {
+    return (
+      <li className="flex h-14 shrink-0 items-center rounded-xl border border-line bg-white px-5 shadow-sm">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={logo} alt={o.name} loading="lazy" className="h-8 w-auto max-w-[9rem] object-contain" />
+      </li>
+    );
+  }
   return (
     <li className="flex shrink-0 items-center gap-2.5 rounded-full border border-line bg-white px-5 py-2.5 shadow-sm">
       <span aria-hidden="true" className={`h-2 w-2 rounded-full ${dot[o.kind]}`} />
@@ -42,8 +62,8 @@ export function OutletStrip() {
       </div>
 
       <p className="max-w-3xl text-xs leading-5 text-muted">
-        Outlet and platform names are shown only to describe the kinds of media we plan outreach around. NRI360 is not affiliated with,
-        endorsed by or sponsored by any of them, all names belong to their owners, and publication is always each outlet&apos;s own decision.
+        Outlet and platform names and logos are shown only to describe the kinds of media we plan outreach around. They are the property of
+        their owners. NRI360 is not affiliated with, endorsed by or sponsored by any of them, and publication is always each outlet&apos;s own decision.
       </p>
     </div>
   );
