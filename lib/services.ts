@@ -513,6 +513,58 @@ export const services: Service[] = [
     ],
     pricingKey: "eb1a",
   },
+  {
+    slug: "niw-profile-building",
+    pillar: "immigration",
+    name: "NIW Profile Building",
+    summary: "A structured plan to define your proposed endeavor and organize genuine evidence of your record for attorney review in an EB-2 National Interest Waiver petition.",
+    intro:
+      "The EB-2 National Interest Waiver (NIW) lets some professionals self-petition for a green card without an employer's job offer or a labor certification, when their proposed work is in the national interest of the United States. A strong petition rests on a clear proposed endeavor and a well-documented record. We help you define your endeavor, map your real achievements, plan authentic next steps and organize evidence for your licensed immigration attorney. Only USCIS decides the case, and approval is never guaranteed.",
+    includes: [
+      "Clarify your proposed endeavor in plain language, ready to discuss with your attorney",
+      "An inventory of your education, experience, publications, projects, adoption and impact, organized for attorney review",
+      "A roadmap of authentic next steps such as research, open-source or industry contributions, standards work, mentoring and speaking",
+      "Recommendation-letter planning that identifies independent and expert perspectives; recommenders write the letters in their own words",
+      "Organized evidence files, timelines and progress summaries for your attorney",
+      "Monthly check-ins to review progress and adjust the plan as your work and evidence develop",
+    ],
+    steps: [
+      { title: "Define the endeavor", text: "Describe what you plan to work on and who it benefits; your attorney advises on how it fits the NIW standard." },
+      { title: "Map your record", text: "Inventory your degrees, experience, achievements and supporting evidence in one organized file." },
+      { title: "Strengthen and document", text: "Plan genuine contributions and gather credible evidence of progress, impact and independent recognition over time." },
+      { title: "Prepare for review", text: "Organize the record for your licensed attorney to assess, advise on and, if appropriate, use in a petition." },
+    ],
+    tags: ["Self-petition", "Evidence roadmap", "Attorney review"],
+    partnerNote:
+      "NRI360 is not a law firm. We do not provide immigration legal advice, determine eligibility or file petitions. A licensed immigration attorney independently assesses your case and handles legal strategy and filing.",
+    faqs: [
+      {
+        q: "Who is the National Interest Waiver for?",
+        a: "The NIW is an EB-2 category. People with an advanced degree or exceptional ability may be able to ask USCIS to waive the job offer and labor certification when their proposed work is in the U.S. national interest. Your attorney decides whether and how it applies to you.",
+      },
+      {
+        q: "What does USCIS weigh in an NIW case?",
+        a: "USCIS applies a three-part test from Matter of Dhanasar: the proposed endeavor has substantial merit and national importance, you are well positioned to advance it, and on balance it would benefit the United States to waive the job offer and labor certification. We organize your evidence around those questions; your attorney analyzes them.",
+      },
+      {
+        q: "How long does NIW Profile Building take?",
+        a: "It depends on your existing record and goals. Some profiles mainly need organization; others need several months or more to develop and document meaningful work. A timeline cannot guarantee eligibility or approval, and USCIS sets its own processing times.",
+      },
+      {
+        q: "Do you write the petition or the recommendation letters?",
+        a: "No. Your attorney prepares and files the petition. Recommendation letters must be written by recommenders in their own words, based on their knowledge of your work. We help you identify who can speak to it and organize the information they may ask for.",
+      },
+      {
+        q: "Do you create publications, citations or recognition for clients?",
+        a: "No. Achievements and recognition must be genuine. We help plan legitimate professional development and organize evidence of work you actually do; we do not fabricate credentials or guarantee recognition.",
+      },
+      {
+        q: "Can I plan for NIW and EB-1A together?",
+        a: "Often the same record supports planning for more than one category. We organize your evidence once, and your attorney advises which category, if any, fits your situation.",
+      },
+    ],
+    pricingKey: "niw",
+  },
 ];
 
 export const getService = (slug: string) => services.find((s) => s.slug === slug);
@@ -529,4 +581,10 @@ export const eb1aCriteria = [
   ["Leading or critical role", "For organizations with a distinguished reputation"],
   ["High salary", "Pay well above others in the field"],
   ["Commercial success", "In the performing arts"],
+] as const;
+
+export const niwFramework = [
+  ["Substantial merit and national importance", "Why your proposed endeavor matters beyond one employer or place, such as to an industry, a field or the public."],
+  ["Well positioned to advance it", "Your education, skills, track record, progress so far and plan, supported by evidence."],
+  ["Waiver benefits the United States", "Why, on balance, waiving the job offer and labor certification would benefit the country."],
 ] as const;

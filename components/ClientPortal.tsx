@@ -34,6 +34,8 @@ type ClientSubmission = {
 const detailLabels: Record<string, string> = {
   eb1aField: "EB-1A field",
   eb1aDegree: "Highest degree",
+  niwField: "NIW field and endeavor",
+  niwStage: "Current stage",
   admLevel: "Education level",
   admIntake: "Target intake",
   admField: "Area of study",

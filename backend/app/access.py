@@ -21,6 +21,7 @@ VERTICAL_SERVICES: dict[str, set[str]] = {
         "immigration-coordination",
         "visitor-visa",
         "eb1a-profile-orchestration",
+        "niw-profile-building",
     },
 }
 

@@ -62,6 +62,7 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
       propCity: String(f.get("propCity") || ""),
       propType: String(f.get("propType") || ""),
       eb1aField: String(f.get("eb1aField") || ""),
+      niwField: String(f.get("niwField") || ""),
     });
     setState("sending");
     setErrors({});
@@ -192,6 +193,24 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
                 { value: "Master's", label: "Master's" },
                 { value: "Bachelor's", label: "Bachelor's" },
                 { value: "Other", label: "Other" },
+              ]}
+            />
+          </label>
+        </fieldset>
+      )}
+      {more.has("niw") && (
+        <fieldset className="grid gap-4 rounded-xl border border-dashed border-saffron/50 p-4 sm:grid-cols-2">
+          <legend className="px-1 text-xs font-bold uppercase tracking-[0.14em] text-saffron-ink">NIW details</legend>
+          <label className={labelCls}>Your field and proposed endeavor<input name="niwField" maxLength={120} placeholder="e.g. cybersecurity for healthcare systems" className={field} /></label>
+          <label className={labelCls}>Where are you now?
+            <Dropdown
+              name="niwStage"
+              defaultValue="Just exploring"
+              options={[
+                { value: "Just exploring", label: "Just exploring" },
+                { value: "Building my profile", label: "Building my profile" },
+                { value: "Working with an attorney", label: "Working with an attorney" },
+                { value: "Petition already filed", label: "Petition already filed" },
               ]}
             />
           </label>

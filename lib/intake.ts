@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const serviceGroups: { group: string; options: { value: string; label: string; more?: "eb1a" | "admissions" | "property" }[] }[] = [
+export const serviceGroups: { group: string; options: { value: string; label: string; more?: "eb1a" | "niw" | "admissions" | "property" }[] }[] = [
   {
     group: "Career Orchestration & Professional Growth",
     options: [
@@ -33,6 +33,7 @@ export const serviceGroups: { group: string; options: { value: string; label: st
       { value: "immigration-coordination", label: "Immigration coordination (attorney-led)" },
       { value: "visitor-visa", label: "B1/B2 visitor visa coordination (attorney-led)" },
       { value: "eb1a-profile-orchestration", label: "EB-1A Profile Orchestration", more: "eb1a" },
+      { value: "niw-profile-building", label: "NIW Profile Building (green card, national interest waiver)", more: "niw" },
     ],
   },
 ];
@@ -56,6 +57,8 @@ export const intakeSchema = z.object({
   services: z.array(z.string().refine((v) => allServiceValues.includes(v))).min(1, "Pick at least one service").max(20),
   eb1aField: optional(120),
   eb1aDegree: optional(40),
+  niwField: optional(120),
+  niwStage: optional(40),
   admLevel: optional(40),
   admIntake: optional(40),
   admField: optional(120),
@@ -74,7 +77,7 @@ export type Intake = z.infer<typeof intakeSchema>;
 
 export type ProfileApproachCriteria = Pick<
   Intake,
-  "services" | "status" | "urgency" | "admLevel" | "admIntake" | "admField" | "propCity" | "propType" | "eb1aField"
+  "services" | "status" | "urgency" | "admLevel" | "admIntake" | "admField" | "propCity" | "propType" | "eb1aField" | "niwField"
 >;
 
 export type ProfileApproach = {
@@ -99,6 +102,7 @@ const serviceApproaches: Record<string, string> = {
   "immigration-coordination": "Organize your question, records, and known deadlines; a licensed attorney assesses legal options.",
   "visitor-visa": "Outline travel purpose and timing, then coordinate attorney-led guidance on applicable requirements.",
   "eb1a-profile-orchestration": "Organize achievements and evidence for a planning discussion; a licensed attorney assesses eligibility and legal strategy.",
+  "niw-profile-building": "Describe your proposed endeavor and organize your record and evidence for a planning discussion; a licensed attorney assesses eligibility and legal strategy.",
 };
 
 const serviceLabels = new Map(
@@ -114,6 +118,7 @@ export function getProfileApproach(criteria: ProfileApproachCriteria): ProfileAp
     );
   }
   if (criteria.eb1aField) focus.push(`EB-1A field: ${criteria.eb1aField}`);
+  if (criteria.niwField) focus.push(`NIW field and endeavor: ${criteria.niwField}`);
   if (criteria.propCity || criteria.propType) {
     focus.push(`Property focus: ${[criteria.propType, criteria.propCity].filter(Boolean).join(" · ")}`);
   }

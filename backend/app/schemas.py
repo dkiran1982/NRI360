@@ -10,7 +10,7 @@ SERVICES = {
     "career-orchestration", "admissions", "training-and-job-search", "pr-and-digital-marketing",
     "wealth-management", "financial-advocacy", "financial-management",
     "property-rental", "property-buy", "property-sell", "property-maintenance",
-    "immigration-coordination", "visitor-visa", "eb1a-profile-orchestration",
+    "immigration-coordination", "visitor-visa", "eb1a-profile-orchestration", "niw-profile-building",
 }
 STATUSES = (
     "F-1 / OPT / STEM OPT", "H-1B", "H-4 / H-4 EAD", "L-1", "J-1", "O-1", "B1 / B2",
@@ -38,6 +38,8 @@ class IntakeIn(BaseModel):
     services: list[str] = Field(min_length=1, max_length=20)
     eb1aField: str = Field(default="", max_length=120)
     eb1aDegree: str = Field(default="", max_length=40)
+    niwField: str = Field(default="", max_length=120)
+    niwStage: str = Field(default="", max_length=40)
     admLevel: str = Field(default="", max_length=40)
     admIntake: str = Field(default="", max_length=40)
     admField: str = Field(default="", max_length=120)
@@ -67,10 +69,10 @@ class IntakeIn(BaseModel):
         return list(dict.fromkeys(v))  # de-duplicate, keep order
 
     def free_text(self) -> str:
-        return " ".join([self.message, self.city, self.eb1aField, self.admField, self.propCity])
+        return " ".join([self.message, self.city, self.eb1aField, self.niwField, self.admField, self.propCity])
 
     def details(self) -> dict[str, str]:
-        keys = ["eb1aField", "eb1aDegree", "admLevel", "admIntake", "admField", "propCity", "propType"]
+        keys = ["eb1aField", "eb1aDegree", "niwField", "niwStage", "admLevel", "admIntake", "admField", "propCity", "propType"]
         return {k: getattr(self, k) for k in keys if getattr(self, k)}
 
 
@@ -194,7 +196,7 @@ class ConsultationRequestPatch(BaseModel):
     def validate_details(cls, value: dict[str, str] | None):
         if value is not None:
             allowed = {
-                "eb1aField", "eb1aDegree", "admLevel", "admIntake", "admField",
+                "eb1aField", "eb1aDegree", "niwField", "niwStage", "admLevel", "admIntake", "admField",
                 "propCity", "propType",
             }
             if set(value) - allowed or any(len(item) > 120 for item in value.values()):
