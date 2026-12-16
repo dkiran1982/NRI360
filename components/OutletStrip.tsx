@@ -18,9 +18,9 @@ function Chip({ o }: { o: Outlet }) {
   const logo = logoFor(o.name);
   if (logo) {
     return (
-      <li className="flex h-14 shrink-0 items-center rounded-xl border border-line bg-white px-5 shadow-sm">
+      <li className="flex h-16 shrink-0 items-center rounded-xl border border-line bg-white px-4 shadow-sm">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={logo} alt={o.name} loading="lazy" className="h-8 w-auto max-w-[9rem] object-contain" />
+        <img src={logo} alt={o.name} loading="lazy" className="h-11 w-auto max-w-[10rem] object-contain" />
       </li>
     );
   }
