@@ -30,8 +30,5 @@ export const outlets: Outlet[] = [
   { name: "Tolivelugu", kind: "digital" },
   { name: "Mana Tolivelugu", kind: "digital" },
   { name: "YouTube", kind: "digital" },
-  { name: "Facebook", kind: "digital" },
-  { name: "Instagram", kind: "digital" },
-  { name: "X", kind: "digital" },
   { name: "WhatsApp Channels", kind: "digital" },
 ];
