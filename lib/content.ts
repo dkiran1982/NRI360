@@ -37,6 +37,7 @@ export const audiences: Audience[] = [
     services: [
       "career-orchestration",
       "eb1a-profile-orchestration",
+      "niw-profile-building",
       "wealth-management",
       "immigration-coordination",
     ],
@@ -154,6 +155,15 @@ export const plans: Plan[] = [
     items: ["Criteria gap assessment", "Publication, judging and speaking roadmap", "Monthly progress check-ins"],
     fine: "Attorney and USCIS fees are separate and billed directly by the partner law firm.",
     payUrl: process.env.NEXT_PUBLIC_PAY_EB1A,
+  },
+  {
+    key: "niw",
+    name: "NIW Profile Building",
+    desc: "A structured program to define your proposed endeavor and organize the evidence behind it.",
+    price: "Custom quote",
+    unit: "per program",
+    items: ["Endeavor and evidence gap assessment", "Roadmap of authentic contributions and recommenders", "Monthly progress check-ins"],
+    fine: "Attorney and USCIS fees are separate and billed directly by the partner law firm.",
   },
   {
     key: "admissions",

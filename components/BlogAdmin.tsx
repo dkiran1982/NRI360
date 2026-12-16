@@ -34,7 +34,7 @@ const servicesByVertical: Record<string, string[]> = {
   career: ["career-orchestration", "training-and-job-search", "pr-and-digital-marketing"],
   education: ["admissions"],
   wealth: ["wealth-management", "financial-advocacy", "financial-management", "property-rental", "property-buy", "property-sell", "property-maintenance"],
-  immigration: ["immigration-coordination", "visitor-visa", "eb1a-profile-orchestration"],
+  immigration: ["immigration-coordination", "visitor-visa", "eb1a-profile-orchestration", "niw-profile-building"],
 };
 const serviceOptions = serviceGroups.flatMap((group) => group.options);
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ButtonLink, CtaBand, FaqList, JsonLd, Notice, PageHero, SectionHead } from "@/components/ui";
-import { eb1aCriteria, getService, pillars, services, type CourseTrack } from "@/lib/services";
+import { eb1aCriteria, getService, niwFramework, pillars, services, type CourseTrack } from "@/lib/services";
 import { audiences, plans } from "@/lib/content";
 import { site } from "@/lib/site";
 
@@ -568,9 +568,25 @@ export default async function ServicePage({ params }: Props) {
         </section>
       )}
 
+      {s.slug === "niw-profile-building" && (
+        <section className="py-16">
+          <div className="wrap">
+            <SectionHead eyebrow="The three-part test" title="What USCIS weighs in an NIW" text="We organize your evidence around these questions. Your attorney analyzes them and decides if and how to file; USCIS makes the decision." />
+            <ol className="grid gap-x-8 sm:grid-cols-3">
+              {niwFramework.map(([t, d], i) => (
+                <li key={t} className="grid grid-cols-[2.5rem_1fr] border-b border-line py-3 text-sm">
+                  <span className="font-mono text-xs text-saffron-ink">{String(i + 1).padStart(2, "0")}</span>
+                  <span><b className="block">{t}</b><span className="text-muted">{d}</span></span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
+
       <section className="py-16">
         <div className="wrap">
-          <SectionHead eyebrow="FAQ" title={`About ${s.name.toLowerCase().startsWith("eb-1a") ? s.name : s.name.toLowerCase()}`} />
+          <SectionHead eyebrow="FAQ" title={`About ${/^(eb-1a|niw)/i.test(s.name) ? s.name : s.name.toLowerCase()}`} />
           <FaqList items={s.faqs} />
         </div>
       </section>

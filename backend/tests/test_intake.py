@@ -87,3 +87,25 @@ async def test_rate_limit_ignores_spoofed_leftmost_forwarded_for(client, valid):
         for i in range(7)
     ]
     assert 429 in codes, codes
+
+
+async def test_niw_profile_building_intake_keeps_follow_up_details(client, valid):
+    body = {
+        **valid,
+        "propCity": "",
+        "propType": "",
+        "services": ["niw-profile-building"],
+        "niwField": "Cybersecurity for healthcare systems",
+        "niwStage": "Building my profile",
+    }
+    r = await client.post("/v1/intake", json=body, headers=INTERNAL)
+    assert r.status_code == 200, r.text
+    row = (await client.get("/v1/admin/intakes", headers=ADMIN)).json()[0]
+    assert row["services"] == ["niw-profile-building"]
+    assert row["details"] == {"niwField": "Cybersecurity for healthcare systems", "niwStage": "Building my profile"}
+
+
+async def test_niw_free_text_is_screened_for_sensitive_numbers(client, valid):
+    body = {**valid, "services": ["niw-profile-building"], "niwField": "ssn 123-45-6789"}
+    r = await client.post("/v1/intake", json=body, headers=INTERNAL)
+    assert r.status_code == 422

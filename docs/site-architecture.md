@@ -16,7 +16,7 @@ flowchart TB
     web["Next.js App Router<br/>shared layout, header, footer, UI"]
     verticalHost["Vertical host routing<br/>careerorch / edu / wealth / immi"]
     pages["Public pages<br/>Home, 10 service details, 5 audiences,<br/>4 vertical landings, 6 plans, about,<br/>contact, 4 resource guides, legal"]
-    serviceCatalog["Service catalog (10)<br/>Career, admissions, training/job search,<br/>PR, wealth, advocacy, financial management,<br/>India property, immigration, EB-1A profile<br/>Summaries, inclusions, steps, FAQs, partners"]
+    serviceCatalog["Service catalog (10)<br/>Career, admissions, training/job search,<br/>PR, wealth, advocacy, financial management,<br/>India property, immigration, EB-1A and NIW profile<br/>Summaries, inclusions, steps, FAQs, partners"]
     audiencePages["Audience journeys (5)<br/>F-1/OPT, H-1B professionals, H-4 spouses,<br/>India property owners, returning to India"]
     plans["Packages (6)<br/>Consultation, career, EB-1A, admissions,<br/>property care, financial advocacy"]
     guides["Guides (4)<br/>EB-1A evidence, property rental,<br/>return-to-India timing, H-1B layoff"]
