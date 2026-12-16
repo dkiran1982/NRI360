@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { clientIpFrom } from "@/lib/client-ip";
 
 const API_URL = process.env.NRI360_API_URL;
 const INTERNAL_TOKEN = process.env.INTERNAL_TOKEN || "";
@@ -34,8 +35,7 @@ async function proxy(request: Request, context: RouteContext) {
   const safePath = path.map((part) => encodeURIComponent(part)).join("/");
   const upstreamUrl = `${API_URL.replace(/\/$/, "")}/v1/client/${safePath}${new URL(request.url).search}`;
   const headers = new Headers({ "X-Internal-Token": INTERNAL_TOKEN });
-  const clientIp = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
-    || request.headers.get("x-real-ip");
+  const clientIp = clientIpFrom(request.headers);
   if (clientIp) headers.set("X-Client-IP", clientIp);
   const cookie = request.headers.get("cookie");
   if (cookie) headers.set("Cookie", cookie);

@@ -15,13 +15,18 @@ async def test_creates_intake_and_client(client, valid):
     assert row["status"] == "new"
 
 
-async def test_repeat_submission_reuses_client(client, valid):
+async def test_repeat_submission_reuses_client_without_overwriting_profile(client, valid):
     await client.post("/v1/intake", json=valid, headers=INTERNAL)
-    await client.post("/v1/intake", json={**valid, "services": ["financial-advocacy"], "name": "Test U."}, headers=INTERNAL)
+    await client.post("/v1/intake", json={**valid, "services": ["financial-advocacy"], "name": "Someone Else", "phone": "+1 999 000 1111"}, headers=INTERNAL)
     rows = (await client.get("/v1/admin/intakes", headers=ADMIN)).json()
     assert len(rows) == 2
     assert {r["client"]["id"] for r in rows} == {rows[0]["client"]["id"]}
-    assert rows[0]["client"]["name"] == "Test U."
+    # The existing profile is untouched by an unauthenticated resubmission...
+    assert {r["client"]["name"] for r in rows} == {"Test User"}
+    # ...and staff can see what the second submission claimed.
+    second = next(r for r in rows if r["services"] == ["financial-advocacy"])
+    assert second["details"]["submittedName"] == "Someone Else"
+    assert second["details"]["submittedPhone"] == "+1 999 000 1111"
 
 
 async def test_requires_internal_token(client, valid):
@@ -73,3 +78,12 @@ async def test_admin_requires_key_and_updates_status(client, valid):
 
 async def test_health(client):
     assert (await client.get("/health")).json() == {"ok": True}
+
+
+async def test_rate_limit_ignores_spoofed_leftmost_forwarded_for(client, valid):
+    # Attacker rotates a fake leftmost X-Forwarded-For; our proxy appends the real address (9.9.9.9) last.
+    codes = [
+        (await client.post("/v1/intake", json=valid, headers={**INTERNAL, "X-Forwarded-For": f"10.0.0.{i}, 9.9.9.9"})).status_code
+        for i in range(7)
+    ]
+    assert 429 in codes, codes

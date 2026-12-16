@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { intakeSchema, looksSensitive } from "@/lib/intake";
+import { clientIpFrom } from "@/lib/client-ip";
 
 // When NRI360_API_URL is set (Docker / Linode), submissions are saved by the FastAPI backend.
 // Otherwise they are forwarded to INTAKE_WEBHOOK_URL, or logged in development.
@@ -77,7 +78,7 @@ async function saveLocalSubmission(payload: Record<string, unknown>): Promise<st
 }
 
 export async function POST(req: Request) {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "unknown";
+  const ip = clientIpFrom(req.headers) ?? "unknown";
 
   let body: unknown;
   try {
