@@ -13,7 +13,7 @@ const order: Pillar[] = ["career", "education", "wealth-property", "immigration"
 export default function ServicesPage() {
   return (
     <>
-      <PageHero eyebrow="Services" title="Four verticals, one coordinated plan" text="Explore career growth, education, wealth and property services, and immigration coordination. Choose what you need now and combine services when it helps." />
+      <PageHero art="hub" eyebrow="Services" title="Four verticals, one coordinated plan" text="Explore career growth, education, wealth and property services, and immigration coordination. Choose what you need now and combine services when it helps." />
       <div className="wrap space-y-16 py-16">
         {order.map((p) => (
           <section key={p} aria-labelledby={`pillar-${p}`}>

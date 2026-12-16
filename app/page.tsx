@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { ButtonLink, CtaBand, FaqList, SectionHead, ServiceCard } from "@/components/ui";
 import { Logo } from "@/components/Logo";
-import { pillars, servicesByPillar, type Pillar } from "@/lib/services";
+import { CrossBorderArc, IconTile, ProcessTimeline, StatStrip, audienceIcon, pillarIcon } from "@/components/visuals";
+import { pillars, services, servicesByPillar, type Pillar } from "@/lib/services";
 import { audiences, generalFaqs, steps } from "@/lib/content";
 import { site } from "@/lib/site";
 
@@ -28,19 +29,12 @@ export default function Home() {
             </p>
           </div>
           <div className="hero-panel rounded-3xl p-8 md:p-10">
-            <div className="flex items-center justify-between gap-4">
-              <div className="text-center">
-                <p className="font-display text-2xl font-semibold">US</p>
-                <p className="text-sm text-muted">where you live</p>
-              </div>
-              <div className="flex flex-col items-center gap-2">
-                <Logo size={84} alt="" />
-                <p className="text-xs font-bold uppercase tracking-[0.14em] text-saffron-ink">One plan</p>
-              </div>
-              <div className="text-center">
-                <p className="font-display text-2xl font-semibold">India</p>
-                <p className="text-sm text-muted">home and family</p>
-              </div>
+            <div className="flex flex-col items-center gap-1">
+              <Logo size={64} alt="" />
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-saffron-ink">One plan</p>
+            </div>
+            <div className="mt-2">
+              <CrossBorderArc nodes={["career", "education", "wealth", "immigration"]} />
             </div>
             <ul className="mt-8 grid grid-cols-2 gap-2 text-sm">
               {order.map((p) => (
@@ -60,6 +54,15 @@ export default function Home() {
         </div>
       </section>
 
+      <StatStrip
+        stats={[
+          { value: "4", label: "verticals in one plan", icon: "compass" },
+          { value: String(services.length), label: "services to start from", icon: "plan" },
+          { value: String(audiences.length), label: "stages of life we plan for", icon: "people" },
+          { value: "1 day", label: "typical reply to new profiles", icon: "chat" },
+        ]}
+      />
+
       <section className="py-20">
         <div className="wrap">
           <SectionHead
@@ -71,7 +74,8 @@ export default function Home() {
             {order.map((p) => (
               <div key={p} className="grid gap-6 rounded-3xl border border-line bg-white/75 p-6 shadow-sm md:grid-cols-[14rem_1fr] md:p-8">
                 <div className="space-y-2">
-                  <a href={`https://${pillars[p].host}`} className="eyebrow hover:underline">{pillars[p].label}</a>
+                  <IconTile name={pillarIcon(p)} tone="saffron" />
+                  <a href={`https://${pillars[p].host}`} className="eyebrow mt-3 block hover:underline">{pillars[p].label}</a>
                   <h3 className="text-xl font-semibold">{pillars[p].title}</h3>
                   <p className="text-sm text-muted">{pillars[p].text}</p>
                 </div>
@@ -123,7 +127,8 @@ export default function Home() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {audiences.map((a) => (
               <Link key={a.slug} href={`/who-we-help/${a.slug}`} className="card interactive-card block">
-                <h3 className="text-lg font-semibold">{a.name}</h3>
+                <IconTile name={audienceIcon(a.slug)} size="sm" />
+                <h3 className="mt-3 text-lg font-semibold">{a.name}</h3>
                 <p className="mt-2 text-sm text-muted">{a.summary}</p>
               </Link>
             ))}
@@ -134,15 +139,7 @@ export default function Home() {
       <section className="py-20">
         <div className="wrap">
           <SectionHead eyebrow="How we work" title="From first call to a plan you can follow" />
-          <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {steps.map((s, i) => (
-              <li key={s.title} className="space-y-2 border-t border-line pt-4">
-                <p className="eyebrow">Step {i + 1}</p>
-                <h3 className="text-lg font-semibold">{s.title}</h3>
-                <p className="text-sm text-muted">{s.text}</p>
-              </li>
-            ))}
-          </ol>
+          <ProcessTimeline steps={steps} />
         </div>
       </section>
 

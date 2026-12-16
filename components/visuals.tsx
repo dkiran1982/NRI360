@@ -1,0 +1,424 @@
+import type { ReactNode } from "react";
+import type { Pillar } from "@/lib/services";
+
+/* ------------------------------------------------------------------ icons */
+
+export type IconName =
+  | "career" | "education" | "wealth" | "property" | "immigration" | "media" | "research" | "star"
+  | "compass" | "shield" | "calculator" | "laptop" | "document" | "people" | "chat" | "check"
+  | "calendar" | "plan" | "search" | "repeat" | "landmark" | "plane" | "flag" | "scale";
+
+const stroke = {
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.7,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+} as const;
+
+const glyphs: Record<IconName, ReactNode> = {
+  career: (<><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18" /></>),
+  education: (<><path d="m2 9 10-5 10 5-10 5L2 9Z" /><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6" /></>),
+  wealth: (<><path d="M3 17l6-6 4 4 8-8" /><path d="M15 7h6v6" /></>),
+  property: (<><path d="M3 11 12 3l9 8" /><path d="M5 10v10h14V10M10 20v-6h4v6" /></>),
+  immigration: (<><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" /></>),
+  media: (<><path d="M3 11v3l12 5V6L3 11Z" /><path d="M6 14v4a2 2 0 0 0 4 0v-2M18 9a4 4 0 0 1 0 6" /></>),
+  research: (<><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 9V3" /><path d="M7.5 15h9" /></>),
+  star: (<><path d="m12 3 2.7 5.4 6 .9-4.3 4.2 1 5.9-5.4-2.8-5.4 2.8 1-5.9-4.3-4.2 6-.9L12 3Z" /></>),
+  compass: (<><circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z" /></>),
+  shield: (<><path d="M12 3 4 6v5c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-3Z" /><path d="m9 12 2 2 4-4" /></>),
+  calculator: (<><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2M16 12v4" /></>),
+  laptop: (<><rect x="4" y="5" width="16" height="11" rx="1.5" /><path d="M2 19h20" /></>),
+  document: (<><path d="M7 3h7l4 4v14H7z" /><path d="M14 3v5h5M10 13h5M10 17h5" /></>),
+  people: (<><circle cx="9" cy="8" r="3.2" /><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" /><circle cx="17" cy="9" r="2.5" /><path d="M16 14.2c3 .3 5 2.4 5 5.8" /></>),
+  chat: (<><path d="M4 5h16v11H9l-5 4V5Z" /><path d="M8 9.5h8M8 12.5h5" /></>),
+  check: (<><circle cx="12" cy="12" r="9" /><path d="m8 12.5 2.8 2.8L16 9.5" /></>),
+  calendar: (<><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></>),
+  plan: (<><circle cx="6" cy="18" r="2" /><circle cx="18" cy="6" r="2" /><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6" /></>),
+  search: (<><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></>),
+  repeat: (<><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5" /></>),
+  landmark: (<><path d="M3 10 12 4l9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18" /></>),
+  plane: (<><path d="M3 13 21 4l-7 18-3-8-8-1Z" /></>),
+  flag: (<><path d="M5 21V4M5 4h11l-2 4 2 4H5" /></>),
+  scale: (<><path d="M12 4v16M6 20h12M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7ZM19 7l-3 7a3 3 0 0 0 6 0l-3-7Z" /></>),
+};
+
+export function Icon({ name, className = "h-6 w-6" }: { name: IconName; className?: string }) {
+  return (
+    <svg aria-hidden="true" className={className} viewBox="0 0 24 24" {...stroke}>
+      {glyphs[name]}
+    </svg>
+  );
+}
+
+/** Icon drawn inside another SVG at a given centre. */
+function Glyph({ name, cx, cy, size = 22, className = "text-nav" }: { name: IconName; cx: number; cy: number; size?: number; className?: string }) {
+  return (
+    <svg x={cx - size / 2} y={cy - size / 2} width={size} height={size} viewBox="0 0 24 24" className={className} {...stroke}>
+      {glyphs[name]}
+    </svg>
+  );
+}
+
+export function IconTile({ name, size = "md", tone = "nav" }: { name: IconName; size?: "sm" | "md" | "lg"; tone?: "nav" | "saffron" }) {
+  const box = { sm: "h-10 w-10 rounded-xl", md: "h-12 w-12 rounded-2xl", lg: "h-14 w-14 rounded-2xl" }[size];
+  const icon = { sm: "h-5 w-5", md: "h-6 w-6", lg: "h-7 w-7" }[size];
+  const color = tone === "saffron" ? "bg-saffron/15 text-saffron-ink" : "bg-nav/10 text-nav";
+  return (
+    <span className={`grid shrink-0 place-items-center ${box} ${color}`}>
+      <Icon name={name} className={icon} />
+    </span>
+  );
+}
+
+const serviceIcons: Record<string, IconName> = {
+  "career-orchestration": "career",
+  "training-and-job-search": "laptop",
+  "pr-and-digital-marketing": "media",
+  admissions: "education",
+  "research-academic-projects": "research",
+  "ivy-league-pathway": "landmark",
+  "wealth-management": "wealth",
+  "financial-advocacy": "shield",
+  "financial-management": "calculator",
+  "property-in-india": "property",
+  "immigration-coordination": "immigration",
+  "eb1a-profile-orchestration": "star",
+  "niw-profile-building": "compass",
+};
+const audienceIcons: Record<string, IconName> = {
+  "f1-students": "education",
+  "h1b-professionals": "career",
+  "h4-spouses": "people",
+  "green-card-holders": "document",
+  "us-citizens": "flag",
+  "property-owners": "property",
+  "returning-to-india": "plane",
+};
+const planIcons: Record<string, IconName> = {
+  consultation: "chat",
+  career: "career",
+  eb1a: "star",
+  niw: "compass",
+  research: "research",
+  ivy: "landmark",
+  admissions: "education",
+  property: "property",
+  advocacy: "shield",
+};
+const pillarIcons: Record<Pillar, IconName> = {
+  career: "career",
+  education: "education",
+  "wealth-property": "wealth",
+  immigration: "immigration",
+};
+
+const partnerIcons: Record<string, IconName> = { Immigration: "scale", Investments: "wealth", Tax: "calculator", "Property in India": "property" };
+const valueIcons: Record<string, IconName> = {
+  "One plan, not four vendors": "plan",
+  "Licensed where it matters": "shield",
+  "Honest about outcomes": "check",
+  "Two countries by default": "immigration",
+};
+export const partnerIcon = (area: string): IconName => partnerIcons[area] ?? "shield";
+export const valueIcon = (title: string): IconName => valueIcons[title] ?? "check";
+export const serviceIcon = (slug: string): IconName => serviceIcons[slug] ?? "compass";
+export const audienceIcon = (slug: string): IconName => audienceIcons[slug] ?? "people";
+export const planIcon = (key: string): IconName => planIcons[key] ?? "document";
+export const pillarIcon = (p: Pillar): IconName => pillarIcons[p];
+
+/* --------------------------------------------------------------- hero art */
+
+export type ArtVariant = Pillar | "hub" | "people" | "pricing" | "contact" | "resources";
+
+const frame = "h-auto w-full max-w-sm";
+
+export function HeroArt({ variant }: { variant: ArtVariant }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 360 300" className={frame}>
+      <circle cx="180" cy="150" r="128" className="fill-nav/5" />
+      <circle cx="180" cy="150" r="104" fill="none" className="stroke-nav/20" strokeDasharray="4 6" />
+      {variant === "career" && (
+        <>
+          {[0, 1, 2, 3].map((i) => (
+            <rect key={i} x={74 + i * 56} y={230 - (i + 1) * 40} width="44" height={(i + 1) * 40} rx="6" className={["fill-nav/25", "fill-nav/45", "fill-nav/70", "fill-nav"][i]} />
+          ))}
+          <path d="M96 150 150 118 206 98 262 62" fill="none" strokeWidth="3" strokeLinecap="round" strokeDasharray="2 7" className="stroke-saffron" />
+          <path d="M262 62V32" strokeWidth="3" strokeLinecap="round" className="stroke-navy" />
+          <path d="M262 32h26l-7 8 7 8h-26z" className="fill-saffron" />
+          <Glyph name="career" cx={96} cy={196} size={24} className="text-white" />
+        </>
+      )}
+      {variant === "education" && (
+        <>
+          <path d="M180 120 120 140v-4l60-18 60 18v4l-60-20Z" className="fill-nav/10" />
+          <path d="M70 168c36-8 70-4 110 12v58c-40-16-74-20-110-12V168Z" className="fill-white stroke-nav" strokeWidth="3" strokeLinejoin="round" />
+          <path d="M290 168c-36-8-70-4-110 12v58c40-16 74-20 110-12V168Z" className="fill-white stroke-nav" strokeWidth="3" strokeLinejoin="round" />
+          <path d="M88 192c24-4 48 0 74 10M88 210c24-4 48 0 74 10M272 192c-24-4-48 0-74 10M272 210c-24-4-48 0-74 10" fill="none" strokeWidth="2.5" strokeLinecap="round" className="stroke-nav/40" />
+          <path d="m180 66 76 34-76 34-76-34 76-34Z" className="fill-nav" />
+          <path d="M122 118v28c0 10 26 20 58 20s58-10 58-20v-28l-58 26-58-26Z" className="fill-nav/70" />
+          <path d="M256 100v44" strokeWidth="3" strokeLinecap="round" className="stroke-saffron" />
+          <circle cx="256" cy="150" r="7" className="fill-saffron" />
+        </>
+      )}
+      {variant === "wealth-property" && (
+        <>
+          {[0, 1, 2, 3].map((i) => (
+            <rect key={i} x={52 + i * 36} y={220 - [50, 80, 70, 120][i]} width="26" height={[50, 80, 70, 120][i]} rx="5" className="fill-nav/40" />
+          ))}
+          <path d="M65 168 101 142 137 152 173 108" fill="none" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" className="stroke-saffron" />
+          <circle cx="173" cy="108" r="6" className="fill-saffron" />
+          <path d="M222 140 276 96l54 44" fill="none" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" className="stroke-navy" />
+          <path d="M234 134v86h84v-86" className="fill-white stroke-navy" strokeWidth="3.5" strokeLinejoin="round" />
+          <rect x="266" y="176" width="20" height="44" rx="3" className="fill-nav" />
+          <rect x="244" y="150" width="16" height="16" rx="2" className="fill-saffron/30" />
+          <rect x="292" y="150" width="16" height="16" rx="2" className="fill-saffron/30" />
+          <path d="M40 232h290" strokeWidth="3" strokeLinecap="round" className="stroke-navy/30" />
+        </>
+      )}
+      {variant === "immigration" && (
+        <>
+          <circle cx="180" cy="150" r="76" className="fill-white stroke-nav" strokeWidth="3" />
+          <path d="M104 150h152M180 74c28 32 28 120 0 152M180 74c-28 32-28 120 0 152M116 108h128M116 192h128" fill="none" strokeWidth="2.2" className="stroke-nav/40" />
+          <ellipse cx="180" cy="150" rx="132" ry="46" fill="none" strokeWidth="3" strokeDasharray="3 8" strokeLinecap="round" transform="rotate(-18 180 150)" className="stroke-saffron" />
+          <g transform="translate(266 96) rotate(-18)"><path d="M0 0 22 6 0 12 4 6Z" className="fill-saffron" /></g>
+          <circle cx="138" cy="130" r="8" className="fill-saffron" />
+          <circle cx="226" cy="150" r="8" className="fill-nav" />
+          <rect x="24" y="214" width="58" height="42" rx="6" className="fill-nav" transform="rotate(-8 53 235)" />
+          <circle cx="53" cy="233" r="10" fill="none" strokeWidth="2.5" className="stroke-white" transform="rotate(-8 53 235)" />
+        </>
+      )}
+      {variant === "hub" && (
+        <>
+          {[[180, 52, "career"], [308, 150, "wealth"], [180, 248, "education"], [52, 150, "immigration"]].map(([x, y, n]) => (
+            <g key={n as string}>
+              <path d={`M180 150 ${x} ${y}`} fill="none" strokeWidth="2.5" strokeDasharray="3 7" strokeLinecap="round" className="stroke-nav/40" />
+              <circle cx={x as number} cy={y as number} r="32" className="fill-white stroke-nav" strokeWidth="3" />
+              <Glyph name={n as IconName} cx={x as number} cy={y as number} size={26} />
+            </g>
+          ))}
+          <circle cx="180" cy="150" r="46" className="fill-nav" />
+          <circle cx="180" cy="150" r="54" fill="none" strokeWidth="2.5" className="stroke-saffron" />
+          <text x="180" y="147" textAnchor="middle" fontSize="19" fontWeight="700" className="fill-white">NRI</text>
+          <text x="180" y="168" textAnchor="middle" fontSize="19" fontWeight="700" className="fill-saffron-soft">360</text>
+        </>
+      )}
+      {variant === "people" && (
+        <>
+          <path d="M96 190 180 120 264 190" fill="none" strokeWidth="2.5" strokeDasharray="3 7" strokeLinecap="round" className="stroke-nav/40" />
+          {[[96, 186, "fill-nav"], [180, 112, "fill-saffron"], [264, 186, "fill-nav-deep"]].map(([x, y, c]) => (
+            <g key={x as number}>
+              <circle cx={x as number} cy={(y as number) - 8} r="20" className={c as string} />
+              <path d={`M${(x as number) - 38} ${(y as number) + 52}c0-26 17-40 38-40s38 14 38 40Z`} className={`${c as string} opacity-80`} />
+            </g>
+          ))}
+          <path d="M60 252h240" strokeWidth="3" strokeLinecap="round" className="stroke-navy/25" />
+        </>
+      )}
+      {variant === "pricing" && (
+        <>
+          {[0, 1, 2].map((i) => (
+            <g key={i}>
+              <rect x={62 + i * 76} y={190 - i * 44} width="64" height={70 + i * 44} rx="8" className={i === 1 ? "fill-white stroke-saffron" : "fill-white stroke-nav"} strokeWidth="3" />
+              <rect x={74 + i * 76} y={204 - i * 44} width="40" height="6" rx="3" className={i === 1 ? "fill-saffron" : "fill-nav/50"} />
+              <path d={`M${74 + i * 76} ${224 - i * 44}h40M${74 + i * 76} ${238 - i * 44}h30`} strokeWidth="3" strokeLinecap="round" className="stroke-nav/25" />
+              <circle cx={94 + i * 76} cy={266 - i * 44 + (i + 1) * 0} r="7" className={i === 1 ? "fill-saffron" : "fill-nav"} />
+            </g>
+          ))}
+        </>
+      )}
+      {variant === "contact" && (
+        <>
+          <path d="M60 80h170a10 10 0 0 1 10 10v70a10 10 0 0 1-10 10h-92l-34 28v-28H60a10 10 0 0 1-10-10V90a10 10 0 0 1 10-10Z" className="fill-white stroke-nav" strokeWidth="3" strokeLinejoin="round" />
+          <path d="M78 108h120M78 128h76" strokeWidth="3.5" strokeLinecap="round" className="stroke-nav/35" />
+          <path d="M300 150H190a10 10 0 0 0-10 10v56a10 10 0 0 0 10 10h72l32 24v-24h6a10 10 0 0 0 10-10v-56a10 10 0 0 0-10-10Z" className="fill-saffron/15 stroke-saffron" strokeWidth="3" strokeLinejoin="round" />
+          <path d="M206 182h84M206 202h56" strokeWidth="3.5" strokeLinecap="round" className="stroke-saffron" />
+        </>
+      )}
+      {variant === "resources" && (
+        <>
+          <rect x="84" y="62" width="150" height="190" rx="10" transform="rotate(-8 159 157)" className="fill-nav/15" />
+          <rect x="102" y="54" width="150" height="190" rx="10" transform="rotate(4 177 149)" className="fill-white stroke-nav/50" strokeWidth="2.5" />
+          <rect x="120" y="50" width="150" height="196" rx="10" className="fill-white stroke-nav" strokeWidth="3" />
+          {[0, 1, 2, 3].map((i) => (
+            <g key={i}>
+              <rect x="140" y={82 + i * 36} width="16" height="16" rx="4" className={i < 2 ? "fill-saffron" : "fill-nav/20"} />
+              {i < 2 && <path d={`m143.5 ${90 + i * 36} 4 4 6-8`} fill="none" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="stroke-white" />}
+              <rect x="166" y={86 + i * 36} width={[84, 72, 90, 60][i]} height="8" rx="4" className="fill-nav/30" />
+            </g>
+          ))}
+        </>
+      )}
+    </svg>
+  );
+}
+
+/** Wraps a hero illustration for PageHero: hidden on small screens, purely decorative. */
+export function HeroArtSlot({ variant }: { variant: ArtVariant }) {
+  return (
+    <div aria-hidden="true" className="hidden justify-self-end md:block">
+      <HeroArt variant={variant} />
+    </div>
+  );
+}
+
+/* -------------------------------------------------------- home hero graphic */
+
+export function CrossBorderArc({ nodes }: { nodes: IconName[] }) {
+  const points = [[112, 85], [184, 63], [256, 63], [328, 85]];
+  return (
+    <svg role="img" aria-label="One plan connecting life in the US and in India" viewBox="0 0 440 175" className="h-auto w-full">
+      <path d="M40 132Q220 -12 400 132" fill="none" strokeWidth="3" strokeDasharray="2 9" strokeLinecap="round" className="stroke-saffron" />
+      {points.map(([x, y], i) => (
+        <g key={i}>
+          <circle cx={x} cy={y} r="19" className="fill-white stroke-nav" strokeWidth="2.5" />
+          <Glyph name={nodes[i] ?? "compass"} cx={x} cy={y} size={20} />
+        </g>
+      ))}
+      {[[40, "US", "where you live"], [400, "India", "home and family"]].map(([x, t, s]) => (
+        <g key={t as string}>
+          <circle cx={x as number} cy="132" r="10" className="fill-nav" />
+          <circle cx={x as number} cy="132" r="4" className="fill-white" />
+          <text x={x as number} y="156" textAnchor="middle" fontSize="15" fontWeight="700" className="fill-navy">{t as string}</text>
+          <text x={x as number} y="171" textAnchor="middle" fontSize="11" className="fill-muted">{s as string}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------ infographics */
+
+export function StatStrip({ stats }: { stats: { value: string; label: string; icon: IconName }[] }) {
+  return (
+    <section aria-label="NRI360 at a glance" className="border-y border-line bg-panel">
+      <dl className="wrap grid grid-cols-2 gap-6 py-8 md:grid-cols-4">
+        {stats.map((s) => (
+          <div key={s.label} className="flex items-center gap-4">
+            <IconTile name={s.icon} size="lg" />
+            <div>
+              <dd className="font-display text-2xl font-bold leading-none text-navy">{s.value}</dd>
+              <dt className="mt-1 text-sm text-muted">{s.label}</dt>
+            </div>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+export function ProcessTimeline({ steps }: { steps: { title: string; text: string }[] }) {
+  const icons: IconName[] = ["chat", "search", "plan", "repeat"];
+  return (
+    <ol className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <div aria-hidden="true" className="absolute left-7 right-[22%] top-7 hidden h-0.5 bg-gradient-to-r from-saffron/60 via-nav/30 to-nav/10 lg:block" />
+      {steps.map((s, i) => (
+        <li key={s.title} className="relative space-y-3">
+          <span className="relative z-10 grid h-14 w-14 place-items-center rounded-full border-2 border-saffron/60 bg-white text-nav shadow-sm">
+            <Icon name={icons[i] ?? "check"} className="h-6 w-6" />
+          </span>
+          <p className="eyebrow">Step {i + 1}</p>
+          <h3 className="text-lg font-semibold">{s.title}</h3>
+          <p className="text-sm text-muted">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+type FlowItem = { title: string; text: string; icon: IconName };
+
+export function StepFlow({ items, cols = 4, label }: { items: FlowItem[]; cols?: 3 | 4; label?: string }) {
+  const grid = cols === 3 ? "md:grid-cols-3" : "sm:grid-cols-2 lg:grid-cols-4";
+  return (
+    <ol aria-label={label} className={`grid gap-4 ${grid}`}>
+      {items.map((it, i) => (
+        <li key={it.title} className="card relative flex flex-col gap-3">
+          <div className="flex items-center justify-between">
+            <IconTile name={it.icon} />
+            <span className="font-mono text-xs font-semibold text-saffron-ink">{String(i + 1).padStart(2, "0")}</span>
+          </div>
+          <h3 className="text-base font-semibold">{it.title}</h3>
+          <p className="text-sm text-muted">{it.text}</p>
+          {i < items.length - 1 && (
+            <span aria-hidden="true" className={`absolute -right-3 top-1/2 z-10 hidden h-6 w-6 -translate-y-1/2 place-items-center rounded-full bg-saffron text-xs font-bold text-navy-deep ${cols === 3 ? "md:grid" : "lg:grid"}`}>
+              →
+            </span>
+          )}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+const journeys: Partial<Record<Pillar, FlowItem[]>> = {
+  career: [
+    { title: "Clarify your goals", text: "Define the role, income and timing you want, and what is holding you back.", icon: "compass" },
+    { title: "Build skills and visibility", text: "Close skill gaps with projects, training and a clear professional profile.", icon: "laptop" },
+    { title: "Search and switch with timing", text: "Run a focused search and plan job moves around your visa and finances.", icon: "search" },
+    { title: "Grow and review", text: "Check progress each quarter and adjust the plan as your career moves.", icon: "repeat" },
+  ],
+  education: [
+    { title: "Explore goals and fit", text: "Match interests, budget and timeline to the right programs and schools.", icon: "compass" },
+    { title: "Build the profile", text: "Develop coursework, projects, research and activities that are truly yours.", icon: "research" },
+    { title: "Apply with a plan", text: "Follow a calendar, shape student-authored essays and prepare for interviews.", icon: "document" },
+    { title: "Compare and decide", text: "Weigh offers, funding and cost before you commit.", icon: "check" },
+  ],
+  "wealth-property": [
+    { title: "Map accounts and goals", text: "List what you hold in the US and India and what you want it to do.", icon: "search" },
+    { title: "Plan across both countries", text: "Line up investing, taxes, remittances and property decisions.", icon: "plan" },
+    { title: "Act with licensed partners", text: "Registered advisers, CPAs and local partners handle regulated work.", icon: "shield" },
+    { title: "Review regularly", text: "Revisit the plan as rules, markets and your life change.", icon: "repeat" },
+  ],
+};
+
+export function PillarJourney({ pillar }: { pillar: Pillar }) {
+  const items = journeys[pillar];
+  if (!items) return null;
+  return <StepFlow items={items} label="Typical journey" />;
+}
+
+export function StatusJourney() {
+  const items: FlowItem[] = [
+    { title: "Student status", text: "F-1 study in the US, often followed by work authorization after graduation.", icon: "education" },
+    { title: "Practical training", text: "OPT or STEM OPT while you build experience with a US employer.", icon: "laptop" },
+    { title: "Work status", text: "Employer-sponsored status such as H-1B, with family on dependent status.", icon: "career" },
+    { title: "Permanent residence", text: "A green card through an employer, self-petition or family route.", icon: "landmark" },
+  ];
+  return (
+    <div className="space-y-4">
+      <StepFlow items={items} label="An illustrative immigration journey" />
+      <p className="rounded-xl border border-line bg-white p-4 text-sm text-muted">
+        Illustration only. Paths differ by person, and many people take a different route. A licensed immigration attorney
+        advises on your options, eligibility and filings; NRI360 helps you stay organized around their guidance.
+      </p>
+    </div>
+  );
+}
+
+export function TwoCountryPlan() {
+  const us = ["Income and retirement accounts", "US taxes and filings", "Savings and investments"];
+  const india = ["Property and rent", "NRE and NRO accounts", "Family and long-term plans"];
+  const column = (title: string, flag: IconName, rows: string[]) => (
+    <div className="card space-y-4">
+      <div className="flex items-center gap-3">
+        <IconTile name={flag} size="sm" />
+        <h3 className="font-semibold">{title}</h3>
+      </div>
+      <ul className="space-y-2 text-sm text-muted">
+        {rows.map((r) => (
+          <li key={r} className="flex gap-2"><span aria-hidden="true" className="mt-2 h-0.5 w-2.5 shrink-0 bg-saffron" />{r}</li>
+        ))}
+      </ul>
+    </div>
+  );
+  return (
+    <div className="grid items-center gap-4 md:grid-cols-[1fr_auto_1fr]">
+      {column("In the US", "flag", us)}
+      <div className="mx-auto grid h-28 w-28 place-items-center rounded-full border-2 border-saffron bg-nav text-center text-white shadow-lg">
+        <span className="px-3 text-sm font-bold leading-tight">One coordinated plan<span aria-hidden="true" className="block pt-1 text-saffron-soft">⇄</span></span>
+      </div>
+      {column("In India", "property", india)}
+    </div>
+  );
+}

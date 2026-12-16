@@ -5,6 +5,7 @@ import { ButtonLink, CtaBand, FaqList, JsonLd, Notice, PageHero, SectionHead } f
 import { eb1aCriteria, getService, niwFramework, pillars, services, type CourseTrack } from "@/lib/services";
 import { audiences, plans } from "@/lib/content";
 import { site } from "@/lib/site";
+import { StatusJourney, StepFlow, type IconName } from "@/components/visuals";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -311,7 +312,7 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <>
-      <PageHero eyebrow={pillars[s.pillar].label} title={s.name} text={s.intro}>
+      <PageHero art={s.pillar} eyebrow={pillars[s.pillar].label} title={s.name} text={s.intro}>
         <div className="mt-8 flex flex-wrap gap-3">
           <ButtonLink href={`/contact?service=${s.slug}`}>Get started</ButtonLink>
           {plan && <ButtonLink href="/pricing" variant="ghost">See pricing</ButtonLink>}
@@ -540,17 +541,21 @@ export default async function ServicePage({ params }: Props) {
       <section className="border-y border-line bg-panel py-16">
         <div className="wrap">
           <SectionHead eyebrow="How it works" title="Four steps" />
-          <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {s.steps.map((st, i) => (
-              <li key={st.title} className="space-y-2 border-t border-line pt-4">
-                <p className="eyebrow">Step {i + 1}</p>
-                <h3 className="text-lg font-semibold">{st.title}</h3>
-                <p className="text-sm text-muted">{st.text}</p>
-              </li>
-            ))}
-          </ol>
+          <StepFlow
+            label="How it works"
+            items={s.steps.map((st, i) => ({ ...st, icon: (["compass", "plan", "document", "check"] as IconName[])[i % 4] }))}
+          />
         </div>
       </section>
+
+      {s.slug === "immigration-coordination" && (
+        <section className="py-16">
+          <div className="wrap">
+            <SectionHead eyebrow="A common path" title="How immigration status often moves" />
+            <StatusJourney />
+          </div>
+        </section>
+      )}
 
       {s.slug === "eb1a-profile-orchestration" && (
         <section className="py-16">

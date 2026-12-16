@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaBand, PageHero } from "@/components/ui";
+import { IconTile } from "@/components/visuals";
 import { resourceGuides } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -12,12 +13,12 @@ export const metadata: Metadata = {
 export default function Resources() {
   return (
     <>
-      <PageHero eyebrow="Resources" title="Guides, checklists and webinars" text="Free resources for the decisions NRIs face most often. New guides are on the way." />
+      <PageHero art="resources" eyebrow="Resources" title="Guides, checklists and webinars" text="Free resources for the decisions NRIs face most often. New guides are on the way." />
       <section className="py-16">
         <div className="wrap grid gap-4 sm:grid-cols-2">
           {resourceGuides.map((r) => (
             <article id={`resource-${r.slug}`} key={r.slug} className="card space-y-2 scroll-mt-24">
-              <span className="chip">Coming soon</span>
+              <div className="flex items-center justify-between"><IconTile name="document" size="sm" /><span className="chip">Coming soon</span></div>
               <h2 className="text-lg font-semibold">{r.title}</h2>
               <p className="text-sm text-muted">{r.text}</p>
             </article>
