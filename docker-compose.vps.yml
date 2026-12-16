@@ -1,5 +1,5 @@
 # VPS variant of the project's docker-compose.yml: no Caddy (Apache terminates HTTP/HTTPS on this server),
-# images are built on the server, and the web container is reachable only from the server itself (127.0.0.1:3000).
+# images come from GHCR (CI) or are built on the server (manual fallback), and the web container is reachable only from the server itself (127.0.0.1:3000).
 services:
   web:
     build:
@@ -10,7 +10,8 @@ services:
         NEXT_PUBLIC_CONTACT_PHONE: ${NEXT_PUBLIC_CONTACT_PHONE:-}
         NEXT_PUBLIC_WHATSAPP_NUMBER: ${NEXT_PUBLIC_WHATSAPP_NUMBER:-}
         NEXT_PUBLIC_OFFICE: ${NEXT_PUBLIC_OFFICE:-Dallas, TX}
-    image: nri360-web:latest
+    # CI deploys a prebuilt GHCR image by setting IMAGE in .env; without it, `compose build` makes nri360-web:latest locally.
+    image: ${IMAGE:-nri360-web:latest}
     restart: unless-stopped
     logging:
       driver: json-file
@@ -35,7 +36,7 @@ services:
   api:
     build:
       context: ./backend
-    image: nri360-api:latest
+    image: ${API_IMAGE:-nri360-api:latest}
     restart: unless-stopped
     logging:
       driver: json-file
