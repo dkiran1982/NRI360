@@ -92,22 +92,34 @@ Search for `[` to find every placeholder still to fill (prices, partner names, f
 3. Add the environment variables above.
 4. Add your domain and set `NEXT_PUBLIC_SITE_URL` to it.
 
-## Deploy on a VPS with Apache (current production)
+## Deploy to the VPS with Docker (current production)
 
-Production at nri360hub.com runs on a single VPS where **Apache** (not Caddy) owns ports 80/443 and terminates TLS (Let's Encrypt via `certbot --apache`, auto-renewed).
-Use [`docker-compose.vps.yml`](./docker-compose.vps.yml): it has no Caddy, binds `web` (3000) and `api` (8000) to `127.0.0.1` only, keeps Postgres internal, and caps container logs at 3 x 10 MB.
+Production at nri360hub.com is one VPS running **Apache** (ports 80/443, Let's Encrypt via `certbot --apache`) in front of Docker containers: `web` (Next.js, 127.0.0.1:3000), `api` (FastAPI, 127.0.0.1:8000) and `db` (Postgres 16, internal only). The stack is defined in [`docker-compose.vps.yml`](./docker-compose.vps.yml) (no Caddy; Apache owns the web ports).
 
-1. Copy the project to `/opt/nri360` (exclude `node_modules`, `.next`, `.git`, `.env*`) and create `.env` from `deploy/server.env.example` (mode 600).
-2. `docker compose -f docker-compose.vps.yml build && docker compose -f docker-compose.vps.yml up -d`
-3. Apache vhost: proxy `/` to `http://127.0.0.1:3000/` with `ProxyPreserveHost On` and `X-Forwarded-Proto`; list the root and subdomains as `ServerAlias`; redirect HTTP to HTTPS and `www` to the apex.
-4. `certbot --apache -d nri360hub.com -d www... -d careerorch... -d edu... -d wealth... -d immi...`
-5. Create the first owner: `docker compose -f docker-compose.vps.yml exec api python -m app.bootstrap_admin`.
-6. `NEXT_PUBLIC_*` values are baked in at build time: rebuild `web` after changing them.
+### How a deploy works (`.github/workflows/deploy.yml`)
+1. Pull requests and pushes run the web tests, API tests, script/compose checks.
+2. On `main`, GitHub builds the web and API images and pushes them to GHCR (`ghcr.io/<owner>/nri360-site`, `nri360-api`), tagged with the commit SHA.
+3. The workflow logs in over SSH as the restricted `deploy` user (host key pinned) and streams [`deploy/remote-deploy.sh`](./deploy/remote-deploy.sh), which: backs up Postgres to `/opt/nri360/backups/predeploy-*.sql.gz` (7 kept), points `IMAGE`/`API_IMAGE` in `.env` at the new tag, pulls, restarts only `api` and `web` (the API runs Alembic migrations on start), waits for `/health` and the site, and **restores the previous images if anything fails**. The database container is never recreated.
+4. A final step checks the public site URL. Database migrations are not rolled back, so keep them backward-compatible.
 
-The GitHub Actions deploy workflow targets the Caddy setup above; it is not used for the Apache VPS.
+### One-time setup
+1. **Server `deploy` user** (does not change SSH daemon settings). Create a dedicated key pair locally, `ssh-keygen -t ed25519 -N "" -f deploy_key -C github-actions`, then on the server as root: `DEPLOY_SSH_PUBLIC_KEY="$(cat deploy_key.pub)" bash deploy/setup-deploy-user.sh`.
+2. **Let the server pull private images.** As `deploy` on the server run `docker login ghcr.io -u <github-user>` and paste a classic token with only `read:packages` (stored in `~deploy/.docker/config.json`). Skip this if the GHCR packages are public.
+3. **GitHub > Settings > Secrets and variables > Actions**
+   - Secrets: `LINODE_HOST` (server IP), `LINODE_USER` (`deploy`), `LINODE_SSH_KEY` (contents of `deploy_key`), `LINODE_KNOWN_HOSTS` (output of `ssh-keyscan -t ed25519 <server-ip>`, checked against the fingerprint in the Linode console).
+   - Variables (baked into the website at build time; the workflow refuses to run if the first four are blank): `NEXT_PUBLIC_SITE_URL` (`https://nri360hub.com`), `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_CONTACT_PHONE`, `NEXT_PUBLIC_WHATSAPP_NUMBER`, plus optional `NEXT_PUBLIC_OFFICE`, `_BOOKING_URL`, `_PAY_*`, `_PLAUSIBLE_DOMAIN`.
+4. Protect `main` (require a pull request and passing checks).
+5. Run **Actions > Build and deploy to Linode > Run workflow** on `main`.
 
-## Deploy to Linode (Docker)
-## Deploy to Linode (native systemd; no Docker)
+### Manual fallback and rollback (on the server, in `/opt/nri360`)
+`docker compose` uses `docker-compose.vps.yml` because `COMPOSE_FILE` is set in `.env`. Build locally with `docker compose build web api && docker compose up -d`. To roll back by hand, set `IMAGE` / `API_IMAGE` in `.env` to a previous tag (`docker images`) and run `docker compose up -d --no-build api web`. Restore data with `gunzip -c backups/predeploy-<time>.sql.gz | docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'`.
+
+### Apache vhost (not managed by CI)
+Proxy `/` to `http://127.0.0.1:3000/` with `ProxyPreserveHost On` and `X-Forwarded-Proto`; list the root and all subdomains as `ServerAlias`; redirect HTTP to HTTPS and `www` to the apex; certificate via `certbot --apache -d nri360hub.com -d www... -d careerorch... -d edu... -d wealth... -d immi...`. Create the first owner with `docker compose exec api python -m app.bootstrap_admin`.
+
+## Alternative: native systemd deploy (NOT in use; incompatible with the Docker VPS)
+
+> `deploy/setup-server.sh` and the self-hosted-runner approach below are an alternative to the Docker flow above. Do not run `setup-server.sh` on the Docker VPS: it disables root/password SSH login and expects different services. The current workflow does not use a runner.
 
 The production workflow builds the website on GitHub-hosted runners, then deploys it through a GitHub Actions self-hosted runner installed on the Linode. The Linode runs Next.js, FastAPI, PostgreSQL, and Caddy as native services. Deployment does not use SSH keys, but the runner must be registered and authenticated with GitHub.
 
