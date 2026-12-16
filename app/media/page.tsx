@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaBand, FaqList, Notice, PageHero, SectionHead, ServiceCard } from "@/components/ui";
+import { OutletStrip } from "@/components/OutletStrip";
 import { IconTile, StepFlow, type IconName } from "@/components/visuals";
 import { pillars, servicesByPillar } from "@/lib/services";
 
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 
 const offerings: { title: string; text: string; icon: IconName }[] = [
   { title: "Press materials", text: "Prepare press releases, community announcements and event briefs for your review.", icon: "document" },
-  { title: "Media outreach", text: "Coordinate story pitches, interview planning and follow-up with relevant newspapers, channels and digital outlets.", icon: "media" },
+  { title: "Media outreach", text: "Coordinate story pitches, interview planning and follow-up with relevant Telugu channels, newspapers and digital outlets.", icon: "media" },
   { title: "Social amplification", text: "Adapt approved announcements for social channels and community audiences.", icon: "people" },
   { title: "Visibility and web presence", text: "Clarify your message and improve how your organization or profile appears online.", icon: "search" },
 ];
@@ -45,8 +46,12 @@ const faqs = [
     a: "Some channels charge for placements. Any paid placement is clearly identified before you commit, so you can tell it from earned coverage.",
   },
   {
+    q: "Are you affiliated with the channels and newspapers you list?",
+    a: "No. We list major Telugu outlets and platforms to show the kinds of media we plan outreach around. We are not affiliated with or endorsed by them, and each decides for itself what to publish or broadcast.",
+  },
+  {
     q: "Do you work in both India and the US?",
-    a: "Yes. We help community groups coordinate with India-based newspapers, satellite channels and social platforms, and with outlets in the US.",
+    a: "Yes. Our focus is Telugu media in Andhra Pradesh and Telangana, and we also coordinate with social platforms and with outlets in the US.",
   },
   {
     q: "Can media coverage help my immigration case?",
@@ -84,7 +89,18 @@ export default function MediaHub() {
         </div>
       </section>
 
-      <section className="border-y border-line bg-panel py-16">
+      <section id="outlets" className="scroll-mt-24 border-y border-line bg-panel py-16">
+        <div className="wrap">
+          <SectionHead
+            eyebrow="Telugu media landscape"
+            title="Satellite channels, print and social platforms"
+            text="We focus on the Telugu media your community actually watches and reads: major news channels, leading dailies, digital brands and social platforms."
+          />
+          <OutletStrip />
+        </div>
+      </section>
+
+      <section className="py-16">
         <div className="wrap">
           <SectionHead eyebrow="Who it is for" title="Stories worth sharing" />
           <div className="grid gap-4 md:grid-cols-3">
@@ -99,14 +115,14 @@ export default function MediaHub() {
         </div>
       </section>
 
-      <section className="py-16">
+      <section className="border-y border-line bg-panel py-16">
         <div className="wrap">
           <SectionHead eyebrow="How it works" title="A simple, reviewed process" />
           <StepFlow items={journey} label="How media support works" />
         </div>
       </section>
 
-      <section id="services" className="scroll-mt-24 border-y border-line bg-panel py-16">
+      <section id="services" className="scroll-mt-24 py-16">
         <div className="wrap">
           <SectionHead eyebrow="Services" title="Our media and publicity services" />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -120,7 +120,18 @@ select.admin-select option:checked {
   color: var(--color-navy-deep);
 }
 
+.outlet-track { animation: outlet-scroll 60s linear infinite; }
+.outlet-marquee:hover .outlet-track,
+.outlet-marquee:focus-within .outlet-track { animation-play-state: paused; }
+@keyframes outlet-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .outlet-track { animation: none; flex-wrap: wrap; width: auto; }
+  .outlet-track > ul[aria-hidden="true"] { display: none; }
+  .outlet-track > ul { flex-wrap: wrap; }
   .interactive-card { transition: none; }
   .interactive-card:hover { transform: none; }
 }
