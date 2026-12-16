@@ -343,8 +343,12 @@ export const services: Service[] = [
       "Public relations builds trust and visibility through earned media, thought leadership and community relationships. Digital marketing helps the right audiences find and engage with you online. We shape a connected plan for professionals growing their reputation and businesses building awareness and inquiries.",
     includes: [
       "PR strategy, brand story and key messages for the audiences you want to reach",
-      "Media relations, press materials and journalist outreach",
-      "Thought leadership through bylines, speaking, podcast outreach and interview preparation",
+      "Media relations: pitching stories and following up with journalists, editors and producers",
+      "Press materials: press releases, media advisories, fact sheets and event briefs",
+      "News articles and bylines: articles, opinion pieces and community news prepared for your review",
+      "Interviews: pitching, talking points and practice for TV, print and digital interviews",
+      "Podcasts and talk shows: guest pitches, outreach and preparation",
+      "News coverage: tracking mentions and clippings, and sharing coverage across your own channels",
       "Social media content strategy and an editorial calendar",
       "Website messaging, search engine optimization (SEO) and online visibility",
       "Digital campaign planning and execution across relevant channels",
@@ -356,7 +360,7 @@ export const services: Service[] = [
       { title: "Create and reach", text: "Prepare content, conduct media outreach and run relevant digital campaigns." },
       { title: "Review and refine", text: "Review results together and adjust the plan based on what is resonating." },
     ],
-    tags: ["Media relations", "Thought leadership", "SEO", "Digital campaigns"],
+    tags: ["Media relations", "Press materials", "Interviews", "Podcasts", "News coverage", "News articles"],
     faqs: [
       {
         q: "Do you guarantee press coverage, rankings or leads?",

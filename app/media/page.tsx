@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CtaBand, FaqList, Notice, PageHero, SectionHead, ServiceCard } from "@/components/ui";
 import { OutletStrip } from "@/components/OutletStrip";
 import { IconTile, StepFlow, type IconName } from "@/components/visuals";
+import { mediaHighlights } from "@/lib/media-highlights";
 import { pillars, servicesByPillar } from "@/lib/services";
 
 const title = "Community Media & Publicity";
@@ -16,12 +17,6 @@ export const metadata: Metadata = {
   openGraph: { title: `${title} | NRI360`, description, url: "/media" },
 };
 
-const offerings: { title: string; text: string; icon: IconName }[] = [
-  { title: "Press materials", text: "Prepare press releases, community announcements and event briefs for your review.", icon: "document" },
-  { title: "Media outreach", text: "Coordinate story pitches, interview planning and follow-up with relevant Telugu channels, newspapers and digital outlets.", icon: "media" },
-  { title: "Social amplification", text: "Adapt approved announcements for social channels and community audiences.", icon: "people" },
-  { title: "Visibility and web presence", text: "Clarify your message and improve how your organization or profile appears online.", icon: "search" },
-];
 
 const audiences = [
   { title: "Community groups and associations", text: "Cultural events, fundraisers, temple and school programs, and announcements that deserve wider reach.", icon: "people" as IconName },
@@ -76,9 +71,9 @@ export default function MediaHub() {
 
       <section className="py-16">
         <div className="wrap">
-          <SectionHead eyebrow="What we coordinate" title="From announcement to audience" text="Publicity works best as a connected plan: a clear message, the right outlets and content you have approved." />
+          <SectionHead eyebrow="What we coordinate" title="Media relations, press materials, interviews, podcasts and news coverage" text="Publicity works best as a connected plan: a clear message, the right outlets and content you have approved. Coverage is never guaranteed." />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {offerings.map((o) => (
+            {mediaHighlights.map((o) => (
               <article key={o.title} className="card space-y-3">
                 <IconTile name={o.icon} />
                 <h3 className="text-base font-semibold">{o.title}</h3>
