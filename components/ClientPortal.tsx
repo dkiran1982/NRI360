@@ -38,6 +38,8 @@ const detailLabels: Record<string, string> = {
   niwStage: "Current stage",
   resArea: "Research area",
   resLevel: "Current level",
+  ivyLevel: "Current level",
+  ivyFocus: "Target schools and interests",
   admLevel: "Education level",
   admIntake: "Target intake",
   admField: "Area of study",

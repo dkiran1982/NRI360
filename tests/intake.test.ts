@@ -45,6 +45,7 @@ test("provides service-specific guidance and flags sensitive numbers", () => {
     eb1aField: "",
     niwField: "",
     resArea: "",
+    ivyFocus: "",
   });
 
   assert.equal(approach.steps[0].service, "Buying a property");
@@ -74,6 +75,7 @@ test("NIW profile building is selectable, accepted and summarized", () => {
     eb1aField: "",
     niwField: "Cybersecurity for healthcare systems",
     resArea: "",
+    ivyFocus: "",
   });
   assert.match(approach.steps[0].service, /NIW Profile Building/);
   assert.match(approach.steps[0].action, /licensed attorney/);
@@ -102,8 +104,38 @@ test("research and academic projects is selectable, accepted and summarized", ()
     eb1aField: "",
     niwField: "",
     resArea: "Machine learning for climate data",
+    ivyFocus: "",
   });
   assert.match(approach.steps[0].service, /Research and academic projects/);
   assert.match(approach.steps[0].action, /authorship stay yours/);
   assert.match(approach.focus[0], /Research interest: Machine learning/);
+});
+
+test("Ivy League pathway is selectable, accepted and summarized", () => {
+  assert.ok(allServiceValues.includes("ivy-league-pathway"));
+  const parsed = intakeSchema.safeParse({
+    ...validIntake,
+    services: ["ivy-league-pathway"],
+    ivyFocus: "Cornell, Penn; computer science",
+    ivyLevel: "Grade 10",
+  });
+  assert.equal(parsed.success, true);
+
+  const approach = getProfileApproach({
+    services: ["ivy-league-pathway"],
+    status: "Other",
+    urgency: "",
+    admLevel: "",
+    admIntake: "",
+    admField: "",
+    propCity: "",
+    propType: "",
+    eb1aField: "",
+    niwField: "",
+    resArea: "",
+    ivyFocus: "Cornell, Penn; computer science",
+  });
+  assert.match(approach.steps[0].service, /Pathway to Ivy League/);
+  assert.match(approach.steps[0].action, /never guaranteed/);
+  assert.match(approach.focus[0], /Target schools and interests: Cornell/);
 });

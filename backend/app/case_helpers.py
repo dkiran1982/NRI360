@@ -13,6 +13,7 @@ SERVICE_DETAILS = {
     "eb1a-profile-orchestration": {"eb1aField", "eb1aDegree"},
     "niw-profile-building": {"niwField", "niwStage"},
     "research-academic-projects": {"resArea", "resLevel"},
+    "ivy-league-pathway": {"ivyLevel", "ivyFocus"},
     "property-rental": {"propCity", "propType"},
     "property-buy": {"propCity", "propType"},
     "property-sell": {"propCity", "propType"},

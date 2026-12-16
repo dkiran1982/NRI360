@@ -64,6 +64,7 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
       eb1aField: String(f.get("eb1aField") || ""),
       niwField: String(f.get("niwField") || ""),
       resArea: String(f.get("resArea") || ""),
+      ivyFocus: String(f.get("ivyFocus") || ""),
     });
     setState("sending");
     setErrors({});
@@ -194,6 +195,26 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
                 { value: "Master's", label: "Master's" },
                 { value: "Bachelor's", label: "Bachelor's" },
                 { value: "Other", label: "Other" },
+              ]}
+            />
+          </label>
+        </fieldset>
+      )}
+      {more.has("ivy") && (
+        <fieldset className="grid gap-4 rounded-xl border border-dashed border-saffron/50 p-4 sm:grid-cols-2">
+          <legend className="px-1 text-xs font-bold uppercase tracking-[0.14em] text-saffron-ink">Ivy pathway details</legend>
+          <label className={labelCls}>Target schools and interests<input name="ivyFocus" maxLength={120} placeholder="e.g. Cornell, Penn; computer science" className={field} /></label>
+          <label className={labelCls}>Current level
+            <Dropdown
+              name="ivyLevel"
+              defaultValue="Grade 11"
+              options={[
+                { value: "Grade 8-9", label: "Grade 8-9" },
+                { value: "Grade 10", label: "Grade 10" },
+                { value: "Grade 11", label: "Grade 11" },
+                { value: "Grade 12", label: "Grade 12" },
+                { value: "Transfer student", label: "Transfer student" },
+                { value: "Graduate applicant", label: "Graduate applicant" },
               ]}
             />
           </label>

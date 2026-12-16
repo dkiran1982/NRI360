@@ -20,7 +20,7 @@ export const audiences: Audience[] = [
       "Finding employers that sponsor",
       "Timing your job search around OPT and STEM OPT, with your attorney",
     ],
-    services: ["admissions", "research-academic-projects", "training-and-job-search", "career-orchestration", "immigration-coordination"],
+    services: ["admissions", "ivy-league-pathway", "research-academic-projects", "training-and-job-search", "career-orchestration", "immigration-coordination"],
   },
   {
     slug: "h1b-professionals",
@@ -173,6 +173,15 @@ export const plans: Plan[] = [
     unit: "per project",
     items: ["Question scoping and project plan", "Mentor and lab outreach strategy", "Regular check-ins and feedback on student-authored drafts"],
     fine: "No guarantee of publication, admission or funding.",
+  },
+  {
+    key: "ivy",
+    name: "Ivy pathway program",
+    desc: "A long-term, student-led plan for applying to Ivy League and other highly selective universities.",
+    price: "Custom quote",
+    unit: "per program",
+    items: ["Academic, activity and testing roadmap", "School list and application calendar", "Regular check-ins and feedback on student-authored materials"],
+    fine: "Admission is never guaranteed. Acceptance rates at these schools are very low.",
   },
   {
     key: "admissions",
