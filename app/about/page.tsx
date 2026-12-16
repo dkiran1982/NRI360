@@ -14,8 +14,8 @@ export default function About() {
     <>
       <PageHero art="hub" eyebrow="About us" title="Built by an NRI, for NRIs" />
       <section id="our-story" className="scroll-mt-24 py-16">
-        <div className="wrap grid gap-12 md:grid-cols-[1.15fr_.85fr]">
-          <div className="space-y-4 text-muted">
+        <div className="wrap">
+          <div className="max-w-3xl space-y-4 text-muted">
             <p>
               Life as an Indian in America runs on two clocks. Your visa sets which jobs you can take. Your job sets what you can save.
               Your family and property back home need attention from 8,000 miles away. Usually each of these is handled by a different
@@ -31,13 +31,25 @@ export default function About() {
               clear next steps. You can begin with one service and bring in qualified partners when your situation calls for them.
             </p>
           </div>
-          <aside id="founder" className="card scroll-mt-24 space-y-4">
-            <div className="flex items-center gap-4">
-              <div aria-hidden="true" className="grid h-16 w-16 place-items-center rounded-full bg-saffron/20 font-display text-xl font-bold text-saffron-ink">KD</div>
-              <div>
-                <h2 className="text-lg font-semibold">Dr. Kiran Dasari, Ph.D.</h2>
-                <p className="text-sm font-semibold text-saffron-ink">Founder &amp; President</p>
-              </div>
+
+        </div>
+      </section>
+      <section id="founder" className="scroll-mt-24 border-y border-line bg-panel py-16">
+        <div className="wrap">
+          <SectionHead eyebrow="Founders" title="Meet the founders" />
+          <div className="grid gap-6 md:grid-cols-2">
+            <article className="card space-y-4">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/kiran-dasari.jpg"
+              alt="Dr. Kiran Dasari, Founder and President of NRI360"
+              width={640}
+              height={693}
+              className="aspect-[4/3] w-full rounded-xl border border-line bg-white object-cover object-[50%_22%]"
+            />
+            <div>
+              <h3 className="text-lg font-semibold">Dr. Kiran Dasari, Ph.D.</h3>
+              <p className="text-sm font-semibold text-saffron-ink">Founder &amp; President</p>
             </div>
             <p className="text-sm text-muted">
               Kiran is an AI architect and agentic AI engineer with about seven years of experience building production AI and machine
@@ -50,10 +62,42 @@ export default function About() {
             <div className="flex flex-wrap gap-1.5">
               <span className="chip">PhD, Chemical Physics</span><span className="chip">AI architect</span><span className="chip">Dallas, TX</span>
             </div>
-          </aside>
+          </article>
+            <article className="card space-y-4">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/ravi-chaitanya-mysa.jpg"
+                alt="Dr. Ravi Chaitanya Mysa, Co-founder of NRI360"
+                width={640}
+                height={640}
+                className="aspect-[4/3] w-full rounded-xl border border-line bg-white object-cover object-[50%_22%]"
+              />
+              <div>
+                <h3 className="text-lg font-semibold">Dr. Ravi Chaitanya Mysa, Ph.D.</h3>
+                <p className="text-sm font-semibold text-saffron-ink">Co-founder</p>
+              </div>
+              <p className="text-sm text-muted">
+                Ravi completed his Ph.D. at the Indian Institute of Science (IISc), Bangalore. He has more than 11 years of multinational
+                professional experience as an AI architect, including international experience in Singapore.
+              </p>
+              <p className="text-sm font-semibold">Key areas of expertise</p>
+              <div className="flex flex-wrap gap-1.5">
+                {[
+                  "AI/ML system architecture and MLOps",
+                  "Generative AI",
+                  "LLMs and agentic pipelines",
+                  "Computer vision",
+                  "Geospatial AI and remote sensing",
+                  "Digital twins and edge AI deployment",
+                  "Computational multi-physics",
+                  "Physics-informed machine learning",
+                ].map((x) => <span key={x} className="chip">{x}</span>)}
+              </div>
+            </article>
+          </div>
         </div>
       </section>
-      <section id="leadership" className="scroll-mt-24 border-y border-line bg-panel py-16">
+      <section id="leadership" className="scroll-mt-24 py-16">
         <div className="wrap">
           <SectionHead eyebrow="Leadership" title="Meet our vice presidents" />
           <div className="grid gap-6 md:grid-cols-2">
