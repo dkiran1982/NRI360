@@ -6,8 +6,11 @@ export const serviceGroups: { group: string; options: { value: string; label: st
     options: [
       { value: "career-orchestration", label: "Career orchestration" },
       { value: "training-and-job-search", label: "Training and job search" },
-      { value: "pr-and-digital-marketing", label: "PR and digital marketing" },
     ],
+  },
+  {
+    group: "Community Media & Publicity",
+    options: [{ value: "pr-and-digital-marketing", label: "PR and digital marketing" }],
   },
   {
     group: "Education & Admissions",

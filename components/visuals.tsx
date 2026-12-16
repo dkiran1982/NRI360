@@ -107,6 +107,7 @@ const planIcons: Record<string, IconName> = {
   advocacy: "shield",
 };
 const pillarIcons: Record<Pillar, IconName> = {
+  media: "media",
   career: "career",
   education: "education",
   "wealth-property": "wealth",
@@ -186,6 +187,20 @@ export function HeroArt({ variant }: { variant: ArtVariant }) {
           <circle cx="226" cy="150" r="8" className="fill-nav" />
           <rect x="24" y="214" width="58" height="42" rx="6" className="fill-nav" transform="rotate(-8 53 235)" />
           <circle cx="53" cy="233" r="10" fill="none" strokeWidth="2.5" className="stroke-white" transform="rotate(-8 53 235)" />
+        </>
+      )}
+      {variant === "media" && (
+        <>
+          <path d="M70 150 190 98v104L70 150Z" className="fill-nav" />
+          <rect x="52" y="132" width="28" height="36" rx="6" className="fill-nav-deep" />
+          <path d="M104 190l14 44a8 8 0 0 0 15-5l-10-34" className="fill-nav/70" />
+          <path d="M190 98v104" strokeWidth="6" strokeLinecap="round" className="stroke-saffron" />
+          {[0, 1, 2].map((i) => (
+            <path key={i} d={`M${214 + i * 26} ${126 - i * 10}a${40 + i * 14} ${40 + i * 14} 0 0 1 0 ${48 + i * 20}`} fill="none" strokeWidth="4" strokeLinecap="round" className={i === 0 ? "stroke-saffron" : i === 1 ? "stroke-saffron/60" : "stroke-saffron/30"} />
+          ))}
+          <rect x="226" y="218" width="96" height="48" rx="8" className="fill-white stroke-nav" strokeWidth="3" />
+          <path d="M240 234h44M240 246h30" strokeWidth="3.5" strokeLinecap="round" className="stroke-nav/40" />
+          <rect x="296" y="232" width="14" height="20" rx="3" className="fill-saffron/70" />
         </>
       )}
       {variant === "hub" && (
