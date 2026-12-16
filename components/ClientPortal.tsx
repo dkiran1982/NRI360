@@ -36,6 +36,8 @@ const detailLabels: Record<string, string> = {
   eb1aDegree: "Highest degree",
   niwField: "NIW field and endeavor",
   niwStage: "Current stage",
+  resArea: "Research area",
+  resLevel: "Current level",
   admLevel: "Education level",
   admIntake: "Target intake",
   admField: "Area of study",

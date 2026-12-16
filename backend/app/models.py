@@ -37,7 +37,7 @@ class Intake(Base):
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
     client_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("clients.id", ondelete="CASCADE"), index=True)
     status: Mapped[str] = mapped_column(String(20), default="new", index=True)  # new, contacted, qualified, closed
-    details: Mapped[dict] = mapped_column(JSON, default=dict)  # EB-1A, NIW, admissions and property follow-up answers
+    details: Mapped[dict] = mapped_column(JSON, default=dict)  # EB-1A, NIW, research, admissions and property follow-up answers
     urgency: Mapped[str] = mapped_column(String(60), default="")
     source: Mapped[str] = mapped_column(String(60), default="")
     plan: Mapped[str] = mapped_column(String(40), default="")
