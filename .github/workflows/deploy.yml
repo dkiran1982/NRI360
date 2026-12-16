@@ -152,22 +152,36 @@ jobs:
 
       - name: Configure SSH (pinned host key)
         env:
+          LINODE_HOST: ${{ secrets.LINODE_HOST }}
+          LINODE_USER: ${{ secrets.LINODE_USER }}
           LINODE_SSH_KEY: ${{ secrets.LINODE_SSH_KEY }}
           LINODE_KNOWN_HOSTS: ${{ secrets.LINODE_KNOWN_HOSTS }}
         run: |
+          host="$(printf '%s' "$LINODE_HOST" | tr -d '[:space:]')"
+          user="$(printf '%s' "$LINODE_USER" | tr -d '[:space:]')"
           install -m 700 -d ~/.ssh
           printf '%s\n' "$LINODE_SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          printf '%s\n' "$LINODE_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          if ! ssh-keygen -y -f ~/.ssh/deploy_key >/dev/null 2>&1; then
+            echo "::error::LINODE_SSH_KEY is not a valid private key. Paste the whole contents of deploy_key (including the BEGIN/END lines)."
+            exit 1
+          fi
+          # Pin the server's ed25519 key (whatever host name the pasted line carries) to the host we connect to.
+          key="$(printf '%s\n' "$LINODE_KNOWN_HOSTS" | awk '$2 == "ssh-ed25519" { print $2 " " $3; exit }')"
+          if [[ -z "$key" ]]; then
+            echo "::error::LINODE_KNOWN_HOSTS has no 'ssh-ed25519' line. Paste the contents of known_hosts.txt (the public host key), not the private key."
+            exit 1
+          fi
+          printf '%s %s\n' "$host" "$key" > ~/.ssh/known_hosts
+          echo "Pinned host key fingerprint: $(ssh-keygen -lf ~/.ssh/known_hosts | awk '{print $2}')"
+          echo "DEPLOY_HOST=$host" >> "$GITHUB_ENV"
+          echo "DEPLOY_USER=$user" >> "$GITHUB_ENV"
 
       - name: Sync compose file and deploy
-        env:
-          LINODE_HOST: ${{ secrets.LINODE_HOST }}
-          LINODE_USER: ${{ secrets.LINODE_USER }}
         run: |
-          SSH_OPTS=(-i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes)
-          scp "${SSH_OPTS[@]}" docker-compose.vps.yml "$LINODE_USER@$LINODE_HOST:/opt/nri360/docker-compose.vps.yml"
-          ssh "${SSH_OPTS[@]}" "$LINODE_USER@$LINODE_HOST" bash -s -- \
+          SSH_OPTS=(-i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes -o ConnectTimeout=20)
+          scp "${SSH_OPTS[@]}" docker-compose.vps.yml "$DEPLOY_USER@$DEPLOY_HOST:/opt/nri360/docker-compose.vps.yml"
+          ssh "${SSH_OPTS[@]}" "$DEPLOY_USER@$DEPLOY_HOST" bash -s -- \
             "${IMAGE}:${GITHUB_SHA}" "${API_IMAGE}:${GITHUB_SHA}" < deploy/remote-deploy.sh
 
       - name: Check the public site
