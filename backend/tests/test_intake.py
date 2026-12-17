@@ -245,3 +245,17 @@ def test_every_service_has_a_readable_label():
     from app.schemas import SERVICES
 
     assert set(SERVICE_LABELS) == SERVICES
+
+
+def test_declined_service_email_is_polite_and_has_contact_details(monkeypatch):
+    from app import notify
+
+    sent = []
+    s = notify.get_settings()
+    monkeypatch.setattr(s, "contact_email", "admin@nri360.test")
+    monkeypatch.setattr(s, "whatsapp_number", "12148920160")
+    monkeypatch.setattr(notify, "_send", lambda to, subject, body, settings, reply_to="": sent.append((to, subject, body)) or True)
+    notify.notify_service_decision(name="Ravi Kumar", email="ravi@example.com", service="admissions", decision="rejected")
+    to, subject, body = sent[0]
+    assert to == "ravi@example.com" and "update on your request" in subject
+    assert "admin@nri360.test" in body and "wa.me/12148920160" in body

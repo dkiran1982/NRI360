@@ -74,9 +74,13 @@ async def client_headers(session_factory, client_id):
     return {**INTERNAL, "Cookie": f"nri360_client_session={token}"}
 
 
-async def test_service_scopes_approval_audit_and_shared_conversation(client):
+async def test_service_scopes_approval_audit_and_shared_conversation(client, monkeypatch):
+    from app import notify
     from app.db import SessionLocal
     from app.models import Intake, IntakeService
+
+    mails = []
+    monkeypatch.setattr(notify, "_send", lambda to, subject, body, settings, reply_to="": mails.append((to, subject, body)) or True)
 
     created = await submit_request(client)
     assert created.status_code == 200, created.text
@@ -137,6 +141,18 @@ async def test_service_scopes_approval_audit_and_shared_conversation(client):
     )
     assert approved.status_code == 200
     assert approved.json()["services"][0]["approval_status"] == "approved"
+    decision_mails = [m for m in mails if "approved" in m[1]]
+    assert len(decision_mails) == 1 and "Career orchestration" in decision_mails[0][1]
+    assert "reason" not in decision_mails[0][2].lower()
+    # Saving the same decision again must not email the client twice.
+    again = await client.patch(
+        f"/v1/admin/consultations/{intake_id}/services/{career_service_id}/approval",
+        headers=career_admin,
+        json={"approval_status": "approved", "reason": "internal note about the case"},
+    )
+    assert again.status_code == 200
+    assert len([m for m in mails if "approved" in m[1]]) == 1
+    assert not any("internal note" in m[2] for m in mails)
 
     client_message = await client.post(
         f"/v1/client/submissions/{intake_id}/services/{career_service_id}/messages",
