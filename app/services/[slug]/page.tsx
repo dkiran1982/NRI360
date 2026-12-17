@@ -549,7 +549,7 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </section>
 
-      {s.slug === "pr-and-digital-marketing" && (
+      {s.slug === "community-media-services" && (
         <section className="py-16">
           <div className="wrap">
             <SectionHead eyebrow="Where we focus" title="Media relations, press materials, interviews, podcasts and news coverage" text="Outlets decide what to publish or broadcast, so coverage is never guaranteed. Any paid placement is clearly identified." />

@@ -1,6 +1,6 @@
 export type MediaHighlight = { title: string; text: string; icon: "media" | "document" | "pen" | "chat" | "mic" | "news" | "people" | "search" };
 
-/** What the Media hub and the PR service page put first. Coverage is never promised: outlets decide what to publish. */
+/** What the Media hub and the Community media services page put first. Coverage is never promised: outlets decide what to publish. */
 export const mediaHighlights: MediaHighlight[] = [
   { title: "Media relations", text: "Pitch your story and follow up with journalists, editors and producers at Telugu and English channels, newspapers and digital outlets.", icon: "media" },
   { title: "Press materials", text: "Press releases, media advisories, fact sheets and event briefs, written for your review and approval.", icon: "document" },

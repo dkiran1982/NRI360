@@ -68,7 +68,10 @@ export type ProfileApproach = {
 const serviceApproaches: Record<string, string> = {
   "career-orchestration": "Clarify your target role and priorities, then map them into practical career milestones.",
   "training-and-job-search": "Identify skill gaps, choose relevant project work, and outline a focused job-search plan.",
-  "pr-and-digital-marketing": "Define your audience and visibility goals, then choose suitable channels and content.",
+  "community-media-services": "Clarify the story and audience, then prepare press materials and plan outreach to suitable outlets; coverage is decided by the outlets.",
+  "personality-building-services": "Take stock of your strengths and goals, then shape a clear story and a realistic visibility plan.",
+  "pr-and-digital-marketing": "Define your audience and goals, then choose suitable digital channels, content and measures.",
+  "branding-strategies": "Describe the business and who it serves, then outline positioning, messages and a brand guide.",
   "research-academic-projects": "Describe your interests and current level, then outline a focused project scope, a mentor outreach plan and realistic milestones; the work and authorship stay yours.",
   "ivy-league-pathway": "Share your current level, interests and target schools, then outline a long-term plan for academics, activities, testing and applications; admission is never guaranteed and the work stays yours.",
   admissions: "Confirm your program goals and intake, then organize a school shortlist and application timeline.",

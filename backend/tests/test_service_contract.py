@@ -20,7 +20,9 @@ def test_every_part_of_the_api_derives_from_the_one_catalog():
 
 def test_media_is_a_full_vertical_and_pr_is_managed_under_it():
     assert "media" in ALL_VERTICALS
-    assert VERTICAL_SERVICES["media"] == {"pr-and-digital-marketing"}
+    assert VERTICAL_SERVICES["media"] == {
+        "community-media-services", "personality-building-services", "pr-and-digital-marketing", "branding-strategies",
+    }
     assert "pr-and-digital-marketing" not in VERTICAL_SERVICES["career"]
 
 

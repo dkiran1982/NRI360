@@ -303,42 +303,143 @@ const serviceContent: ServiceContent[] = [
     ],
   },
   {
-    slug: "pr-and-digital-marketing",
-    summary: "Build a credible public profile and reach the right audiences with a connected PR and digital marketing plan.",
+    slug: "community-media-services",
+    summary: "Media relations, press materials, interviews, podcasts and news coverage for community groups, businesses and professionals.",
     intro:
-      "Public relations builds trust and visibility through earned media, thought leadership and community relationships. Digital marketing helps the right audiences find and engage with you online. We shape a connected plan for professionals growing their reputation and businesses building awareness and inquiries.",
+      "Community media is how news travels through the NRI community: Telugu and English channels, newspapers, podcasts and online outlets. We help you prepare a clear story and reach the right outlets in India and the US. Outlets decide what to publish or broadcast, so we plan and do the work without promising coverage.",
     includes: [
-      "PR strategy, brand story and key messages for the audiences you want to reach",
       "Media relations: pitching stories and following up with journalists, editors and producers",
-      "Press materials: press releases, media advisories, fact sheets and event briefs",
-      "News articles and bylines: articles, opinion pieces and community news prepared for your review",
+      "Press materials: press releases, media advisories, fact sheets and event briefs prepared for your review",
+      "News articles and bylines: articles, opinion pieces and community news for you to review, edit and submit under your own name",
       "Interviews: pitching, talking points and practice for TV, print and digital interviews",
       "Podcasts and talk shows: guest pitches, outreach and preparation",
-      "News coverage: tracking mentions and clippings, and sharing coverage across your own channels",
-      "Social media content strategy and an editorial calendar",
-      "Website messaging, search engine optimization (SEO) and online visibility",
-      "Digital campaign planning and execution across relevant channels",
-      "Performance reviews covering reach, engagement, site traffic and inquiries",
+      "News coverage: tracking mentions and clippings, and sharing coverage across your own channels with permission",
+      "Event publicity for community programs, launches and announcements",
     ],
     steps: [
-      { title: "Discover", text: "Clarify your goals, audience, strengths and current public presence." },
-      { title: "Plan", text: "Set your story, priority channels, content themes and measures of progress." },
-      { title: "Create and reach", text: "Prepare content, conduct media outreach and run relevant digital campaigns." },
-      { title: "Review and refine", text: "Review results together and adjust the plan based on what is resonating." },
+      { title: "Find the story", text: "Clarify what you want to announce or be known for, and who should hear it." },
+      { title: "Prepare the material", text: "Draft press materials, articles and talking points for your review and approval." },
+      { title: "Reach the outlets", text: "Pitch and follow up with suitable channels, newspapers, podcasts and online outlets." },
+      { title: "Track and share", text: "Follow coverage, share it with permission, and note what to improve next time." },
     ],
     tags: ["Media relations", "Press materials", "Interviews", "Podcasts", "News coverage", "News articles"],
     faqs: [
       {
-        q: "Do you guarantee press coverage, rankings or leads?",
-        a: "No. Editorial coverage, search rankings and business results depend on factors outside our control. We plan and execute the work, track agreed measures and refine the approach without promising specific outcomes.",
+        q: "Do you guarantee press coverage?",
+        a: "No. Editors and producers decide what to publish or broadcast. We prepare the material, make the outreach and follow up, and share what comes of it without promising specific coverage.",
       },
       {
-        q: "Do you work with small businesses?",
-        a: "Yes. We help small businesses clarify their story, reach the right audiences and build a practical mix of PR and digital marketing activity.",
+        q: "Which outlets do you work with?",
+        a: "We plan outreach around Telugu and English television channels, newspapers, podcasts and online platforms in India and the US, chosen to fit your audience and story.",
       },
       {
         q: "Can media coverage be used for an EB-1A case?",
         a: "We do not sell media coverage as immigration evidence. Paid placements are different from independent recognition; a licensed immigration attorney should assess whether any material is relevant to a case.",
+      },
+    ],
+  },
+  {
+    slug: "personality-building-services",
+    summary: "Build a clear, credible professional presence: your story, voice, visibility and public profile.",
+    intro:
+      "How people see you shapes the opportunities you are offered. We help professionals, founders and community leaders define their story, strengthen how they communicate and show up consistently online and in person. The work is about presenting your real strengths clearly, not inventing a persona.",
+    includes: [
+      "Personal story and positioning: your strengths, achievements and the audience you want to reach",
+      "Professional profile review and polish: LinkedIn, personal website and speaker or author bios",
+      "Communication and presentation coaching: interviews, talks, panels and on-camera confidence",
+      "Thought leadership planning: topics, articles, talks and community involvement that fit you",
+      "Networking and visibility plan: events, groups, speaking and contribution opportunities",
+      "A personal content plan with a simple, realistic posting rhythm",
+    ],
+    steps: [
+      { title: "Take stock", text: "List your strengths, achievements and goals, and how you are seen today." },
+      { title: "Shape your story", text: "Define a clear message and positioning that is true to you." },
+      { title: "Build the habits", text: "Practice communication, refresh your profiles and start a steady content rhythm." },
+      { title: "Show up and review", text: "Take part in the right forums and review progress together." },
+    ],
+    tags: ["Personal story", "Profile polish", "Communication", "Thought leadership"],
+    faqs: [
+      {
+        q: "Is this only for senior professionals or founders?",
+        a: "No. Early-career professionals, spouses restarting careers, students and community leaders can all benefit from a clear story and a consistent profile.",
+      },
+      {
+        q: "Will this help with an immigration case such as EB-1A or NIW?",
+        a: "Building a genuine professional profile can be useful, but we do not create evidence or claim that any activity qualifies for a petition. A licensed immigration attorney decides what is relevant to a case.",
+      },
+      {
+        q: "Do you promise jobs, followers or invitations?",
+        a: "No. We help you present your real work clearly and consistently. Results depend on your field, effort and factors we do not control.",
+      },
+    ],
+  },
+  {
+    slug: "pr-and-digital-marketing",
+    summary: "Social media, website messaging, search visibility and digital campaigns that help the right audiences find and engage with you.",
+    intro:
+      "Digital marketing helps people find you and understand what you offer. We plan and run practical, measurable activity for small businesses, professionals and community organizations: clear website messaging, useful content, search visibility and focused campaigns, reviewed against agreed measures.",
+    includes: [
+      "Social media content strategy and an editorial calendar",
+      "Website messaging, search engine optimization (SEO) and online visibility",
+      "Email and newsletter planning for your community or customers",
+      "Digital campaign planning and execution across relevant channels",
+      "Content creation support: posts, short videos, graphics briefs and articles prepared for your review",
+      "Performance reviews covering reach, engagement, site traffic and inquiries",
+    ],
+    steps: [
+      { title: "Discover", text: "Clarify your goals, audience and current online presence." },
+      { title: "Plan", text: "Choose priority channels, content themes and measures of progress." },
+      { title: "Create and run", text: "Prepare content and run the agreed campaigns and updates." },
+      { title: "Review and refine", text: "Review results together and adjust based on what is working." },
+    ],
+    tags: ["Social media", "SEO", "Website messaging", "Campaigns", "Performance reviews"],
+    faqs: [
+      {
+        q: "Do you guarantee rankings, followers or leads?",
+        a: "No. Search rankings, audience growth and business results depend on factors outside our control. We plan and execute the work, track agreed measures and refine the approach without promising specific outcomes.",
+      },
+      {
+        q: "Do you work with small businesses?",
+        a: "Yes. We help small businesses build a practical mix of content, website and campaign activity that fits their budget.",
+      },
+      {
+        q: "Who owns the accounts and content?",
+        a: "You do. Accounts, websites and content stay in your name, and you review and approve what is published.",
+      },
+    ],
+  },
+  {
+    slug: "branding-strategies",
+    summary: "A clear brand strategy for your business, practice or organization: positioning, message, look and consistency.",
+    intro:
+      "A brand is what people expect when they hear your name. We help small businesses, professional practices and community organizations define who they serve, what makes them different and how to say it consistently across their website, materials and social channels.",
+    includes: [
+      "Brand positioning: audience, promise, strengths and what sets you apart",
+      "Brand voice and key messages for your website, materials and conversations",
+      "Name, tagline and messaging review, with options for your consideration",
+      "Visual direction briefs: logo, colors and style guidance for your designer, or coordination with a design partner",
+      "A simple brand guide so your team and partners present you consistently",
+      "Launch or refresh plan: where to apply the brand first and how to roll it out",
+    ],
+    steps: [
+      { title: "Understand the business", text: "Learn what you offer, who you serve and how you are seen today." },
+      { title: "Define the position", text: "Set a clear promise, voice and key messages." },
+      { title: "Shape the identity", text: "Prepare visual direction and a brand guide for your review." },
+      { title: "Roll it out", text: "Apply the brand to your website, materials and channels in a sensible order." },
+    ],
+    tags: ["Positioning", "Brand voice", "Brand guide", "Visual direction"],
+    faqs: [
+      {
+        q: "Do you design logos?",
+        a: "We prepare the strategy and the design brief, and can coordinate with a design partner or your own designer. Design fees, if any, are agreed separately before work begins.",
+      },
+      {
+        q: "Is branding only for businesses?",
+        a: "No. Professional practices, community organizations and individuals building a personal brand can all use a clear positioning and message. Individuals may prefer our personality building services.",
+      },
+      {
+        q: "Can you guarantee more customers?",
+        a: "No. A clear brand makes it easier for the right people to understand and choose you, but business results depend on many factors outside our control.",
       },
     ],
   },

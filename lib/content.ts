@@ -54,7 +54,7 @@ export const audiences: Audience[] = [
       "Work authorization timing, with your attorney",
       "Building a personal brand and network",
     ],
-    services: ["training-and-job-search", "career-orchestration", "pr-and-digital-marketing", "immigration-coordination"],
+    services: ["training-and-job-search", "career-orchestration", "personality-building-services", "immigration-coordination"],
   },
   {
     slug: "green-card-holders",
