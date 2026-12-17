@@ -8,6 +8,7 @@ import { approvalExplanation, approvalText, progressText, RESEND_SECONDS } from 
 import { site } from "@/lib/site";
 import { CaseActivityFeed } from "@/components/CaseActivityFeed";
 import { CaseConversation } from "@/components/CaseConversation";
+import { CaseDocuments } from "@/components/CaseDocuments";
 
 type ClientProfile = {
   id: string;
@@ -424,6 +425,12 @@ export function ClientPortal() {
                       endpoint={`/api/client/submissions/${submission.id}/services/${service.id}/messages`}
                       canPost={service.approval_status === "approved"}
                       lockedNote={service.approval_status === "rejected" ? "Messaging is not available for this request." : "Messaging opens once this request is approved."}
+                    />
+                    <CaseDocuments
+                      endpoint={`/api/client/submissions/${submission.id}/services/${service.id}/documents`}
+                      canUpload={service.approval_status === "approved"}
+                      canDelete={service.approval_status === "approved"}
+                      lockedNote="Document upload opens once this request is approved."
                     />
                   </article>
                 ))}

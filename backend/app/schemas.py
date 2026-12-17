@@ -236,6 +236,14 @@ class CaseMessageOut(BaseModel):
     created_at: datetime
 
 
+class CaseDocumentOut(BaseModel):
+    id: uuid.UUID
+    original_name: str
+    content_type: str
+    size_bytes: int
+    created_at: datetime
+
+
 class CaseActivityOut(BaseModel):
     id: uuid.UUID
     actor_role: str

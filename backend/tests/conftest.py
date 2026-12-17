@@ -8,6 +8,7 @@ os.environ["CLIENT_AUTH_SECRET"] = "test-client-auth-secret-with-32-bytes"
 os.environ["SMTP_HOST"] = "mail.test"
 os.environ["SMTP_FROM_EMAIL"] = "portal@nri360.test"
 os.environ["ENVIRONMENT"] = "test"
+os.environ["UPLOAD_DIR"] = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".test-uploads")
 
 import pytest  # noqa: E402
 from httpx import ASGITransport, AsyncClient  # noqa: E402

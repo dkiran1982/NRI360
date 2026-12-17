@@ -1,3 +1,4 @@
+import asyncio
 import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Literal
@@ -9,6 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from ..access import managed_services
+from .. import documents as docs
 from ..notify import notify_client_of_reply, notify_service_decision
 from ..admin_auth import require_current_admin
 from ..case_helpers import (
@@ -17,10 +19,12 @@ from ..case_helpers import (
     admin_intake,
     admin_service,
     consultation_payload,
+    document_payload,
     message_payload,
 )
 from ..db import get_session
 from ..models import (
+    CaseDocument,
     AdminUser,
     CaseActivity,
     CaseMessage,
@@ -32,6 +36,7 @@ from ..models import (
 )
 from ..schemas import (
     CaseActivityOut,
+    CaseDocumentOut,
     CaseMessageIn,
     CaseMessageOut,
     ConsultationOut,
@@ -358,3 +363,48 @@ async def post_service_message(
         .where(CaseMessage.id == message.id)
     )
     return message_payload(result.scalar_one())
+
+
+
+@router.get(
+    "/{intake_id}/services/{service_request_id}/documents",
+    response_model=list[CaseDocumentOut],
+)
+async def admin_list_documents(
+    intake_id: uuid.UUID,
+    service_request_id: uuid.UUID,
+    session: AsyncSession = Depends(get_session),
+    admin: AdminUser = Depends(require_current_admin),
+):
+    _, service_request = await admin_service(session, intake_id, service_request_id, admin)
+    rows = (await session.execute(
+        select(CaseDocument).where(CaseDocument.intake_service_id == service_request.id).order_by(CaseDocument.created_at.asc())
+    )).scalars().all()
+    return [document_payload(row) for row in rows]
+
+
+@router.get("/{intake_id}/services/{service_request_id}/documents/{document_id}/download")
+async def admin_download_document(
+    intake_id: uuid.UUID,
+    service_request_id: uuid.UUID,
+    document_id: uuid.UUID,
+    session: AsyncSession = Depends(get_session),
+    admin: AdminUser = Depends(require_current_admin),
+):
+    """Only admins whose scope includes this service can download. Every download is recorded in the case history."""
+    from .client_auth import download_response
+
+    intake, service_request = await admin_service(session, intake_id, service_request_id, admin)
+    document = (await session.execute(
+        select(CaseDocument).where(CaseDocument.id == document_id, CaseDocument.intake_service_id == service_request.id)
+    )).scalar_one_or_none()
+    if document is None:
+        raise HTTPException(404, "Document not found")
+    data = await asyncio.to_thread(docs.load, document.storage_name)
+    session.add(CaseActivity(
+        client_id=intake.client_id, intake_id=intake.id, intake_service_id=service_request.id,
+        actor_role=admin.role, actor_admin_id=admin.id, event_type="document_downloaded",
+        summary=f"{admin.display_name} downloaded {document.original_name}", changes={},
+    ))
+    await session.commit()
+    return download_response(document, data)

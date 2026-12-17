@@ -39,6 +39,10 @@ async function proxy(req: Request, context: RouteContext) {
     const responseHeaders = new Headers({
       "Content-Type": upstream.headers.get("content-type") || "application/json",
     });
+    for (const name of ["content-disposition", "x-content-type-options", "content-security-policy", "cache-control"]) {
+      const value = upstream.headers.get(name);
+      if (value) responseHeaders.set(name, value);
+    }
     const setCookie = upstream.headers.get("set-cookie");
     if (setCookie) responseHeaders.set("Set-Cookie", setCookie);
     return new Response(upstream.body, {

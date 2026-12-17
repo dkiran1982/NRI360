@@ -244,3 +244,14 @@ def notify_client_password_changed(*, name: str, email: str) -> None:
         lines += ["", f"Contact: {contact}"]
     lines += ["", "NRI360"]
     _send(_clean(email), "Your NRI360 portal password was changed", "\n".join(lines), s, reply_to=contact)
+
+
+def notify_document_uploaded(*, name: str, service: str, filename_count: int = 1) -> None:
+    """Tell the admin a client uploaded document(s). File names stay in the admin area."""
+    s = get_settings()
+    who = _clean(name, 80)
+    body = (
+        f"{who} uploaded {filename_count} document(s) for {service_label(service)}.\n\n"
+        f"Review them here: {_link(s)}\n(Open the request, then Documents. Files are only available after you sign in.)\n"
+    )
+    send_admin_email(f"[NRI360] New document from {who}", body, s)

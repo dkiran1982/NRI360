@@ -10,20 +10,24 @@ from datetime import datetime, timedelta, timezone
 from email.message import EmailMessage
 from email.utils import formataddr
 
+from urllib.parse import quote, unquote
+
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request, Response, status
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
-from sqlalchemy import delete, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from ..admin_auth import hash_password, verify_password, hash_session_token, new_session_token
 from ..config import Settings, get_settings
-from ..case_helpers import activity_payload, client_intake, client_service, message_payload
+from ..case_helpers import activity_payload, client_intake, client_service, document_payload, message_payload
 from ..db import get_session
-from ..notify import notify_client_message, notify_client_password_changed
-from ..models import CaseActivity, CaseMessage, Client, ClientLoginCode, ClientSession, Intake
+from .. import documents as docs
+from ..notify import notify_client_message, notify_client_password_changed, notify_document_uploaded
+from ..models import CaseActivity, CaseDocument, CaseMessage, Client, ClientLoginCode, ClientSession, Intake
 from ..schemas import (
     CaseActivityOut,
+    CaseDocumentOut,
     CaseMessageIn,
     CaseMessageOut,
     ClientPortalOut,
@@ -430,3 +434,145 @@ async def client_post_service_message(
         .where(CaseMessage.id == message.id)
     )
     return message_payload(result.scalar_one())
+
+
+
+# ---- documents -------------------------------------------------------------------------------------------------
+
+async def read_upload_body(request: Request) -> bytes:
+    """Read the raw upload, refusing as soon as it is over the size limit."""
+    declared = request.headers.get("content-length")
+    if declared and declared.isdigit() and int(declared) > docs.MAX_BYTES + 1024:
+        raise HTTPException(413, f"The file is too large. The limit is {docs.MAX_BYTES // (1024 * 1024)} MB.")
+    chunks, total = [], 0
+    async for chunk in request.stream():
+        total += len(chunk)
+        if total > docs.MAX_BYTES:
+            raise HTTPException(413, f"The file is too large. The limit is {docs.MAX_BYTES // (1024 * 1024)} MB.")
+        chunks.append(chunk)
+    return b"".join(chunks)
+
+
+def download_response(document: CaseDocument, data: bytes) -> Response:
+    safe = docs.clean_filename(document.original_name) or "document"
+    return Response(
+        content=data,
+        media_type=document.content_type,
+        headers={
+            "Content-Disposition": "attachment; filename*=UTF-8''" + quote(safe),
+            "X-Content-Type-Options": "nosniff",
+            "Cache-Control": "no-store",
+            "Content-Security-Policy": "default-src 'none'; sandbox",
+        },
+    )
+
+
+@router.get(
+    "/submissions/{intake_id}/services/{service_request_id}/documents",
+    response_model=list[CaseDocumentOut],
+)
+async def client_list_documents(
+    intake_id: uuid.UUID,
+    service_request_id: uuid.UUID,
+    client: Client = Depends(require_current_client),
+    session: AsyncSession = Depends(get_session),
+):
+    _, service_request = await client_service(session, intake_id, service_request_id, client)
+    rows = (await session.execute(
+        select(CaseDocument).where(CaseDocument.intake_service_id == service_request.id).order_by(CaseDocument.created_at.asc())
+    )).scalars().all()
+    return [document_payload(row) for row in rows]
+
+
+@router.post(
+    "/submissions/{intake_id}/services/{service_request_id}/documents",
+    response_model=CaseDocumentOut,
+    status_code=201,
+)
+async def client_upload_document(
+    intake_id: uuid.UUID,
+    service_request_id: uuid.UUID,
+    request: Request,
+    background: BackgroundTasks,
+    client: Client = Depends(require_current_client),
+    session: AsyncSession = Depends(get_session),
+):
+    intake, service_request = await client_service(session, intake_id, service_request_id, client)
+    if service_request.approval_status != "approved":
+        raise HTTPException(409, "Document upload is available after this service request is approved")
+
+    now = datetime.now(timezone.utc)
+    recent = (await session.execute(
+        select(func.count()).select_from(CaseDocument).where(
+            CaseDocument.uploaded_by_client_id == client.id, CaseDocument.created_at > now - timedelta(minutes=10)
+        )
+    )).scalar_one()
+    if recent >= docs.MAX_UPLOADS_PER_10_MIN:
+        raise HTTPException(429, "Too many uploads. Please try again in a few minutes.")
+    existing = (await session.execute(
+        select(func.count()).select_from(CaseDocument).where(CaseDocument.intake_service_id == service_request.id)
+    )).scalar_one()
+    if existing >= docs.MAX_FILES_PER_SERVICE:
+        raise HTTPException(409, f"You can upload up to {docs.MAX_FILES_PER_SERVICE} documents for one service.")
+
+    data = await read_upload_body(request)
+    name, content_type = docs.validate(unquote(request.headers.get("x-file-name", "")), data)
+    storage_name, digest = await asyncio.to_thread(docs.store, data)
+    document = CaseDocument(
+        intake_service_id=service_request.id, uploaded_by_client_id=client.id, original_name=name,
+        content_type=content_type, size_bytes=len(data), sha256=digest, storage_name=storage_name,
+    )
+    session.add(document)
+    session.add(CaseActivity(
+        client_id=client.id, intake_id=intake.id, intake_service_id=service_request.id, actor_role="client",
+        event_type="document_uploaded", summary=f"{client.name} uploaded {name}", changes={},
+    ))
+    try:
+        await session.commit()
+    except Exception:
+        await asyncio.to_thread(docs.remove, storage_name)
+        raise
+    if recent == 0:  # one alert for a batch of uploads
+        background.add_task(notify_document_uploaded, name=client.name, service=service_request.service)
+    return document_payload(document)
+
+
+async def _client_document(session, intake_id, service_request_id, document_id, client):
+    _, service_request = await client_service(session, intake_id, service_request_id, client)
+    document = (await session.execute(
+        select(CaseDocument).where(CaseDocument.id == document_id, CaseDocument.intake_service_id == service_request.id)
+    )).scalar_one_or_none()
+    if document is None:
+        raise HTTPException(404, "Document not found")
+    return service_request, document
+
+
+@router.get("/submissions/{intake_id}/services/{service_request_id}/documents/{document_id}/download")
+async def client_download_document(
+    intake_id: uuid.UUID,
+    service_request_id: uuid.UUID,
+    document_id: uuid.UUID,
+    client: Client = Depends(require_current_client),
+    session: AsyncSession = Depends(get_session),
+):
+    _, document = await _client_document(session, intake_id, service_request_id, document_id, client)
+    return download_response(document, await asyncio.to_thread(docs.load, document.storage_name))
+
+
+@router.delete("/submissions/{intake_id}/services/{service_request_id}/documents/{document_id}", status_code=204)
+async def client_delete_document(
+    intake_id: uuid.UUID,
+    service_request_id: uuid.UUID,
+    document_id: uuid.UUID,
+    client: Client = Depends(require_current_client),
+    session: AsyncSession = Depends(get_session),
+):
+    service_request, document = await _client_document(session, intake_id, service_request_id, document_id, client)
+    session.add(CaseActivity(
+        client_id=client.id, intake_id=intake_id, intake_service_id=service_request.id, actor_role="client",
+        event_type="document_deleted", summary=f"{client.name} removed {document.original_name}", changes={},
+    ))
+    storage_name = document.storage_name
+    await session.delete(document)
+    await session.commit()
+    await asyncio.to_thread(docs.remove, storage_name)

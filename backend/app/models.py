@@ -174,6 +174,22 @@ class CaseMessage(Base):
     sender_client: Mapped[Client | None] = relationship()
 
 
+class CaseDocument(Base):
+    """A document a client uploaded for one approved service request. The file itself lives encrypted on disk."""
+
+    __tablename__ = "case_documents"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    intake_service_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("intake_services.id", ondelete="CASCADE"), index=True)
+    uploaded_by_client_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("clients.id", ondelete="SET NULL"), nullable=True)
+    original_name: Mapped[str] = mapped_column(String(200))
+    content_type: Mapped[str] = mapped_column(String(100))
+    size_bytes: Mapped[int] = mapped_column(Integer)
+    sha256: Mapped[str] = mapped_column(String(64))
+    storage_name: Mapped[str] = mapped_column(String(64), unique=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
+
+
 class CaseActivity(Base):
     """An auditable profile, request, or approval change associated with a client case."""
 
