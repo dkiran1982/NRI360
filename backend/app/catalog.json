@@ -138,9 +138,24 @@
       "more": "niw"
     },
     {
+      "slug": "community-media-services",
+      "vertical": "media",
+      "name": "Community media services"
+    },
+    {
+      "slug": "personality-building-services",
+      "vertical": "media",
+      "name": "Personality building services"
+    },
+    {
       "slug": "pr-and-digital-marketing",
       "vertical": "media",
-      "name": "PR and digital marketing"
+      "name": "Digital marketing services"
+    },
+    {
+      "slug": "branding-strategies",
+      "vertical": "media",
+      "name": "Branding strategies"
     }
   ],
   "pages": [

@@ -77,7 +77,10 @@ export function IconTile({ name, size = "md", tone = "nav" }: { name: IconName; 
 const serviceIcons: Record<string, IconName> = {
   "career-orchestration": "career",
   "training-and-job-search": "laptop",
-  "pr-and-digital-marketing": "media",
+  "community-media-services": "news",
+  "personality-building-services": "star",
+  "pr-and-digital-marketing": "search",
+  "branding-strategies": "pen",
   admissions: "education",
   "research-academic-projects": "research",
   "ivy-league-pathway": "landmark",

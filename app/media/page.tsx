@@ -60,11 +60,11 @@ export default function MediaHub() {
     <>
       <PageHero art="media" eyebrow="PR Services" title={title} text={pillars.media.text}>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/contact?service=pr-and-digital-marketing" className="inline-flex min-h-12 items-center justify-center rounded-lg bg-saffron px-5 py-3 text-sm font-bold text-navy-deep shadow-sm shadow-black/10 transition-colors hover:bg-saffron-soft">
+          <Link href="/contact?service=community-media-services" className="inline-flex min-h-12 items-center justify-center rounded-lg bg-saffron px-5 py-3 text-sm font-bold text-navy-deep shadow-sm shadow-black/10 transition-colors hover:bg-saffron-soft">
             Start your client profile
           </Link>
-          <Link href="/services/pr-and-digital-marketing" className="inline-flex min-h-12 items-center justify-center rounded-lg border border-navy/20 px-5 py-3 text-sm font-bold text-navy transition-colors hover:border-navy/35 hover:bg-navy/5">
-            See the PR service
+          <Link href="/services#pillar-media" className="inline-flex min-h-12 items-center justify-center rounded-lg border border-navy/20 px-5 py-3 text-sm font-bold text-navy transition-colors hover:border-navy/35 hover:bg-navy/5">
+            See our PR services
           </Link>
         </div>
       </PageHero>
