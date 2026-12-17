@@ -3,6 +3,9 @@
 import { useCallback, useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { responseError } from "@/lib/blog";
+import { serviceLabel } from "@/lib/intake";
+import { approvalExplanation, approvalText, progressText, RESEND_SECONDS } from "@/lib/portal-text";
+import { site } from "@/lib/site";
 import { CaseActivityFeed } from "@/components/CaseActivityFeed";
 import { CaseConversation } from "@/components/CaseConversation";
 
@@ -47,14 +50,6 @@ const detailLabels: Record<string, string> = {
   propType: "Property type",
 };
 
-function serviceName(slug: string) {
-  return slug.replaceAll("-", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
-}
-
-function statusName(status: ClientSubmission["status"] | ClientSubmission["services"][number]["approval_status"]) {
-  return status.charAt(0).toUpperCase() + status.slice(1);
-}
-
 export function ClientPortal() {
   const [profile, setProfile] = useState<ClientProfile | null>(null);
   const [submissions, setSubmissions] = useState<ClientSubmission[]>([]);
@@ -65,6 +60,13 @@ export function ClientPortal() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [cooldown, setCooldown] = useState(0);
+
+  useEffect(() => {
+    if (cooldown <= 0) return;
+    const timer = setTimeout(() => setCooldown((value) => value - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [cooldown]);
 
   const loadSubmissions = useCallback(async () => {
     const response = await fetch("/api/client/submissions", { cache: "no-store" });
@@ -89,8 +91,8 @@ export function ClientPortal() {
     void checkSession();
   }, [loadSubmissions]);
 
-  async function requestCode(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  async function requestCode(event?: FormEvent<HTMLFormElement>) {
+    event?.preventDefault();
     setBusy(true);
     setError("");
     setNotice("");
@@ -103,6 +105,7 @@ export function ClientPortal() {
       if (!response.ok) throw new Error(await responseError(response));
       const result: { message: string } = await response.json();
       setCodeSent(true);
+      setCooldown(RESEND_SECONDS);
       setNotice(result.message);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Could not send a sign-in code.");
@@ -179,6 +182,11 @@ export function ClientPortal() {
             />
           </label>
           {codeSent && (
+            <p className="text-sm leading-6 text-muted">
+              The code is valid for 10 minutes. If you do not see the email, check your spam or promotions folder, or use Resend code.
+            </p>
+          )}
+          {codeSent && (
             <label className="block text-sm font-medium">
               Six-digit code
               <input
@@ -197,6 +205,16 @@ export function ClientPortal() {
             <button disabled={busy} className="rounded-full bg-saffron px-5 py-3 text-sm font-bold text-navy disabled:opacity-60">
               {busy ? "Please wait…" : codeSent ? "Verify and sign in" : "Email me a sign-in code"}
             </button>
+            {codeSent && (
+              <button
+                type="button"
+                disabled={busy || cooldown > 0}
+                onClick={() => void requestCode()}
+                className="rounded-full border border-line px-5 py-3 text-sm font-semibold disabled:opacity-60"
+              >
+                {cooldown > 0 ? `Resend code in ${cooldown}s` : "Resend code"}
+              </button>
+            )}
             {codeSent && (
               <button
                 type="button"
@@ -236,6 +254,26 @@ export function ClientPortal() {
         </dl>
       </div>
       {error && <p role="alert" className="card text-sm text-red-700">{error}</p>}
+      <div className="card flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 className="text-xl font-semibold">Need something else?</h2>
+          <p className="mt-1 text-sm text-muted">Request another service, or reach us directly.</p>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <a href="/contact" className="rounded-full bg-saffron px-5 py-2.5 text-sm font-bold text-navy">Request another service</a>
+          {site.whatsapp && (
+            <a
+              href={`https://wa.me/${site.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent("Hello NRI360, I have a question about my request.")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full border border-line px-5 py-2.5 text-sm font-semibold"
+            >
+              WhatsApp us
+            </a>
+          )}
+          {site.email && <a href={`mailto:${site.email}`} className="rounded-full border border-line px-5 py-2.5 text-sm font-semibold">Email us</a>}
+        </div>
+      </div>
       {submissions.length === 0 ? (
         <div className="card">
           <h2 className="text-xl font-semibold">No requests yet</h2>
@@ -247,22 +285,26 @@ export function ClientPortal() {
             <article key={submission.id} className="card space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-lg font-semibold">Consultation request</h2>
-                <span className="chip">{statusName(submission.status)}</span>
+                <span className="chip">{progressText(submission.status)}</span>
               </div>
               <p className="text-sm text-muted">Submitted {new Date(submission.created_at).toLocaleDateString()}</p>
               <div className="flex flex-wrap gap-2">
                 {submission.services.map((service) => (
                   <article key={service.id} className="w-full rounded-xl border border-line p-4">
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <h3 className="font-semibold">{serviceName(service.service)}</h3>
+                      <h3 className="font-semibold">{serviceLabel(service.service)}</h3>
                       <div className="flex flex-wrap gap-2">
-                        <span className="chip">Approval: {statusName(service.approval_status)}</span>
-                        <span className="chip">Progress: {statusName(service.workflow_status)}</span>
+                        <span className="chip">{approvalText(service.approval_status)}</span>
+                        <span className="chip">{progressText(service.workflow_status)}</span>
                       </div>
                     </div>
+                    {approvalExplanation(service.approval_status) && (
+                      <p className="mt-3 rounded-lg bg-saffron/10 p-3 text-sm leading-6">{approvalExplanation(service.approval_status)}</p>
+                    )}
                     <CaseConversation
                       endpoint={`/api/client/submissions/${submission.id}/services/${service.id}/messages`}
                       canPost={service.approval_status === "approved"}
+                      lockedNote={service.approval_status === "rejected" ? "Messaging is not available for this request." : "Messaging opens once this request is approved."}
                     />
                   </article>
                 ))}

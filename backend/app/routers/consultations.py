@@ -1,15 +1,15 @@
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Literal
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Request
-from sqlalchemy import and_, delete, or_, select
+from sqlalchemy import and_, delete, func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from ..access import managed_services
-from ..notify import notify_service_decision
+from ..notify import notify_client_of_reply, notify_service_decision
 from ..admin_auth import require_current_admin
 from ..case_helpers import (
     SERVICE_DETAILS,
@@ -321,10 +321,11 @@ async def post_service_message(
     service_request_id: uuid.UUID,
     body: CaseMessageIn,
     request: Request,
+    background: BackgroundTasks,
     session: AsyncSession = Depends(get_session),
     admin: AdminUser = Depends(require_current_admin),
 ):
-    _, service_request = await admin_service(session, intake_id, service_request_id, admin)
+    intake, service_request = await admin_service(session, intake_id, service_request_id, admin)
     if service_request.approval_status != "approved":
         raise HTTPException(409, "Messaging is available after this service request is approved")
     if looks_sensitive(body.body):
@@ -339,8 +340,18 @@ async def post_service_message(
         body=body.body,
         created_at=datetime.now(timezone.utc),
     )
+    # Email the client about a staff reply, but at most once per 10 minutes per service so a run of messages is one email.
+    recent_staff = (await session.execute(
+        select(func.count()).select_from(CaseMessage).where(
+            CaseMessage.intake_service_id == service_request.id,
+            CaseMessage.sender_role != "client",
+            CaseMessage.created_at > datetime.now(timezone.utc) - timedelta(minutes=10),
+        )
+    )).scalar_one()
     session.add(message)
     await session.commit()
+    if recent_staff == 0:
+        background.add_task(notify_client_of_reply, name=intake.client.name, email=intake.client.email, service=service_request.service)
     result = await session.execute(
         select(CaseMessage)
         .options(selectinload(CaseMessage.sender_admin), selectinload(CaseMessage.sender_client))

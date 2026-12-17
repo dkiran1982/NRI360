@@ -202,3 +202,26 @@ def notify_service_decision(*, name: str, email: str, service: str, decision: st
         lines.append(f"  Email: {contact}")
     lines += ["", "Please do not send ID, card or account numbers by email or message.", "", "NRI360"]
     _send(_clean(email), subject, "\n".join(lines), s, reply_to=contact)
+
+
+def notify_client_of_reply(*, name: str, email: str, service: str) -> None:
+    """Tell the client there is a new message from the team. The message text stays in the portal."""
+    s = get_settings()
+    first = _clean(name, 80).split(" ")[0] or "there"
+    label = service_label(service)
+    portal = f"{(s.site_url or '').rstrip('/')}/portal" if s.site_url else ""
+    contact = (s.contact_email or s.admin_notify_email or "").strip()
+    lines = [
+        f"Hello {first},",
+        "",
+        f"You have a new message from your NRI360 team about {label}.",
+        "",
+        f"Read it and reply in your client portal: {portal}" if portal else "Sign in to your client portal to read it and reply.",
+        "(Sign in with this email address. We will send you a one-time code.)",
+        "",
+        "For your security, we do not put the message itself in this email.",
+    ]
+    if contact:
+        lines += ["", f"Questions? Email {contact}"]
+    lines += ["", "NRI360"]
+    _send(_clean(email), f"New message about {label} | NRI360", "\n".join(lines), s, reply_to=contact)
