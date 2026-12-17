@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ButtonLink, CtaBand, FaqList, SectionHead, ServiceCard } from "@/components/ui";
 import { Logo } from "@/components/Logo";
+import { VerticalSlides } from "@/components/VerticalSlides";
+import { homeSlides } from "@/lib/home-slides";
 import { CrossBorderArc, IconTile, ProcessTimeline, StatStrip, audienceIcon, pillarIcon } from "@/components/visuals";
 import { allPillars, pillars, services, servicesByPillar, verticals, type Pillar } from "@/lib/services";
 import { audiences, generalFaqs, steps } from "@/lib/content";
@@ -53,6 +55,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <VerticalSlides slides={homeSlides()} />
 
       <StatStrip
         stats={[
