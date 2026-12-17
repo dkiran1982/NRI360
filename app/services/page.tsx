@@ -4,7 +4,7 @@ import { allPillars, pillars, servicesByPillar, type Pillar } from "@/lib/servic
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Explore NRI360's five verticals: career growth, education and admissions, wealth and property services, immigration coordination, and community media and publicity.",
+  description: "Explore NRI360's five verticals: career growth, education and admissions, wealth and property services, immigration coordination, and PR services.",
   alternates: { canonical: "/services" },
 };
 
@@ -13,7 +13,7 @@ const order: Pillar[] = allPillars;
 export default function ServicesPage() {
   return (
     <>
-      <PageHero art="hub" eyebrow="Services" title="Five verticals, one coordinated plan" text="Explore career growth, education, wealth and property services, immigration coordination, and community media and publicity. Choose what you need now and combine services when it helps." />
+      <PageHero art="hub" eyebrow="Services" title="Five verticals, one coordinated plan" text="Explore career growth, education, wealth and property services, immigration coordination, and PR services. Choose what you need now and combine services when it helps." />
       <div className="wrap space-y-16 py-16">
         {order.map((p) => (
           <section key={p} aria-labelledby={`pillar-${p}`}>

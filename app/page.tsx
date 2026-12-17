@@ -46,7 +46,7 @@ export default function Home() {
               ))}
               <li className="col-span-2">
                 <Link href="/media" className="block rounded-xl border border-line px-3 py-2 text-center text-sm font-medium text-navy transition hover:border-saffron hover:bg-paper hover:text-navy-deep">
-                  Community Media &amp; Publicity
+                  PR Services
                 </Link>
               </li>
             </ul>
@@ -68,7 +68,7 @@ export default function Home() {
           <SectionHead
             eyebrow="Services"
             title={site.tagline}
-            text="Explore career, education, wealth, property, immigration, and community media support in one place. Start with what matters now; we'll help connect the right support into practical next steps."
+            text="Explore career, education, wealth, property, immigration, and PR services in one place. Start with what matters now; we'll help connect the right support into practical next steps."
           />
           <div className="space-y-14">
             {order.map((p) => (
@@ -90,13 +90,13 @@ export default function Home() {
               className="grid gap-6 rounded-3xl border border-line bg-white/75 p-6 shadow-sm md:grid-cols-[14rem_1fr] md:p-8"
             >
               <div className="space-y-2">
-                <p className="eyebrow">Community Media &amp; Publicity</p>
+                <p className="eyebrow">PR Services</p>
                 <h3 id="community-media-title" className="text-xl font-semibold">Help local stories reach wider audiences</h3>
                 <p className="text-sm text-muted">
                   Coordinate publicity for community groups with India-based newspapers, satellite channels, and social media platforms.
                 </p>
                 <Link href="/media" className="inline-flex pt-2 text-sm font-semibold text-saffron-ink hover:underline">
-                  Explore Community Media &amp; Publicity
+                  Explore PR Services
                 </Link>
               </div>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

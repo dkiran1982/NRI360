@@ -9,7 +9,7 @@ test("the API has an exact copy of the catalog (run `npm run sync:catalog` after
   assert.equal(readFileSync("backend/app/catalog.json", "utf8"), readFileSync("catalog/catalog.json", "utf8"));
 });
 
-test("five verticals in a fixed order, four with subdomains and Media on the main site", () => {
+test("five verticals in a fixed order, four with subdomains and PR Services on the main site", () => {
   assert.deepEqual(verticalKeys, ["career", "education", "wealth", "immigration", "media"]);
   assert.deepEqual(allPillars, verticalKeys);
   assert.equal(verticals.length, 4);
