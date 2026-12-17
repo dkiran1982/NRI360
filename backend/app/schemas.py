@@ -255,6 +255,7 @@ class ClientPortalOut(BaseModel):
     contact_pref: str
     city: str
     visa_status: str
+    has_password: bool = False
 
 
 class ClientSubmissionOut(BaseModel):

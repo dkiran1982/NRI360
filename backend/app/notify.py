@@ -225,3 +225,22 @@ def notify_client_of_reply(*, name: str, email: str, service: str) -> None:
         lines += ["", f"Questions? Email {contact}"]
     lines += ["", "NRI360"]
     _send(_clean(email), f"New message about {label} | NRI360", "\n".join(lines), s, reply_to=contact)
+
+
+def notify_client_password_changed(*, name: str, email: str) -> None:
+    """Security notice: the portal password was created or changed."""
+    s = get_settings()
+    first = _clean(name, 80).split(" ")[0] or "there"
+    contact = (s.contact_email or s.admin_notify_email or "").strip()
+    lines = [
+        f"Hello {first},",
+        "",
+        "The password for your NRI360 client portal was just created or changed, and other devices were signed out.",
+        "",
+        "If this was you, no action is needed.",
+        "If it was not you, sign in with an email code on the portal and set a new password, then contact us.",
+    ]
+    if contact:
+        lines += ["", f"Contact: {contact}"]
+    lines += ["", "NRI360"]
+    _send(_clean(email), "Your NRI360 portal password was changed", "\n".join(lines), s, reply_to=contact)

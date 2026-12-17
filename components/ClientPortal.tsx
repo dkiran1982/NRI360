@@ -17,6 +17,7 @@ type ClientProfile = {
   contact_pref: string;
   city: string;
   visa_status: string;
+  has_password: boolean;
 };
 type ClientSubmission = {
   id: string;
@@ -61,6 +62,11 @@ export function ClientPortal() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [cooldown, setCooldown] = useState(0);
+  const [mode, setMode] = useState<"code" | "password">("code");
+  const [password, setPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [passwordNotice, setPasswordNotice] = useState("");
 
   useEffect(() => {
     if (cooldown <= 0) return;
@@ -136,6 +142,53 @@ export function ClientPortal() {
     }
   }
 
+  async function loginWithPassword(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setBusy(true);
+    setError("");
+    setNotice("");
+    try {
+      const response = await fetch("/api/client/auth/login-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+      if (!response.ok) throw new Error(await responseError(response));
+      setProfile(await response.json());
+      setPassword("");
+      await loadSubmissions();
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Could not sign in.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function savePassword(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError("");
+    setPasswordNotice("");
+    if (newPassword.length < 10) return setError("Use at least 10 characters for your password.");
+    if (newPassword !== confirmPassword) return setError("The two passwords do not match.");
+    setBusy(true);
+    try {
+      const response = await fetch("/api/client/auth/set-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: newPassword }),
+      });
+      if (!response.ok) throw new Error(await responseError(response));
+      setProfile(await response.json());
+      setNewPassword("");
+      setConfirmPassword("");
+      setPasswordNotice("Password saved. Next time you can sign in with your email and password. Other devices were signed out.");
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Could not save your password.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function logout() {
     setError("");
     try {
@@ -147,6 +200,9 @@ export function ClientPortal() {
       setCode("");
       setCodeSent(false);
       setNotice("");
+      setMode("code");
+      setPassword("");
+      setPasswordNotice("");
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Could not sign out.");
     }
@@ -159,13 +215,29 @@ export function ClientPortal() {
   if (!profile) {
     return (
       <section className="wrap max-w-xl py-14">
-        <form className="card space-y-5" onSubmit={codeSent ? verifyCode : requestCode}>
+        <form className="card space-y-5" onSubmit={mode === "password" ? loginWithPassword : codeSent ? verifyCode : requestCode}>
           <div>
             <p className="eyebrow">NRI360 client portal</p>
             <h1 className="mt-2 text-3xl font-bold">View your requests</h1>
             <p className="mt-3 text-sm leading-6 text-muted">
-              Enter the email address you used for your consultation inquiry. We’ll email you a one-time sign-in code.
+              {mode === "password"
+                ? "Sign in with your email address and the password you created in the portal."
+                : "Enter the email address you used for your consultation inquiry. We’ll email you a one-time sign-in code."}
             </p>
+          </div>
+          <div role="tablist" aria-label="Sign-in method" className="grid grid-cols-2 gap-1 rounded-full bg-navy/5 p-1 text-sm font-semibold">
+            {(["code", "password"] as const).map((m) => (
+              <button
+                key={m}
+                type="button"
+                role="tab"
+                aria-selected={mode === m}
+                onClick={() => { setMode(m); setError(""); setNotice(""); }}
+                className={`rounded-full px-4 py-2 ${mode === m ? "bg-white text-navy shadow-sm" : "text-muted"}`}
+              >
+                {m === "code" ? "Email code" : "Password"}
+              </button>
+            ))}
           </div>
           {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
           {notice && <p role="status" className="rounded-xl bg-navy/5 p-3 text-sm text-navy">{notice}</p>}
@@ -181,12 +253,26 @@ export function ClientPortal() {
               className="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2"
             />
           </label>
-          {codeSent && (
+          {mode === "code" && codeSent && (
             <p className="text-sm leading-6 text-muted">
               The code is valid for 10 minutes. If you do not see the email, check your spam or promotions folder, or use Resend code.
             </p>
           )}
-          {codeSent && (
+          {mode === "password" && (
+            <label className="block text-sm font-medium">
+              Password
+              <input
+                required
+                type="password"
+                autoComplete="current-password"
+                maxLength={128}
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                className="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2"
+              />
+            </label>
+          )}
+          {mode === "code" && codeSent && (
             <label className="block text-sm font-medium">
               Six-digit code
               <input
@@ -203,9 +289,9 @@ export function ClientPortal() {
           )}
           <div className="flex flex-wrap gap-3">
             <button disabled={busy} className="rounded-full bg-saffron px-5 py-3 text-sm font-bold text-navy disabled:opacity-60">
-              {busy ? "Please wait…" : codeSent ? "Verify and sign in" : "Email me a sign-in code"}
+              {busy ? "Please wait…" : mode === "password" ? "Sign in" : codeSent ? "Verify and sign in" : "Email me a sign-in code"}
             </button>
-            {codeSent && (
+            {mode === "code" && codeSent && (
               <button
                 type="button"
                 disabled={busy || cooldown > 0}
@@ -215,7 +301,7 @@ export function ClientPortal() {
                 {cooldown > 0 ? `Resend code in ${cooldown}s` : "Resend code"}
               </button>
             )}
-            {codeSent && (
+            {mode === "code" && codeSent && (
               <button
                 type="button"
                 onClick={() => { setCodeSent(false); setCode(""); setNotice(""); setError(""); }}
@@ -225,6 +311,15 @@ export function ClientPortal() {
               </button>
             )}
           </div>
+          {mode === "password" && (
+            <p className="text-sm text-muted">
+              Forgot your password or do not have one yet?{" "}
+              <button type="button" onClick={() => { setMode("code"); setError(""); }} className="font-semibold text-navy underline">
+                Sign in with an email code
+              </button>
+              , then set a new password inside the portal.
+            </p>
+          )}
         </form>
       </section>
     );
@@ -254,6 +349,30 @@ export function ClientPortal() {
         </dl>
       </div>
       {error && <p role="alert" className="card text-sm text-red-700">{error}</p>}
+      <div className="card">
+        <h2 className="text-xl font-semibold">{profile.has_password ? "Change your password" : "Create a password"}</h2>
+        <p className="mt-1 text-sm text-muted">
+          {profile.has_password
+            ? "Your password is set. Email-code sign-in still works any time. Changing it signs out your other devices."
+            : "Optional. Sign in faster next time with your email and a password. Email-code sign-in will still work."}
+        </p>
+        {passwordNotice && <p role="status" className="mt-3 rounded-xl bg-navy/5 p-3 text-sm text-navy">{passwordNotice}</p>}
+        <form onSubmit={savePassword} className="mt-4 grid gap-3 sm:grid-cols-2">
+          <label className="block text-sm font-medium">
+            New password (at least 10 characters)
+            <input type="password" required minLength={10} maxLength={128} autoComplete="new-password" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} className="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2" />
+          </label>
+          <label className="block text-sm font-medium">
+            Type it again
+            <input type="password" required minLength={10} maxLength={128} autoComplete="new-password" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} className="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2" />
+          </label>
+          <div className="sm:col-span-2">
+            <button disabled={busy} className="rounded-full bg-saffron px-5 py-2.5 text-sm font-bold text-navy disabled:opacity-60">
+              {busy ? "Saving…" : profile.has_password ? "Change password" : "Save password"}
+            </button>
+          </div>
+        </form>
+      </div>
       <div className="card flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="text-xl font-semibold">Need something else?</h2>

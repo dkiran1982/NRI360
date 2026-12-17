@@ -6,6 +6,8 @@ const INTERNAL_TOKEN = process.env.INTERNAL_TOKEN || "";
 const routes: Record<string, string> = {
   "auth/request-code": "POST",
   "auth/verify-code": "POST",
+  "auth/login-password": "POST",
+  "auth/set-password": "POST",
   "auth/me": "GET",
   "auth/logout": "POST",
   submissions: "GET",

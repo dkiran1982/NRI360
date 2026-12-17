@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime, timezone
 
-from sqlalchemy import JSON, Boolean, DateTime, ForeignKey, Index, String, Text, Uuid
+from sqlalchemy import JSON, Boolean, DateTime, ForeignKey, Index, Integer, String, Text, Uuid
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .db import Base
@@ -23,8 +23,16 @@ class Client(Base):
     contact_pref: Mapped[str] = mapped_column(String(20), default="WhatsApp")
     city: Mapped[str] = mapped_column(String(120), default="")
     visa_status: Mapped[str] = mapped_column(String(40), default="Other")
+    # Optional portal password. Email-code sign-in always works and is how a password is created or reset.
+    password_hash: Mapped[str | None] = mapped_column(String(256), nullable=True)
+    password_failed_attempts: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    password_locked_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+    @property
+    def has_password(self) -> bool:
+        return bool(self.password_hash)
 
     intakes: Mapped[list["Intake"]] = relationship(back_populates="client", cascade="all, delete-orphan")
 
