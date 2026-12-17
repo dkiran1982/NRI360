@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { ButtonLink, CtaBand, FaqList, SectionHead, ServiceCard } from "@/components/ui";
-import { Logo } from "@/components/Logo";
 import { VerticalSlides } from "@/components/VerticalSlides";
 import { homeSlides } from "@/lib/home-slides";
-import { CrossBorderArc, IconTile, ProcessTimeline, StatStrip, audienceIcon, pillarIcon } from "@/components/visuals";
+import { HomeHeroArt, IconTile, ProcessTimeline, StatStrip, audienceIcon, pillarIcon } from "@/components/visuals";
 import { allPillars, pillars, services, servicesByPillar, verticals, type Pillar } from "@/lib/services";
 import { audiences, generalFaqs, steps } from "@/lib/content";
 import { site } from "@/lib/site";
@@ -30,15 +29,9 @@ export default function Home() {
               One coordinated plan <span className="px-2 text-saffron-ink">·</span> US + India perspective <span className="px-2 text-saffron-ink">·</span> Licensed partners where needed
             </p>
           </div>
-          <div className="hero-panel rounded-3xl p-8 md:p-10">
-            <div className="flex flex-col items-center gap-1">
-              <Logo size={64} alt="" />
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-saffron-ink">One plan</p>
-            </div>
-            <div className="mt-2">
-              <CrossBorderArc nodes={["career", "education", "wealth", "immigration"]} />
-            </div>
-            <ul className="mt-8 grid grid-cols-2 gap-2 text-sm">
+          <div className="hero-panel rounded-3xl p-4 md:p-6">
+            <HomeHeroArt />
+            <ul className="mt-6 grid grid-cols-2 gap-2 text-sm">
               {order.map((p) => (
                 <li key={p}>
                   <a href={pillars[p].href} className="block rounded-xl border border-line px-3 py-2 text-center text-sm font-medium text-navy transition hover:border-saffron hover:bg-paper hover:text-navy-deep">
