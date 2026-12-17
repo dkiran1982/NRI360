@@ -165,3 +165,40 @@ def notify_client_confirmation(*, name: str, email: str, services: list[str]) ->
         "NRI360 coordinates services with licensed professional partners. It does not give legal, tax or investment advice.",
     ]
     _send(_clean(email), "We received your request | NRI360", "\n".join(lines), s, reply_to=contact)
+
+
+def notify_service_decision(*, name: str, email: str, service: str, decision: str) -> None:
+    """Tell the client when staff approve or decline one of the services they requested. The staff note is never included."""
+    s = get_settings()
+    first = _clean(name, 80).split(" ")[0] or "there"
+    label = service_label(service)
+    contact = (s.contact_email or s.admin_notify_email or "").strip()
+    wa = whatsapp_link(s, [service])
+    portal = f"{(s.site_url or '').rstrip('/')}/portal" if s.site_url else ""
+    if decision == "approved":
+        subject = f"Your request was approved: {label} | NRI360"
+        lines = [
+            f"Hello {first},",
+            "",
+            f"Good news: your request for {label} has been approved.",
+            "",
+            "What happens next: your NRI360 coordinator will contact you to plan the next step.",
+        ]
+        if portal:
+            lines.append(f"You can also sign in to your client portal and message your team about this service: {portal}")
+    else:
+        subject = f"An update on your request: {label} | NRI360"
+        lines = [
+            f"Hello {first},",
+            "",
+            f"Thank you for your interest in {label}. We are not able to take this request forward as submitted.",
+            "",
+            "If you would like to talk it through or consider other options, please contact us.",
+        ]
+    lines += ["", "Reach us:"]
+    if wa:
+        lines.append(f"  WhatsApp: {wa}")
+    if contact:
+        lines.append(f"  Email: {contact}")
+    lines += ["", "Please do not send ID, card or account numbers by email or message.", "", "NRI360"]
+    _send(_clean(email), subject, "\n".join(lines), s, reply_to=contact)

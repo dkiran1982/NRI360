@@ -2,13 +2,14 @@ import uuid
 from datetime import datetime, timezone
 from typing import Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Request
 from sqlalchemy import and_, delete, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from ..access import managed_services
+from ..notify import notify_service_decision
 from ..admin_auth import require_current_admin
 from ..case_helpers import (
     SERVICE_DETAILS,
@@ -216,6 +217,7 @@ async def decide_service_request(
     intake_id: uuid.UUID,
     service_request_id: uuid.UUID,
     body: ServiceDecisionIn,
+    background: BackgroundTasks,
     session: AsyncSession = Depends(get_session),
     admin: AdminUser = Depends(require_current_admin),
 ):
@@ -245,6 +247,11 @@ async def decide_service_request(
         )
         await session.commit()
         await session.refresh(service_request)
+        # Only when the decision actually changed, so re-saving the same choice never re-emails the client.
+        background.add_task(
+            notify_service_decision, name=intake.client.name, email=intake.client.email,
+            service=service_request.service, decision=body.approval_status,
+        )
 
     _, visible_services = await admin_intake(session, intake_id, admin)
     return consultation_payload(intake, visible_services)
