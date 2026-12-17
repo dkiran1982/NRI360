@@ -21,15 +21,31 @@ MAX_BYTES = 10 * 1024 * 1024
 MAX_FILES_PER_SERVICE = 20
 MAX_UPLOADS_PER_10_MIN = 15
 
-# extension -> (content type served back, required leading bytes)
+# extension -> content type served back. The file's own leading bytes must match (see signature_ok).
 ALLOWED = {
-    ".pdf": ("application/pdf", b"%PDF-"),
-    ".jpg": ("image/jpeg", b"\xff\xd8\xff"),
-    ".jpeg": ("image/jpeg", b"\xff\xd8\xff"),
-    ".png": ("image/png", b"\x89PNG\r\n\x1a\n"),
-    ".docx": ("application/vnd.openxmlformats-officedocument.wordprocessingml.document", b"PK\x03\x04"),
+    ".pdf": "application/pdf",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".png": "image/png",
+    ".webp": "image/webp",
+    ".heic": "image/heic",
+    ".heif": "image/heif",
 }
-ALLOWED_LABEL = "PDF, JPG, PNG or Word (.docx)"
+ALLOWED_LABEL = "PDF or photo (JPG, PNG, WebP or HEIC)"
+
+
+def signature_ok(ext: str, data: bytes) -> bool:
+    if ext == ".pdf":
+        return data.startswith(b"%PDF-")
+    if ext in (".jpg", ".jpeg"):
+        return data.startswith(b"\xff\xd8\xff")
+    if ext == ".png":
+        return data.startswith(b"\x89PNG\r\n\x1a\n")
+    if ext == ".webp":
+        return data[:4] == b"RIFF" and data[8:12] == b"WEBP"
+    if ext in (".heic", ".heif"):  # ISO base media file: size, "ftyp", then a HEIF brand
+        return data[4:8] == b"ftyp" and data[8:12] in (b"heic", b"heix", b"hevc", b"hevx", b"heim", b"heis", b"mif1", b"msf1")
+    return False
 
 
 def clean_filename(raw: str) -> str:
@@ -49,8 +65,8 @@ def validate(filename: str, data: bytes) -> tuple[str, str]:
         raise HTTPException(422, "The file is empty.")
     if len(data) > MAX_BYTES:
         raise HTTPException(413, f"The file is too large. The limit is {MAX_BYTES // (1024 * 1024)} MB.")
-    content_type, magic = ALLOWED[ext]
-    if not data.startswith(magic):
+    content_type = ALLOWED[ext]
+    if not signature_ok(ext, data):
         raise HTTPException(415, "The file content does not match its type. Upload a real " + ALLOWED_LABEL + " file.")
     return name, content_type
 

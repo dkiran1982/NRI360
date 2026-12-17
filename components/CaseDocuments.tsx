@@ -133,7 +133,7 @@ export function CaseDocuments({
                 {busy ? "Uploading…" : "Upload documents"}
               </button>
               <p className="text-xs leading-5 text-muted">
-                PDF, JPG, PNG or Word (.docx), up to 10 MB each. Files are encrypted and visible only to you and the NRI360 team handling this service.
+                PDF or photos (JPG, PNG, WebP, HEIC), up to 10 MB each. Files are encrypted and visible only to you and the NRI360 team handling this service.
               </p>
             </div>
           ) : (

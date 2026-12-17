@@ -93,6 +93,8 @@ async def test_rejects_bad_files(client, monkeypatch):
         ("fake.pdf", b"\x89PNG\r\n\x1a\nnot a pdf", 415),  # content does not match the extension
         ("empty.pdf", b"", 422),
         ("noext", PDF, 415),
+        ("resume.docx", b"PK\x03\x04word", 415),  # Word files are not accepted
+        ("fake.heic", b"\xff\xd8\xff\xe0jpeg", 415),
     ]:
         r = await client.post(c["base"], headers=up(c, name=name), content=data)
         assert r.status_code == code, (name, r.status_code, r.text)
@@ -174,3 +176,16 @@ async def test_tampered_or_missing_file_is_not_served(client, monkeypatch):
     path = next(Path(get_settings().upload_dir).rglob("*.bin"))
     path.write_bytes(path.read_bytes()[:-5] + b"XXXXX")  # corrupt the ciphertext
     assert (await client.get(f"{c['base']}/{doc['id']}/download", headers=c["headers"])).status_code == 404
+
+
+async def test_photos_from_phones_are_accepted(client, monkeypatch):
+    c = await setup_case(client, monkeypatch)
+    samples = {
+        "photo.jpg": b"\xff\xd8\xff\xe0\x00\x10JFIF",
+        "scan.png": b"\x89PNG\r\n\x1a\n" + b"0" * 20,
+        "web.webp": b"RIFF\x10\x00\x00\x00WEBPVP8 ",
+        "IMG_0001.HEIC": b"\x00\x00\x00\x18ftypheic\x00\x00\x00\x00mif1heic",
+    }
+    for name, data in samples.items():
+        r = await client.post(c["base"], headers=up(c, name=name), content=data)
+        assert r.status_code == 201, (name, r.text)
