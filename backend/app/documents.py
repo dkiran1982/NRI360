@@ -5,9 +5,11 @@ in a private directory. They are only ever served through authenticated endpoint
 """
 import base64
 import hashlib
+import io
 import os
 import re
 import uuid
+import zipfile
 from pathlib import Path
 
 from cryptography.fernet import Fernet, InvalidToken
@@ -30,8 +32,43 @@ ALLOWED = {
     ".webp": "image/webp",
     ".heic": "image/heic",
     ".heif": "image/heif",
+    ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    ".doc": "application/msword",
+    ".pptx": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    ".ppt": "application/vnd.ms-powerpoint",
+    ".txt": "text/plain",
 }
-ALLOWED_LABEL = "PDF or photo (JPG, PNG, WebP or HEIC)"
+ALLOWED_LABEL = "PDF, photo (JPG, PNG, WebP, HEIC), Word, PowerPoint or text file"
+OLE_MAGIC = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"  # legacy .doc / .ppt container
+MAX_UNZIPPED = 100 * 1024 * 1024  # guards against zip bombs in .docx / .pptx
+
+
+def _office_zip_ok(data: bytes, marker: str) -> bool:
+    """A real .docx/.pptx is a zip whose parts include word/document.xml or ppt/presentation.xml."""
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            infos = z.infolist()
+            if len(infos) > 5000 or sum(i.file_size for i in infos) > MAX_UNZIPPED:
+                return False
+            return marker in {i.filename for i in infos}
+    except (zipfile.BadZipFile, RuntimeError, OSError):
+        return False
+
+
+def _plain_text_ok(data: bytes) -> bool:
+    if data.startswith((b"\xff\xfe", b"\xfe\xff")):  # UTF-16 byte order mark
+        return True
+    if b"\x00" in data:
+        return False
+    try:
+        data.decode("utf-8")
+        return True
+    except UnicodeDecodeError:
+        try:
+            data.decode("cp1252")
+            return True
+        except UnicodeDecodeError:
+            return False
 
 
 def signature_ok(ext: str, data: bytes) -> bool:
@@ -45,6 +82,14 @@ def signature_ok(ext: str, data: bytes) -> bool:
         return data[:4] == b"RIFF" and data[8:12] == b"WEBP"
     if ext in (".heic", ".heif"):  # ISO base media file: size, "ftyp", then a HEIF brand
         return data[4:8] == b"ftyp" and data[8:12] in (b"heic", b"heix", b"hevc", b"hevx", b"heim", b"heis", b"mif1", b"msf1")
+    if ext == ".docx":
+        return _office_zip_ok(data, "word/document.xml")
+    if ext == ".pptx":
+        return _office_zip_ok(data, "ppt/presentation.xml")
+    if ext in (".doc", ".ppt"):
+        return data.startswith(OLE_MAGIC)
+    if ext == ".txt":
+        return _plain_text_ok(data)
     return False
 
 

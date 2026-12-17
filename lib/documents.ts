@@ -1,6 +1,6 @@
 // Client-side checks for document uploads. The API enforces the same rules; these just give instant feedback.
 export const MAX_BYTES = 10 * 1024 * 1024;
-export const ALLOWED_EXTENSIONS = [".pdf", ".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif"];
+export const ALLOWED_EXTENSIONS = [".pdf", ".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".docx", ".doc", ".pptx", ".ppt", ".txt"];
 export const ACCEPT = ALLOWED_EXTENSIONS.join(",");
 
 export function formatBytes(bytes: number): string {
@@ -13,7 +13,7 @@ export function formatBytes(bytes: number): string {
 export function validateFile(file: { name: string; size: number }): string {
   const dot = file.name.lastIndexOf(".");
   const ext = dot >= 0 ? file.name.slice(dot).toLowerCase() : "";
-  if (!ALLOWED_EXTENSIONS.includes(ext)) return "This file type is not allowed. Use a PDF or a photo (JPG, PNG, WebP or HEIC).";
+  if (!ALLOWED_EXTENSIONS.includes(ext)) return "This file type is not allowed. Use a PDF, photo, Word, PowerPoint or text file.";
   if (file.size === 0) return "The file is empty.";
   if (file.size > MAX_BYTES) return "The file is too large. The limit is 10 MB.";
   return "";

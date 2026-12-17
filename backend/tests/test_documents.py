@@ -93,7 +93,9 @@ async def test_rejects_bad_files(client, monkeypatch):
         ("fake.pdf", b"\x89PNG\r\n\x1a\nnot a pdf", 415),  # content does not match the extension
         ("empty.pdf", b"", 422),
         ("noext", PDF, 415),
-        ("resume.docx", b"PK\x03\x04word", 415),  # Word files are not accepted
+        ("resume.docx", b"PK\x03\x04word", 415),  # a zip header alone is not a Word file
+        ("macro.docm", b"PK\x03\x04", 415),  # macro-enabled Office files are not accepted
+        ("binary.txt", b"abc\x00\x01\x02def", 415),  # a .txt must be text
         ("fake.heic", b"\xff\xd8\xff\xe0jpeg", 415),
     ]:
         r = await client.post(c["base"], headers=up(c, name=name), content=data)
@@ -189,3 +191,51 @@ async def test_photos_from_phones_are_accepted(client, monkeypatch):
     for name, data in samples.items():
         r = await client.post(c["base"], headers=up(c, name=name), content=data)
         assert r.status_code == 201, (name, r.text)
+
+
+def make_zip(*names):
+    import io
+    import zipfile
+
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as z:
+        for name in names:
+            z.writestr(name, "<xml/>")
+    return buffer.getvalue()
+
+
+async def test_word_powerpoint_and_text_files_are_accepted(client, monkeypatch):
+    c = await setup_case(client, monkeypatch)
+    samples = {
+        "cv.docx": make_zip("[Content_Types].xml", "word/document.xml"),
+        "deck.pptx": make_zip("[Content_Types].xml", "ppt/presentation.xml"),
+        "old.doc": b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1" + b"0" * 40,
+        "old.ppt": b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1" + b"0" * 40,
+        "notes.txt": "My notes, with unicode: \u0c24\u0c46\u0c32\u0c41\u0c17\u0c41".encode("utf-8"),
+    }
+    for name, data in samples.items():
+        r = await client.post(c["base"], headers=up(c, name=name), content=data)
+        assert r.status_code == 201, (name, r.text)
+    got = await client.get(f"{c['base']}/{(await client.get(c['base'], headers=c['headers'])).json()[-1]['id']}/download", headers=c["headers"])
+    assert got.headers["content-type"].startswith("text/plain") and got.headers["content-disposition"].startswith("attachment;")
+
+
+async def test_office_files_must_really_be_office_files(client, monkeypatch):
+    c = await setup_case(client, monkeypatch)
+    wrong_kind = make_zip("[Content_Types].xml", "ppt/presentation.xml")  # a PowerPoint named .docx
+    assert (await client.post(c["base"], headers=up(c, name="x.docx"), content=wrong_kind)).status_code == 415
+    assert (await client.post(c["base"], headers=up(c, name="x.pptx"), content=b"PK\x03\x04 not really a zip")).status_code == 415
+    assert (await client.post(c["base"], headers=up(c, name="x.doc"), content=b"just text")).status_code == 415
+
+
+def test_zip_bomb_is_refused():
+    import io
+    import zipfile
+
+    from app import documents
+
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("word/document.xml", b"0" * (110 * 1024 * 1024))  # tiny when compressed, 110 MB when opened
+    assert len(buffer.getvalue()) < 1024 * 1024
+    assert documents.signature_ok(".docx", buffer.getvalue()) is False

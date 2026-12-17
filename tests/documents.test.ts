@@ -3,8 +3,8 @@ import { test } from "node:test";
 import { formatBytes, validateFile } from "../lib/documents";
 
 test("accepts the allowed types and rejects the rest", () => {
-  for (const name of ["a.pdf", "b.JPG", "c.jpeg", "d.png", "e.webp", "IMG_0001.HEIC", "f.heif"]) assert.equal(validateFile({ name, size: 1000 }), "");
-  for (const name of ["a.exe", "b.html", "c.zip", "noextension", "d.pdf.exe", "resume.docx"]) assert.notEqual(validateFile({ name, size: 1000 }), "");
+  for (const name of ["a.pdf", "b.JPG", "c.jpeg", "d.png", "e.webp", "IMG_0001.HEIC", "f.heif", "cv.docx", "old.DOC", "deck.pptx", "old.ppt", "notes.txt"]) assert.equal(validateFile({ name, size: 1000 }), "");
+  for (const name of ["a.exe", "b.html", "c.zip", "noextension", "d.pdf.exe", "macro.docm", "deck.pptm", "sheet.xlsx"]) assert.notEqual(validateFile({ name, size: 1000 }), "");
 });
 
 test("enforces the size limit and rejects empty files", () => {
