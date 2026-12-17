@@ -1,13 +1,15 @@
 import logging
+from datetime import datetime, timedelta, timezone
 
 import httpx
 from fastapi import APIRouter, BackgroundTasks, Depends, Request
 from fastapi.responses import JSONResponse
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..config import get_settings
 from ..db import get_session
+from ..notify import notify_client_confirmation, notify_new_request
 from ..models import Client, Intake, IntakeService
 from ..schemas import IntakeCreated, IntakeIn, looks_sensitive
 from ..security import client_ip, hash_ip, limiter, require_internal_token
@@ -52,6 +54,7 @@ async def create_intake(
     email = body.email.lower()
     client = (await session.execute(select(Client).where(Client.email == email))).scalar_one_or_none()
     details = body.details()
+    existing = client is not None
     if client is None:
         client = Client(
             email=email, name=body.name, phone=body.phone, contact_pref=body.contactPref,
@@ -72,6 +75,14 @@ async def create_intake(
         if body.contactPref != client.contact_pref:
             details["submittedContactPref"] = body.contactPref
 
+    # Confirmation email goes to whatever address was typed, so cap it: at most one per client per hour.
+    recent_before = 0
+    if existing:
+        since = datetime.now(timezone.utc) - timedelta(hours=1)
+        recent_before = (await session.execute(
+            select(func.count()).select_from(Intake).where(Intake.client_id == client.id, Intake.created_at > since)
+        )).scalar_one()
+
     intake = Intake(
         client=client,
         details=details,
@@ -88,4 +99,11 @@ async def create_intake(
     await session.commit()
 
     background.add_task(notify, str(intake.id), body.services, body.status)
+    background.add_task(
+        notify_new_request, name=body.name, email=email, phone=body.phone, contact_pref=body.contactPref,
+        visa_status=body.status, urgency=body.urgency, plan=body.plan or "", source=body.source or "",
+        services=list(body.services), existing_client=existing,
+    )
+    if recent_before == 0:
+        background.add_task(notify_client_confirmation, name=body.name, email=email, services=list(body.services))
     return IntakeCreated(id=intake.id)

@@ -1,4 +1,4 @@
-from .conftest import ADMIN, INTERNAL
+from .conftest import ADMIN, INTERNAL, REAL_SEND
 
 
 async def test_creates_intake_and_client(client, valid):
@@ -153,3 +153,95 @@ async def test_ivy_free_text_is_screened_for_sensitive_numbers(client, valid):
     body = {**valid, "services": ["ivy-league-pathway"], "ivyFocus": "ssn 123-45-6789"}
     r = await client.post("/v1/intake", json=body, headers=INTERNAL)
     assert r.status_code == 422
+
+
+async def test_new_request_emails_the_admin_without_the_message(client, valid, monkeypatch):
+    from app import notify
+
+    sent = []
+    monkeypatch.setattr(notify, "send_admin_email", lambda subject, body, settings=None: sent.append((subject, body)) or True)
+    r = await client.post("/v1/intake", json={**valid, "message": "private story about my case"}, headers=INTERNAL)
+    assert r.status_code == 200
+    assert len(sent) == 1
+    subject, body = sent[0]
+    assert "Test User" in subject
+    assert "test@example.com" in body and "Career orchestration" in body
+    assert "private story" not in body  # free text stays behind the admin login
+    assert "A new client" in body
+
+
+async def test_repeat_request_is_marked_existing_and_honeypot_sends_nothing(client, valid, monkeypatch):
+    from app import notify
+
+    sent = []
+    monkeypatch.setattr(notify, "send_admin_email", lambda subject, body, settings=None: sent.append(body) or True)
+    await client.post("/v1/intake", json=valid, headers=INTERNAL)
+    await client.post("/v1/intake", json=valid, headers=INTERNAL)
+    await client.post("/v1/intake", json={**valid, "website": "http://spam.example"}, headers=INTERNAL)
+    assert len(sent) == 2
+    assert "A new client" in sent[0] and "An existing client" in sent[1]
+
+
+async def test_mail_failure_never_breaks_the_submission(client, valid, monkeypatch):
+    import smtplib
+
+    from app import notify
+
+    def boom(*a, **k):
+        raise smtplib.SMTPException("down")
+
+    monkeypatch.setattr(notify, "_send", REAL_SEND)  # exercise the real sender against a broken SMTP server
+    monkeypatch.setattr(notify.smtplib, "SMTP", boom)
+    monkeypatch.setattr(notify.get_settings(), "admin_notify_email", "owner@example.com")
+    r = await client.post("/v1/intake", json=valid, headers=INTERNAL)
+    assert r.status_code == 200 and r.json()["ok"] is True
+
+
+def test_subject_cannot_inject_headers():
+    from app.notify import _clean
+
+    assert "\n" not in _clean("Evil\r\nBcc: x@y.z") and "\r" not in _clean("a\r\nb")
+
+
+async def test_client_gets_confirmation_with_services_whatsapp_and_admin_email(client, valid, monkeypatch):
+    from app import notify
+
+    sent = []
+    s = notify.get_settings()
+    monkeypatch.setattr(s, "whatsapp_number", "+1 (214) 892-0160")
+    monkeypatch.setattr(s, "contact_email", "admin@nri360.test")
+    monkeypatch.setattr(notify, "_send", lambda to, subject, body, settings, reply_to="": sent.append((to, subject, body, reply_to)) or True)
+    r = await client.post("/v1/intake", json=valid, headers=INTERNAL)
+    assert r.status_code == 200
+    mails = {m[0]: m for m in sent}
+    to, subject, body, reply_to = mails["test@example.com"]
+    assert "Career orchestration" in body and "Rental management" in body  # readable service names, not slugs
+    assert "https://wa.me/12148920160?text=" in body
+    assert "admin@nri360.test" in body and reply_to == "admin@nri360.test"
+    assert "If you did not submit this request" in body
+
+
+async def test_confirmation_is_capped_to_one_per_client_per_hour(client, valid, monkeypatch):
+    from app import notify
+
+    sent = []
+    monkeypatch.setattr(notify, "_send", lambda to, subject, body, settings, reply_to="": sent.append(to) or True)
+    for _ in range(3):
+        await client.post("/v1/intake", json=valid, headers=INTERNAL)
+    assert sent.count("test@example.com") == 1
+
+
+async def test_honeypot_sends_no_confirmation(client, valid, monkeypatch):
+    from app import notify
+
+    sent = []
+    monkeypatch.setattr(notify, "_send", lambda *a, **k: sent.append(a) or True)
+    await client.post("/v1/intake", json={**valid, "website": "x"}, headers=INTERNAL)
+    assert sent == []
+
+
+def test_every_service_has_a_readable_label():
+    from app.notify import SERVICE_LABELS
+    from app.schemas import SERVICES
+
+    assert set(SERVICE_LABELS) == SERVICES

@@ -38,6 +38,10 @@ services:
       SMTP_FROM_NAME: ${SMTP_FROM_NAME:-NRI360}
       SMTP_USE_SSL: ${SMTP_USE_SSL:-false}
       INTAKE_WEBHOOK_URL: ${INTAKE_WEBHOOK_URL:-}
+      ADMIN_NOTIFY_EMAIL: ${ADMIN_NOTIFY_EMAIL:-${NEXT_PUBLIC_CONTACT_EMAIL:-}}
+      SITE_URL: ${NEXT_PUBLIC_SITE_URL:-}
+      CONTACT_EMAIL: ${NEXT_PUBLIC_CONTACT_EMAIL:-}
+      WHATSAPP_NUMBER: ${NEXT_PUBLIC_WHATSAPP_NUMBER:-}
     # Reachable from the server itself only (for admin access over an SSH tunnel). Never public.
     ports:
       - "127.0.0.1:8000:8000"

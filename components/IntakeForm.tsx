@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { site } from "@/lib/site";
 import { getProfileApproach, serviceGroups, statuses, type ProfileApproach } from "@/lib/intake";
 
 type Errors = Record<string, string>;
@@ -86,10 +87,25 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
     }
   }
 
+  const waDigits = site.whatsapp.replace(/\D/g, "");
+  const labelByValue = new Map(serviceGroups.flatMap((g) => g.options.map((o) => [o.value, o.label] as const)));
+  const pickedLabels = picked.map((v) => labelByValue.get(v) || v);
+
   if (state === "done") {
     return (
       <section aria-labelledby="profile-approach-title" className="rounded-2xl border border-line bg-white p-6 text-ink shadow-lg">
         <p role="status" className="text-sm font-semibold text-saffron-ink">{msg}</p>
+        <p className="mt-2 text-sm text-muted">We also emailed you a confirmation with the services you chose.</p>
+        {waDigits && (
+          <a
+            href={`https://wa.me/${waDigits}?text=${encodeURIComponent(`Hello NRI360, I just requested a consultation about: ${pickedLabels.join(", ")}.`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-flex items-center rounded-full bg-saffron px-5 py-2.5 text-sm font-bold text-navy-deep shadow-sm hover:brightness-95"
+          >
+            Message us on WhatsApp
+          </a>
+        )}
         <div className="mt-5">
           <p className="eyebrow">Based on your profile</p>
           <h2 id="profile-approach-title" className="mt-2 text-2xl font-bold">Suggested coordination approach</h2>

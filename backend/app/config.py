@@ -24,6 +24,13 @@ class Settings(BaseSettings):
     smtp_from_email: str = ""
     smtp_from_name: str = "NRI360"
     smtp_use_ssl: bool = False
+    # Where "new request" and "new client message" emails go (the owner/admin inbox). Empty disables them.
+    admin_notify_email: str = ""
+    # Public site address, used for links inside those emails.
+    site_url: str = ""
+    # Shown to clients in the confirmation email. whatsapp_number is digits with country code, e.g. 12148920160.
+    contact_email: str = ""
+    whatsapp_number: str = ""
     # Optional notification webhook (Slack, HubSpot workflow, Zapier) called after each new intake.
     intake_webhook_url: str = ""
 

@@ -10,7 +10,7 @@ from datetime import datetime, timedelta, timezone
 from email.message import EmailMessage
 from email.utils import formataddr
 
-from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request, Response, status
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -20,6 +20,7 @@ from ..admin_auth import hash_session_token, new_session_token
 from ..config import Settings, get_settings
 from ..case_helpers import activity_payload, client_intake, client_service, message_payload
 from ..db import get_session
+from ..notify import notify_client_message
 from ..models import CaseActivity, CaseMessage, Client, ClientLoginCode, ClientSession, Intake
 from ..schemas import (
     CaseActivityOut,
@@ -315,6 +316,7 @@ async def client_post_service_message(
     service_request_id: uuid.UUID,
     body: CaseMessageIn,
     request: Request,
+    background: BackgroundTasks,
     client: Client = Depends(require_current_client),
     session: AsyncSession = Depends(get_session),
 ):
@@ -335,6 +337,7 @@ async def client_post_service_message(
     )
     session.add(message)
     await session.commit()
+    background.add_task(notify_client_message, name=client.name, service=service_request.service)
     result = await session.execute(
         select(CaseMessage)
         .options(selectinload(CaseMessage.sender_admin), selectinload(CaseMessage.sender_client))
