@@ -76,21 +76,24 @@ export function Header() {
   return (
     <header className="sticky top-0 z-30 border-b border-white/10 bg-nav-deep/95 text-white shadow-lg shadow-nav-deep/10 backdrop-blur-xl">
       <div className="wrap flex items-center justify-between gap-4 py-3.5">
-        <Link href="/" aria-label="NRI360 home" onClick={closeMenus}>
-          <Logo alt="" />
-        </Link>
         <button
           type="button"
-          className="rounded-xl border border-white/25 px-3.5 py-2.5 text-sm font-semibold transition-colors hover:bg-white/10 lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/25 transition-colors hover:bg-white/10 focus-visible:outline-white lg:hidden"
           aria-expanded={open}
           aria-controls="site-nav"
+          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           onClick={() => {
             setOpen((o) => !o);
             setOpenMenu(null);
           }}
         >
-          {open ? "Close" : "Menu"}
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-6 w-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 6h16M4 12h16M4 18h16" />}
+          </svg>
         </button>
+        <Link href="/" aria-label="NRI360 home" onClick={closeMenus} className="ml-auto lg:ml-0">
+          <Logo alt="" />
+        </Link>
         <nav
           ref={navRef}
           id="site-nav"
