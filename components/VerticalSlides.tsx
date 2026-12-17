@@ -195,18 +195,9 @@ export function VerticalSlides({ slides }: { slides: HomeSlide[] }) {
   const [index, setIndex] = useState(0);
   const [hovering, setHovering] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
-  const [reduceMotion, setReduceMotion] = useState(false);
   const count = slides.length;
 
-  useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReduceMotion(query.matches);
-    update();
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
-  }, []);
-
-  const paused = userPaused || hovering || reduceMotion;
+  const paused = userPaused || hovering;
   const go = useCallback((next: number) => setIndex(((next % count) + count) % count), [count]);
 
   useEffect(() => {
@@ -250,7 +241,8 @@ export function VerticalSlides({ slides }: { slides: HomeSlide[] }) {
           </div>
         </div>
 
-        <div className="grid overflow-hidden rounded-3xl border border-line shadow-sm" aria-live={paused ? "polite" : "off"}>
+        <div className="overflow-hidden rounded-3xl border border-line shadow-sm" aria-live={paused ? "polite" : "off"}>
+          <div className="flex transition-transform duration-700 ease-in-out motion-reduce:transition-none" style={{ transform: `translateX(-${index * 100}%)` }}>
           {slides.map((slide, i) => {
             const Scene = scenes[slide.key];
             const active = i === index;
@@ -262,7 +254,7 @@ export function VerticalSlides({ slides }: { slides: HomeSlide[] }) {
                 aria-label={`${i + 1} of ${count}: ${slide.label}`}
                 aria-hidden={!active}
                 inert={!active}
-                className={`col-start-1 row-start-1 grid items-center gap-6 bg-gradient-to-br ${tints[slide.key]} p-6 transition-opacity duration-700 motion-reduce:transition-none md:grid-cols-[1fr_1.1fr] md:gap-10 md:p-10 ${active ? "opacity-100" : "pointer-events-none opacity-0"}`}
+                className={`grid w-full shrink-0 items-center gap-6 bg-gradient-to-br ${tints[slide.key]} p-6 md:grid-cols-[1fr_1.1fr] md:gap-10 md:p-10`}
               >
                 <div className="order-2 md:order-1">
                   <p className="eyebrow">{`0${i + 1} / 0${count}`}</p>
@@ -289,6 +281,7 @@ export function VerticalSlides({ slides }: { slides: HomeSlide[] }) {
               </article>
             );
           })}
+          </div>
         </div>
 
         <div className="mt-5 flex items-center justify-center gap-2" role="tablist" aria-label="Choose a vertical">
