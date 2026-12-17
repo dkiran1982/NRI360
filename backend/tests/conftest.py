@@ -14,7 +14,16 @@ from httpx import ASGITransport, AsyncClient  # noqa: E402
 
 from app.db import Base, engine  # noqa: E402
 from app.main import app  # noqa: E402
+from app.notify import _send as REAL_SEND  # noqa: E402
 from app.security import limiter  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def no_real_mail(monkeypatch):
+    """Tests never open an SMTP connection; notification tests install their own recorder."""
+    from app import notify
+
+    monkeypatch.setattr(notify, "_send", lambda *a, **k: True)
 
 
 @pytest.fixture(autouse=True)
