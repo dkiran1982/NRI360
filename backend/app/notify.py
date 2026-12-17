@@ -9,6 +9,7 @@ import ssl
 from email.message import EmailMessage
 from email.utils import formataddr
 
+from .catalog import SERVICE_NAMES
 from .config import Settings, get_settings
 
 log = logging.getLogger("nri360.notify")
@@ -19,25 +20,7 @@ def _clean(value: str, limit: int = 200) -> str:
     return " ".join(str(value).split())[:limit]
 
 
-SERVICE_LABELS = {
-    "career-orchestration": "Career orchestration",
-    "training-and-job-search": "Training and job search",
-    "pr-and-digital-marketing": "PR and digital marketing",
-    "admissions": "Undergraduate, master's, and PhD admissions",
-    "research-academic-projects": "Research and academic projects",
-    "ivy-league-pathway": "Pathway to Ivy League and top universities",
-    "wealth-management": "Wealth management (registered adviser partner)",
-    "financial-advocacy": "Financial advocacy",
-    "financial-management": "NRI accounts and tax coordination (CPA partner)",
-    "property-rental": "Rental management",
-    "property-buy": "Buying a property",
-    "property-sell": "Selling a property",
-    "property-maintenance": "Maintenance and inspections",
-    "immigration-coordination": "Immigration coordination (attorney-led)",
-    "visitor-visa": "B1/B2 visitor visa coordination (attorney-led)",
-    "eb1a-profile-orchestration": "EB-1A Profile Orchestration",
-    "niw-profile-building": "NIW Profile Building (green card, national interest waiver)",
-}
+SERVICE_LABELS = SERVICE_NAMES  # one name per service, from catalog.json
 
 
 def service_label(slug: str) -> str:

@@ -3,9 +3,10 @@ import { test } from "node:test";
 import { serviceGroups, serviceLabel } from "../lib/intake";
 import { approvalExplanation, approvalText, progressText } from "../lib/portal-text";
 
-test("every service shows its real name, never a title-cased slug", () => {
-  assert.equal(serviceLabel("niw-profile-building"), "NIW Profile Building (green card, national interest waiver)");
-  for (const group of serviceGroups) for (const o of group.options) assert.equal(serviceLabel(o.value), o.label);
+test("every service shows its one standard name, never a title-cased slug", () => {
+  assert.equal(serviceLabel("niw-profile-building"), "NIW Profile Building");
+  assert.equal(serviceLabel("pr-and-digital-marketing"), "PR and digital marketing");
+  for (const group of serviceGroups) for (const o of group.options) assert.ok(o.label.startsWith(serviceLabel(o.value)), o.value);
   assert.equal(serviceLabel("something-new"), "something-new");
 });
 

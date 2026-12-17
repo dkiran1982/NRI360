@@ -21,6 +21,7 @@ from ..admin_auth import (
     session_expiration,
     verify_password,
 )
+from ..catalog import SERVICE_SLUGS, VERTICAL_KEYS
 from ..access import ALL_SERVICES, ALL_VERTICALS, managed_services
 from ..config import get_settings
 from ..db import get_session
@@ -29,14 +30,8 @@ from ..security import client_ip, limiter, require_internal_token
 
 CommentStatus = Literal["pending", "approved", "rejected"]
 AdminRole = Literal["owner", "super_user", "admin"]
-Vertical = Literal["career", "education", "wealth", "immigration"]
-Service = Literal[
-    "career-orchestration", "admissions", "training-and-job-search", "pr-and-digital-marketing",
-    "wealth-management", "financial-advocacy", "financial-management",
-    "property-rental", "property-buy", "property-sell", "property-maintenance",
-    "immigration-coordination", "visitor-visa", "eb1a-profile-orchestration", "niw-profile-building",
-    "research-academic-projects", "ivy-league-pathway",
-]
+Vertical = Literal[VERTICAL_KEYS]  # type: ignore[valid-type]  # built from catalog.json
+Service = Literal[SERVICE_SLUGS]  # type: ignore[valid-type]  # built from catalog.json
 _USERNAME = re.compile(r"^[a-z0-9][a-z0-9._-]{2,63}$")
 _DUMMY_PASSWORD_HASH = hash_password("invalid-login-timing-password")
 

@@ -24,5 +24,5 @@ test("every service belongs to a known pillar and is offered in the intake form"
     if (s.slug !== "property-in-india") assert.ok(offered.has(s.slug), `${s.slug} missing from intake`);
   }
   const group = serviceGroups.find((g) => g.options.some((o) => o.value === "pr-and-digital-marketing"));
-  assert.equal(group?.group, "Community Media & Publicity");
+  assert.equal(group?.group, "PR Services");
 });

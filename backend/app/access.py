@@ -1,29 +1,9 @@
+from .catalog import SERVICES_BY_VERTICAL
 from .models import AdminUser
 from .schemas import SERVICES
 
-VERTICAL_SERVICES: dict[str, set[str]] = {
-    "career": {
-        "career-orchestration",
-        "training-and-job-search",
-        "pr-and-digital-marketing",
-    },
-    "education": {"admissions", "research-academic-projects", "ivy-league-pathway"},
-    "wealth": {
-        "wealth-management",
-        "financial-advocacy",
-        "financial-management",
-        "property-rental",
-        "property-buy",
-        "property-sell",
-        "property-maintenance",
-    },
-    "immigration": {
-        "immigration-coordination",
-        "visitor-visa",
-        "eb1a-profile-orchestration",
-        "niw-profile-building",
-    },
-}
+# Which services each vertical's super users oversee. Derived from catalog.json: edit the catalog, not this file.
+VERTICAL_SERVICES: dict[str, set[str]] = {key: set(services) for key, services in SERVICES_BY_VERTICAL.items()}
 
 ALL_VERTICALS = frozenset(VERTICAL_SERVICES)
 ALL_SERVICES = frozenset(SERVICES)

@@ -5,14 +5,14 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Logo } from "./Logo";
 import { nav } from "@/lib/site";
-import { pillars, serviceHref, servicesByPillar, type Pillar } from "@/lib/services";
+import { allPillars, pillars, serviceHref, servicesByPillar, type Pillar } from "@/lib/services";
 import { audiences, plans, resourceGuides } from "@/lib/content";
 import type { BlogPost } from "@/lib/blog";
 import { responseError } from "@/lib/blog";
 
-const pillarOrder: Pillar[] = ["career", "education", "wealth-property", "immigration", "media"];
+const pillarOrder: Pillar[] = allPillars;
 const mediaMenu = [
-  { title: "Media hub overview", text: "Community media and publicity for groups, businesses and professionals.", href: "/media" },
+  { title: "PR Services overview", text: "Community media and publicity for groups, businesses and professionals.", href: "/media" },
   { title: "What we coordinate", text: "Media relations, press materials, news articles, interviews, podcasts and news coverage.", href: "/media#coordinate" },
   { title: "Telugu channels, print and social", text: "The major Telugu satellite channels, newspapers and platforms we plan outreach around.", href: "/media#outlets" },
   { title: "PR and digital marketing", text: "The full service: strategy, outreach, content and performance reviews.", href: "/services/pr-and-digital-marketing" },

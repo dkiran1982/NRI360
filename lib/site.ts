@@ -17,7 +17,7 @@ export const disclaimer =
 
 export const nav = [
   { href: "/services", label: "Services" },
-  { href: "/media", label: "Media" },
+  { href: "/media", label: "PR Services" },
   { href: "/who-we-help", label: "Who we help" },
   { href: "/pricing", label: "Pricing" },
   { href: "/resources", label: "Resources" },
