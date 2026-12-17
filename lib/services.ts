@@ -1,5 +1,7 @@
-/** Four verticals (each has its own subdomain) plus the Media hub, which lives at /media on the main site. */
-export type Pillar = "career" | "education" | "wealth-property" | "immigration" | "media";
+import { catalogPages, catalogService, catalogVerticals, rootDomain, type VerticalKey } from "@/lib/catalog";
+
+/** Five verticals: four have their own subdomain landing page, and the Media hub lives at /media on the main site. */
+export type Pillar = VerticalKey;
 export type Vertical = Exclude<Pillar, "media">;
 
 export type CourseTrack = {
@@ -24,54 +26,28 @@ export type Service = {
   pricingKey?: string;
 };
 
-export const pillars: Record<Pillar, { label: string; title: string; text: string; host?: string; href: string }> = {
-  career: {
-    label: "Career Orchestration & Professional Growth",
-    title: "Build a career with direction",
-    text: "Career strategy, practical training, focused job-search support and professional visibility to help you grow.",
-    host: "careerorch.nri360hub.com",
-    href: "https://careerorch.nri360hub.com",
-  },
-  education: {
-    label: "Education & Admissions",
-    title: "Choose your next academic step",
-    text: "Make informed choices about programs, applications, funding and your future studies in the US.",
-    host: "edu.nri360hub.com",
-    href: "https://edu.nri360hub.com",
-  },
-  "wealth-property": {
-    label: "Wealth & Property Services",
-    title: "Plan across two countries",
-    text: "Coordinate wealth planning, financial matters and property in India with the right professional partners.",
-    host: "wealth.nri360hub.com",
-    href: "https://wealth.nri360hub.com",
-  },
-  immigration: {
-    label: "Immigration & Global Mobility",
-    title: "Navigate your next move",
-    text: "Coordinate immigration matters and long-term profile building with licensed attorney partners.",
-    host: "immi.nri360hub.com",
-    href: "https://immi.nri360hub.com",
-  },
-  media: {
-    label: "Community Media & Publicity",
-    title: "Help your story reach wider audiences",
-    text: "Coordinate publicity for community groups, businesses and professionals with media outlets and social platforms in India and the US.",
-    href: "/media",
-  },
-};
+/** Page copy only. The service's name and vertical come from the shared catalog (catalog/catalog.json). */
+type ServiceContent = Omit<Service, "pillar" | "name">;
+
+export const pillars = Object.fromEntries(
+  catalogVerticals.map((v) => {
+    const host = v.subdomain ? `${v.subdomain}.${rootDomain}` : undefined;
+    return [v.key, { label: v.label, title: v.title, text: v.text, host, href: host ? `https://${host}` : (v.path ?? "/") }];
+  }),
+) as Record<Pillar, { label: string; title: string; text: string; host?: string; href: string }>;
+
+/** Every vertical, in catalog order. */
+export const allPillars = catalogVerticals.map((v) => v.key) as Pillar[];
 
 /** The verticals that have their own subdomain landing page. */
-export const verticals = (Object.keys(pillars) as Pillar[]).filter((p): p is Vertical => p !== "media");
+export const verticals = allPillars.filter((p): p is Vertical => p !== "media");
 
 /** Where a service page lives: on its vertical's subdomain, or on the main site for the Media hub. */
 export const serviceHref = (p: Pillar, slug: string) => (pillars[p].host ? `${pillars[p].href}/services/${slug}` : `/services/${slug}`);
 
-export const services: Service[] = [
+const serviceContent: ServiceContent[] = [
   {
     slug: "career-orchestration",
-    pillar: "career",
-    name: "Career orchestration",
     summary:
       "A clear five-year career strategy connecting your strengths, target roles, skills and next moves, with regular reviews as your goals evolve.",
     intro:
@@ -110,8 +86,6 @@ export const services: Service[] = [
   },
   {
     slug: "admissions",
-    pillar: "education",
-    name: "Higher education and admissions",
     summary: "Personalized US undergraduate, master's and PhD admissions guidance, from program research and application planning to comparing offers.",
     intro:
       "A strong application starts with the right academic and personal fit, a realistic plan, and a clear way to tell your story. We help students and families navigate US undergraduate, master's and PhD admissions - from understanding goals, budget and timelines to researching programs, preparing applications and comparing offers.",
@@ -159,8 +133,6 @@ export const services: Service[] = [
   },
   {
     slug: "research-academic-projects",
-    pillar: "education",
-    name: "Research and academic projects",
     summary: "Mentor-style guidance to plan, carry out and present a research-oriented academic project of your own, from a focused question to a poster, paper or portfolio piece.",
     intro:
       "Faculty, admissions committees and employers value students who have done real research. A good project starts with a focused question, the right mentor and a plan you can finish. We help students and early-career researchers scope a research-oriented project, identify suitable faculty or lab connections, structure the work and present the results. The research, analysis, writing and authorship are always yours, and no outcome such as admission, publication or funding is guaranteed.",
@@ -216,8 +188,6 @@ export const services: Service[] = [
   },
   {
     slug: "ivy-league-pathway",
-    pillar: "education",
-    name: "Pathway to Ivy League and top universities",
     summary: "A long-term, student-led plan for applying to Ivy League and other highly selective universities, from course choices and activities to testing, essays and school lists.",
     intro:
       "Highly selective universities look for strong academics, real intellectual curiosity and sustained, authentic involvement. Those qualities take time to build, so the best results start early. We help students and families set realistic goals, plan coursework, testing, activities, research and summer experiences, and build a balanced school list and application calendar. The work, the essays and the story are always the student's own. Acceptance rates at these schools are very low, and no service can guarantee admission.",
@@ -273,8 +243,6 @@ export const services: Service[] = [
   },
   {
     slug: "training-and-job-search",
-    pillar: "career",
-    name: "Training and job search",
     summary:
       "Practical tech and Digital Marketing training for career advancement, restarting after a gap, starting a first career, or understanding technology applications in your business.",
     intro:
@@ -336,8 +304,6 @@ export const services: Service[] = [
   },
   {
     slug: "pr-and-digital-marketing",
-    pillar: "media",
-    name: "PR and digital marketing",
     summary: "Build a credible public profile and reach the right audiences with a connected PR and digital marketing plan.",
     intro:
       "Public relations builds trust and visibility through earned media, thought leadership and community relationships. Digital marketing helps the right audiences find and engage with you online. We shape a connected plan for professionals growing their reputation and businesses building awareness and inquiries.",
@@ -378,8 +344,6 @@ export const services: Service[] = [
   },
   {
     slug: "wealth-management",
-    pillar: "wealth-property",
-    name: "Wealth management",
     summary:
       "A two-country wealth plan that accounts for the chance you move back, with investment advice from our registered adviser partner.",
     intro:
@@ -413,8 +377,6 @@ export const services: Service[] = [
   },
   {
     slug: "financial-advocacy",
-    pillar: "wealth-property",
-    name: "Financial advocacy",
     summary:
       "Case-by-case administrative coordination for stuck banking, transfer, refund, insurance and paperwork issues in India, with clear follow-up and no outcome guarantees.",
     intro:
@@ -462,8 +424,6 @@ export const services: Service[] = [
   },
   {
     slug: "financial-management",
-    pillar: "wealth-property",
-    name: "Financial management",
     summary: "Cross-border coordination for US and India accounts, transfers, reporting calendars and household cash flow, with qualified professionals providing tax and investment advice.",
     intro:
       "When your finances span the US and India, account paperwork, transfer timing and reporting dates can be hard to keep in one view. We help organize records, coordinate bank and professional follow-ups, and build a practical household cash-flow picture. Banks make account and transfer decisions; CPAs or Enrolled Agents handle tax advice and filings, and a registered adviser handles investment advice.",
@@ -509,8 +469,6 @@ export const services: Service[] = [
   },
   {
     slug: "property-in-india",
-    pillar: "wealth-property",
-    name: "Property in India",
     summary: "Coordinated support for buying, renting, managing and selling residential property in India through an on-the-ground partner.",
     intro:
       "Buying, renting out, maintaining or selling a home in India from the US can involve many local moving parts. We coordinate with an on-the-ground real-estate partner, help organize decisions and approvals, and keep you informed with clear updates. Service availability varies by city; independent legal and tax professionals handle title, transaction advice and tax matters.",
@@ -562,8 +520,6 @@ export const services: Service[] = [
   },
   {
     slug: "immigration-coordination",
-    pillar: "immigration",
-    name: "Immigration coordination",
     summary:
       "Keep immigration documents, agreed milestones and communication organized while licensed attorneys provide legal advice and handle filings.",
     intro:
@@ -607,8 +563,6 @@ export const services: Service[] = [
   },
   {
     slug: "eb1a-profile-orchestration",
-    pillar: "immigration",
-    name: "EB-1A Profile Orchestration",
     summary: "A long-term, evidence-led plan to develop and organize an authentic EB-1A profile for attorney review.",
     intro:
       "A strong EB-1A profile is built from genuine achievements, credible evidence and a clear account of their significance. We help map your record, plan meaningful next steps and organize supporting evidence for your licensed immigration attorney. Our ideal goal is a coherent profile prepared to support a strong final-merits determination; only USCIS decides the case, and approval is never guaranteed.",
@@ -651,8 +605,6 @@ export const services: Service[] = [
   },
   {
     slug: "niw-profile-building",
-    pillar: "immigration",
-    name: "NIW Profile Building",
     summary: "A structured plan to define your proposed endeavor and organize genuine evidence of your record for attorney review in an EB-2 National Interest Waiver petition.",
     intro:
       "The EB-2 National Interest Waiver (NIW) lets some professionals self-petition for a green card without an employer's job offer or a labor certification, when their proposed work is in the national interest of the United States. A strong petition rests on a clear proposed endeavor and a well-documented record. We help you define your endeavor, map your real achievements, plan authentic next steps and organize evidence for your licensed immigration attorney. Only USCIS decides the case, and approval is never guaranteed.",
@@ -701,7 +653,61 @@ export const services: Service[] = [
     ],
     pricingKey: "niw",
   },
+  {
+    slug: "visitor-visa",
+    summary:
+      "Organized preparation for family and friends visiting the US on a B1/B2 visitor visa: documents, a clear timeline and interview logistics, with attorney guidance for legal questions.",
+    intro:
+      "A visitor visa application goes more smoothly when the paperwork is complete, the story is consistent and the timeline is realistic. NRI360 helps you and your visiting family organize what the application needs and stay on top of appointments and deadlines. We coordinate and organize; we do not decide eligibility, and the decision on every visa is made by the US consular officer. Where a question needs legal advice, a licensed attorney partner provides it.",
+    includes: [
+      "A plain-language checklist of the documents and information the application and interview typically involve",
+      "Help organizing the purpose of travel, itinerary, invitation details and supporting records into a clear, consistent set",
+      "Application timeline planning, including appointment scheduling logistics and document deadlines",
+      "Interview preparation on what to expect, how to organize your papers and how to present your plans clearly and truthfully",
+      "Coordination for families applying together, including parents visiting for a birth, graduation or long stay",
+      "Referral to a licensed immigration attorney partner for legal questions, prior refusals or complex travel history",
+    ],
+    steps: [
+      { title: "Understand the trip", text: "Outline who is traveling, why, for how long and any past travel or visa history." },
+      { title: "Build the checklist", text: "Confirm the documents and details to gather and who is responsible for each." },
+      { title: "Organize and review", text: "Assemble the records into a clear set and check them for consistency before you apply." },
+      { title: "Prepare for the appointment", text: "Plan the schedule and logistics, and walk through what the interview involves." },
+    ],
+    tags: ["Attorney-led", "B1/B2", "Interview preparation", "Document organization"],
+    partnerNote:
+      "NRI360 is not a law firm and does not provide immigration legal advice or representation. We do not submit applications for you, and no visa outcome is ever guaranteed. Licensed immigration attorneys provide legal advice.",
+    faqs: [
+      {
+        q: "Can you guarantee that a visitor visa will be approved?",
+        a: "No. Every visa decision is made by a US consular officer. We help you prepare an organized, accurate application and understand the process, but we cannot guarantee an outcome or a timeline.",
+      },
+      {
+        q: "Does NRI360 give legal advice or file the application?",
+        a: "No. NRI360 coordinates and organizes. You complete and submit the application yourself, and a licensed immigration attorney advises on legal questions where needed.",
+      },
+      {
+        q: "Who pays the visa and appointment fees?",
+        a: "Government and consular fees are paid directly to the government or its designated provider, not to NRI360.",
+      },
+      {
+        q: "What if a previous application was refused?",
+        a: "Share it with us up front. A prior refusal can raise legal questions, so we refer you to a licensed attorney partner for advice and keep the paperwork organized around their guidance.",
+      },
+    ],
+  },
 ];
+
+/** Identity (name, vertical) from the catalog for each page, in catalog order within each vertical. */
+const identity = (slug: string): { pillar: Pillar; name: string } => {
+  const found = catalogService(slug) ?? catalogPages.find((p) => p.slug === slug);
+  if (!found) throw new Error(`Service page "${slug}" is not in catalog/catalog.json`);
+  return { pillar: found.vertical, name: found.name };
+};
+
+const catalogOrder = allPillars;
+export const services: Service[] = serviceContent
+  .map((content) => ({ ...content, ...identity(content.slug) }))
+  .sort((a, b) => catalogOrder.indexOf(a.pillar) - catalogOrder.indexOf(b.pillar));
 
 export const getService = (slug: string) => services.find((s) => s.slug === slug);
 export const servicesByPillar = (p: Pillar) => services.filter((s) => s.pillar === p);

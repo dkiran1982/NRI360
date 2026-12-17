@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
 import { CtaBand, PageHero, ServiceCard } from "@/components/ui";
-import { pillars, servicesByPillar, type Pillar } from "@/lib/services";
+import { allPillars, pillars, servicesByPillar, type Pillar } from "@/lib/services";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Explore NRI360's four verticals: career growth, education and admissions, wealth and property services, and immigration coordination.",
+  description: "Explore NRI360's five verticals: career growth, education and admissions, wealth and property services, immigration coordination, and community media and publicity.",
   alternates: { canonical: "/services" },
 };
 
-const order: Pillar[] = ["career", "education", "wealth-property", "immigration", "media"];
+const order: Pillar[] = allPillars;
 
 export default function ServicesPage() {
   return (
     <>
-      <PageHero art="hub" eyebrow="Services" title="Four verticals, one coordinated plan" text="Explore career growth, education, wealth and property services, and immigration coordination. Choose what you need now and combine services when it helps." />
+      <PageHero art="hub" eyebrow="Services" title="Five verticals, one coordinated plan" text="Explore career growth, education, wealth and property services, immigration coordination, and community media and publicity. Choose what you need now and combine services when it helps." />
       <div className="wrap space-y-16 py-16">
         {order.map((p) => (
           <section key={p} aria-labelledby={`pillar-${p}`}>

@@ -2,11 +2,11 @@ import Link from "next/link";
 import { ButtonLink, CtaBand, FaqList, SectionHead, ServiceCard } from "@/components/ui";
 import { Logo } from "@/components/Logo";
 import { CrossBorderArc, IconTile, ProcessTimeline, StatStrip, audienceIcon, pillarIcon } from "@/components/visuals";
-import { pillars, services, servicesByPillar, type Pillar } from "@/lib/services";
+import { allPillars, pillars, services, servicesByPillar, verticals, type Pillar } from "@/lib/services";
 import { audiences, generalFaqs, steps } from "@/lib/content";
 import { site } from "@/lib/site";
 
-const order: Pillar[] = ["career", "education", "wealth-property", "immigration"];
+const order: Pillar[] = verticals;
 
 export default function Home() {
   return (
@@ -56,7 +56,7 @@ export default function Home() {
 
       <StatStrip
         stats={[
-          { value: "4", label: "verticals in one plan", icon: "compass" },
+          { value: String(allPillars.length), label: "verticals in one plan", icon: "compass" },
           { value: String(services.length), label: "services to start from", icon: "plan" },
           { value: String(audiences.length), label: "stages of life we plan for", icon: "people" },
           { value: "1 day", label: "typical reply to new profiles", icon: "chat" },

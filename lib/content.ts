@@ -245,7 +245,7 @@ export const generalFaqs = [
 
 export const steps = [
   { title: "Consultation", text: "A conversation about your career, education, wealth, property and immigration goals, and what you want the next five years to look like." },
-  { title: "Assessment", text: "We review your situation and identify risks, deadlines and opportunities across all four verticals." },
+  { title: "Assessment", text: "We review your situation and identify risks, deadlines and opportunities across all five verticals." },
   { title: "Your 360 plan", text: "A written plan with steps, owners and dates. Legal, investment and tax items go to licensed professionals." },
   { title: "Ongoing support", text: "Regular check-ins as rules, markets and your life change." },
 ];

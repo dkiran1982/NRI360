@@ -5,6 +5,7 @@ import type { FormEvent } from "react";
 import Link from "next/link";
 import type { BlogComment, BlogPost } from "@/lib/blog";
 import { responseError } from "@/lib/blog";
+import { catalogVerticals, servicesOf } from "@/lib/catalog";
 import { serviceGroups } from "@/lib/intake";
 
 type AdminAccount = {
@@ -24,18 +25,10 @@ type AccountForm = Pick<AdminAccount, "username" | "display_name" | "role" | "ve
   password: string;
 };
 
-const verticalOptions = [
-  { value: "career", label: "Career Orchestration & Professional Growth" },
-  { value: "education", label: "Education & Admissions" },
-  { value: "wealth", label: "Wealth & Property Services" },
-  { value: "immigration", label: "Immigration & Global Mobility" },
-];
-const servicesByVertical: Record<string, string[]> = {
-  career: ["career-orchestration", "training-and-job-search", "pr-and-digital-marketing"],
-  education: ["admissions", "research-academic-projects", "ivy-league-pathway"],
-  wealth: ["wealth-management", "financial-advocacy", "financial-management", "property-rental", "property-buy", "property-sell", "property-maintenance"],
-  immigration: ["immigration-coordination", "visitor-visa", "eb1a-profile-orchestration", "niw-profile-building"],
-};
+const verticalOptions = catalogVerticals.map((vertical) => ({ value: vertical.key, label: vertical.label }));
+const servicesByVertical: Record<string, string[]> = Object.fromEntries(
+  catalogVerticals.map((vertical) => [vertical.key, servicesOf(vertical.key).map((service) => service.slug)]),
+);
 const serviceOptions = serviceGroups.flatMap((group) => group.options);
 
 function roleName(role: AdminAccount["role"]) {

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { disclaimer, site } from "@/lib/site";
-import { services } from "@/lib/services";
+import { allPillars, pillars, servicesByPillar, type Pillar } from "@/lib/services";
 
 export function Footer() {
   return (
@@ -12,22 +12,23 @@ export function Footer() {
           <p className="max-w-xs text-sm leading-6 text-muted">{site.tagline}</p>
           <p className="text-sm text-muted">{site.office}</p>
         </div>
-        <div>
-          <h2 className="mb-4 text-sm font-bold">Services</h2>
-          <ul className="space-y-2 text-sm text-muted">
-            {services.slice(0, 5).map((s) => (
-              <li key={s.slug}><Link className="transition-colors hover:text-navy" href={`/services/${s.slug}`}>{s.name}</Link></li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h2 className="mb-4 text-sm font-bold">More services</h2>
-          <ul className="space-y-2 text-sm text-muted">
-            {services.slice(5).map((s) => (
-              <li key={s.slug}><Link className="transition-colors hover:text-navy" href={`/services/${s.slug}`}>{s.name}</Link></li>
-            ))}
-          </ul>
-        </div>
+        {[["Services", allPillars.slice(0, 3)], ["More services", allPillars.slice(3)]].map(([heading, group]) => (
+          <div key={heading as string}>
+            <h2 className="mb-4 text-sm font-bold">{heading as string}</h2>
+            <div className="space-y-5">
+              {(group as Pillar[]).map((p) => (
+                <div key={p}>
+                  <h3 className="mb-2 text-xs font-bold uppercase tracking-[0.1em] text-saffron-ink">{pillars[p].label}</h3>
+                  <ul className="space-y-2 text-sm text-muted">
+                    {servicesByPillar(p).map((s) => (
+                      <li key={s.slug}><Link className="transition-colors hover:text-navy" href={`/services/${s.slug}`}>{s.name}</Link></li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
         <div>
           <h2 className="mb-4 text-sm font-bold">Company</h2>
           <ul className="space-y-2 text-sm text-muted">

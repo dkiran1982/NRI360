@@ -1,0 +1,153 @@
+{
+  "rootDomain": "nri360hub.com",
+  "verticals": [
+    {
+      "key": "career",
+      "label": "Career Orchestration & Professional Growth",
+      "title": "Build a career with direction",
+      "text": "Career strategy, practical training, focused job-search support and professional visibility to help you grow.",
+      "subdomain": "careerorch"
+    },
+    {
+      "key": "education",
+      "label": "Education & Admissions",
+      "title": "Choose your next academic step",
+      "text": "Make informed choices about programs, applications, funding and your future studies in the US.",
+      "subdomain": "edu"
+    },
+    {
+      "key": "wealth",
+      "label": "Wealth & Property Services",
+      "title": "Plan across two countries",
+      "text": "Coordinate wealth planning, financial matters and property in India with the right professional partners.",
+      "subdomain": "wealth"
+    },
+    {
+      "key": "immigration",
+      "label": "Immigration & Global Mobility",
+      "title": "Navigate your next move",
+      "text": "Coordinate immigration matters and long-term profile building with licensed attorney partners.",
+      "subdomain": "immi"
+    },
+    {
+      "key": "media",
+      "label": "Community Media & Publicity",
+      "title": "Help your story reach wider audiences",
+      "text": "Coordinate publicity for community groups, businesses and professionals with media outlets and social platforms in India and the US.",
+      "path": "/media"
+    }
+  ],
+  "services": [
+    {
+      "slug": "career-orchestration",
+      "vertical": "career",
+      "name": "Career orchestration"
+    },
+    {
+      "slug": "training-and-job-search",
+      "vertical": "career",
+      "name": "Training and job search"
+    },
+    {
+      "slug": "admissions",
+      "vertical": "education",
+      "name": "Higher education and admissions",
+      "note": "undergraduate, master's and PhD",
+      "more": "admissions"
+    },
+    {
+      "slug": "research-academic-projects",
+      "vertical": "education",
+      "name": "Research and academic projects",
+      "more": "research"
+    },
+    {
+      "slug": "ivy-league-pathway",
+      "vertical": "education",
+      "name": "Pathway to Ivy League and top universities",
+      "more": "ivy"
+    },
+    {
+      "slug": "wealth-management",
+      "vertical": "wealth",
+      "name": "Wealth management",
+      "note": "registered adviser partner"
+    },
+    {
+      "slug": "financial-advocacy",
+      "vertical": "wealth",
+      "name": "Financial advocacy"
+    },
+    {
+      "slug": "financial-management",
+      "vertical": "wealth",
+      "name": "Financial management",
+      "note": "NRI accounts and tax coordination, CPA partner"
+    },
+    {
+      "slug": "property-rental",
+      "vertical": "wealth",
+      "name": "Rental management",
+      "page": "property-in-india",
+      "more": "property"
+    },
+    {
+      "slug": "property-buy",
+      "vertical": "wealth",
+      "name": "Buying a property",
+      "page": "property-in-india",
+      "more": "property"
+    },
+    {
+      "slug": "property-sell",
+      "vertical": "wealth",
+      "name": "Selling a property",
+      "page": "property-in-india",
+      "more": "property"
+    },
+    {
+      "slug": "property-maintenance",
+      "vertical": "wealth",
+      "name": "Maintenance and inspections",
+      "page": "property-in-india",
+      "more": "property"
+    },
+    {
+      "slug": "immigration-coordination",
+      "vertical": "immigration",
+      "name": "Immigration coordination",
+      "note": "attorney-led"
+    },
+    {
+      "slug": "visitor-visa",
+      "vertical": "immigration",
+      "name": "B1/B2 visitor visa coordination",
+      "note": "attorney-led"
+    },
+    {
+      "slug": "eb1a-profile-orchestration",
+      "vertical": "immigration",
+      "name": "EB-1A Profile Orchestration",
+      "more": "eb1a"
+    },
+    {
+      "slug": "niw-profile-building",
+      "vertical": "immigration",
+      "name": "NIW Profile Building",
+      "note": "green card, national interest waiver",
+      "more": "niw"
+    },
+    {
+      "slug": "pr-and-digital-marketing",
+      "vertical": "media",
+      "name": "PR and digital marketing"
+    }
+  ],
+  "pages": [
+    {
+      "slug": "property-in-india",
+      "vertical": "wealth",
+      "name": "Property in India"
+    }
+  ]
+}

@@ -5,14 +5,10 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator, model_validator
 
-# Keep in sync with lib/intake.ts on the website.
-SERVICES = {
-    "career-orchestration", "admissions", "training-and-job-search", "pr-and-digital-marketing",
-    "wealth-management", "financial-advocacy", "financial-management",
-    "property-rental", "property-buy", "property-sell", "property-maintenance",
-    "immigration-coordination", "visitor-visa", "eb1a-profile-orchestration", "niw-profile-building",
-    "research-academic-projects", "ivy-league-pathway",
-}
+from .catalog import SERVICE_SLUGS
+
+# The single list of services lives in catalog.json (shared with the website).
+SERVICES = set(SERVICE_SLUGS)
 STATUSES = (
     "F-1 / OPT / STEM OPT", "H-1B", "H-4 / H-4 EAD", "L-1", "J-1", "O-1", "B1 / B2",
     "Green card holder", "US citizen", "Living in India", "Other",

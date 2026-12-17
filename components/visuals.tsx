@@ -113,7 +113,7 @@ const pillarIcons: Record<Pillar, IconName> = {
   media: "media",
   career: "career",
   education: "education",
-  "wealth-property": "wealth",
+  wealth: "wealth",
   immigration: "immigration",
 };
 
@@ -165,7 +165,7 @@ export function HeroArt({ variant }: { variant: ArtVariant }) {
           <circle cx="256" cy="150" r="7" className="fill-saffron" />
         </>
       )}
-      {variant === "wealth-property" && (
+      {variant === "wealth" && (
         <>
           {[0, 1, 2, 3].map((i) => (
             <rect key={i} x={52 + i * 36} y={220 - [50, 80, 70, 120][i]} width="26" height={[50, 80, 70, 120][i]} rx="5" className="fill-nav/40" />
@@ -382,7 +382,7 @@ const journeys: Partial<Record<Pillar, FlowItem[]>> = {
     { title: "Apply with a plan", text: "Follow a calendar, shape student-authored essays and prepare for interviews.", icon: "document" },
     { title: "Compare and decide", text: "Weigh offers, funding and cost before you commit.", icon: "check" },
   ],
-  "wealth-property": [
+  wealth: [
     { title: "Map accounts and goals", text: "List what you hold in the US and India and what you want it to do.", icon: "search" },
     { title: "Plan across both countries", text: "Line up investing, taxes, remittances and property decisions.", icon: "plan" },
     { title: "Act with licensed partners", text: "Registered advisers, CPAs and local partners handle regulated work.", icon: "shield" },

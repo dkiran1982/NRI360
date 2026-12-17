@@ -11,6 +11,10 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   output: "standalone", // small self-contained server for Docker / Linode
   poweredByHeader: false,
+  async redirects() {
+    // The wealth vertical's key was renamed from "wealth-property" to "wealth".
+    return [{ source: "/vertical/wealth-property", destination: "/vertical/wealth", permanent: true }];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

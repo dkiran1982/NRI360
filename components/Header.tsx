@@ -5,12 +5,12 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Logo } from "./Logo";
 import { nav } from "@/lib/site";
-import { pillars, serviceHref, servicesByPillar, type Pillar } from "@/lib/services";
+import { allPillars, pillars, serviceHref, servicesByPillar, type Pillar } from "@/lib/services";
 import { audiences, plans, resourceGuides } from "@/lib/content";
 import type { BlogPost } from "@/lib/blog";
 import { responseError } from "@/lib/blog";
 
-const pillarOrder: Pillar[] = ["career", "education", "wealth-property", "immigration", "media"];
+const pillarOrder: Pillar[] = allPillars;
 const mediaMenu = [
   { title: "Media hub overview", text: "Community media and publicity for groups, businesses and professionals.", href: "/media" },
   { title: "What we coordinate", text: "Media relations, press materials, news articles, interviews, podcasts and news coverage.", href: "/media#coordinate" },
