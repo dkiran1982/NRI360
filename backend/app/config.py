@@ -24,6 +24,10 @@ class Settings(BaseSettings):
     smtp_from_email: str = ""
     smtp_from_name: str = "NRI360"
     smtp_use_ssl: bool = False
+    # Where "new request" and "new client message" emails go (the owner/admin inbox). Empty disables them.
+    admin_notify_email: str = ""
+    # Public site address, used for links inside those emails.
+    site_url: str = ""
     # Optional notification webhook (Slack, HubSpot workflow, Zapier) called after each new intake.
     intake_webhook_url: str = ""
 

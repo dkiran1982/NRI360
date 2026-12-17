@@ -153,3 +153,50 @@ async def test_ivy_free_text_is_screened_for_sensitive_numbers(client, valid):
     body = {**valid, "services": ["ivy-league-pathway"], "ivyFocus": "ssn 123-45-6789"}
     r = await client.post("/v1/intake", json=body, headers=INTERNAL)
     assert r.status_code == 422
+
+
+async def test_new_request_emails_the_admin_without_the_message(client, valid, monkeypatch):
+    from app import notify
+
+    sent = []
+    monkeypatch.setattr(notify, "send_admin_email", lambda subject, body, settings=None: sent.append((subject, body)) or True)
+    r = await client.post("/v1/intake", json={**valid, "message": "private story about my case"}, headers=INTERNAL)
+    assert r.status_code == 200
+    assert len(sent) == 1
+    subject, body = sent[0]
+    assert "Test User" in subject
+    assert "test@example.com" in body and "career-orchestration" in body
+    assert "private story" not in body  # free text stays behind the admin login
+    assert "A new client" in body
+
+
+async def test_repeat_request_is_marked_existing_and_honeypot_sends_nothing(client, valid, monkeypatch):
+    from app import notify
+
+    sent = []
+    monkeypatch.setattr(notify, "send_admin_email", lambda subject, body, settings=None: sent.append(body) or True)
+    await client.post("/v1/intake", json=valid, headers=INTERNAL)
+    await client.post("/v1/intake", json=valid, headers=INTERNAL)
+    await client.post("/v1/intake", json={**valid, "website": "http://spam.example"}, headers=INTERNAL)
+    assert len(sent) == 2
+    assert "A new client" in sent[0] and "An existing client" in sent[1]
+
+
+async def test_mail_failure_never_breaks_the_submission(client, valid, monkeypatch):
+    import smtplib
+
+    from app import notify
+
+    def boom(*a, **k):
+        raise smtplib.SMTPException("down")
+
+    monkeypatch.setattr(notify.smtplib, "SMTP", boom)
+    monkeypatch.setattr(notify.get_settings(), "admin_notify_email", "owner@example.com")
+    r = await client.post("/v1/intake", json=valid, headers=INTERNAL)
+    assert r.status_code == 200 and r.json()["ok"] is True
+
+
+def test_subject_cannot_inject_headers():
+    from app.notify import _clean
+
+    assert "\n" not in _clean("Evil\r\nBcc: x@y.z") and "\r" not in _clean("a\r\nb")

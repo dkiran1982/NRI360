@@ -8,6 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..config import get_settings
 from ..db import get_session
+from ..notify import notify_new_request
 from ..models import Client, Intake, IntakeService
 from ..schemas import IntakeCreated, IntakeIn, looks_sensitive
 from ..security import client_ip, hash_ip, limiter, require_internal_token
@@ -52,6 +53,7 @@ async def create_intake(
     email = body.email.lower()
     client = (await session.execute(select(Client).where(Client.email == email))).scalar_one_or_none()
     details = body.details()
+    existing = client is not None
     if client is None:
         client = Client(
             email=email, name=body.name, phone=body.phone, contact_pref=body.contactPref,
@@ -88,4 +90,9 @@ async def create_intake(
     await session.commit()
 
     background.add_task(notify, str(intake.id), body.services, body.status)
+    background.add_task(
+        notify_new_request, name=body.name, email=email, phone=body.phone, contact_pref=body.contactPref,
+        visa_status=body.status, urgency=body.urgency, plan=body.plan or "", source=body.source or "",
+        services=list(body.services), existing_client=existing,
+    )
     return IntakeCreated(id=intake.id)
