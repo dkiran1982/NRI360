@@ -173,11 +173,21 @@ async def test_service_scopes_approval_audit_and_shared_conversation(client, mon
         json={"body": "Yes, we can coordinate a planning discussion."},
     )
     assert reply.status_code == 201
+    reply_mails = [m for m in mails if m[1].startswith("New message about")]
+    assert len(reply_mails) == 1 and "Career orchestration" in reply_mails[0][1]
+    assert "planning discussion" not in reply_mails[0][2]  # the message text stays in the portal
+    second = await client.post(
+        f"/v1/admin/consultations/{intake_id}/services/{career_service_id}/messages",
+        headers=career_lead,
+        json={"body": "One more detail to add."},
+    )
+    assert second.status_code == 201
+    assert len([m for m in mails if m[1].startswith("New message about")]) == 1  # a run of messages is one email
     client_messages = await client.get(
         f"/v1/client/submissions/{intake_id}/services/{career_service_id}/messages",
         headers=client_auth,
     )
-    assert [item["sender_role"] for item in client_messages.json()] == ["client", "super_user"]
+    assert [item["sender_role"] for item in client_messages.json()] == ["client", "super_user", "super_user"]
     assert client_messages.json()[1]["body"] == "Yes, we can coordinate a planning discussion."
 
     profile_update = await client.patch(

@@ -202,3 +202,56 @@ def notify_service_decision(*, name: str, email: str, service: str, decision: st
         lines.append(f"  Email: {contact}")
     lines += ["", "Please do not send ID, card or account numbers by email or message.", "", "NRI360"]
     _send(_clean(email), subject, "\n".join(lines), s, reply_to=contact)
+
+
+def notify_client_of_reply(*, name: str, email: str, service: str) -> None:
+    """Tell the client there is a new message from the team. The message text stays in the portal."""
+    s = get_settings()
+    first = _clean(name, 80).split(" ")[0] or "there"
+    label = service_label(service)
+    portal = f"{(s.site_url or '').rstrip('/')}/portal" if s.site_url else ""
+    contact = (s.contact_email or s.admin_notify_email or "").strip()
+    lines = [
+        f"Hello {first},",
+        "",
+        f"You have a new message from your NRI360 team about {label}.",
+        "",
+        f"Read it and reply in your client portal: {portal}" if portal else "Sign in to your client portal to read it and reply.",
+        "(Sign in with this email address. We will send you a one-time code.)",
+        "",
+        "For your security, we do not put the message itself in this email.",
+    ]
+    if contact:
+        lines += ["", f"Questions? Email {contact}"]
+    lines += ["", "NRI360"]
+    _send(_clean(email), f"New message about {label} | NRI360", "\n".join(lines), s, reply_to=contact)
+
+
+def notify_client_password_changed(*, name: str, email: str) -> None:
+    """Security notice: the portal password was created or changed."""
+    s = get_settings()
+    first = _clean(name, 80).split(" ")[0] or "there"
+    contact = (s.contact_email or s.admin_notify_email or "").strip()
+    lines = [
+        f"Hello {first},",
+        "",
+        "The password for your NRI360 client portal was just created or changed, and other devices were signed out.",
+        "",
+        "If this was you, no action is needed.",
+        "If it was not you, sign in with an email code on the portal and set a new password, then contact us.",
+    ]
+    if contact:
+        lines += ["", f"Contact: {contact}"]
+    lines += ["", "NRI360"]
+    _send(_clean(email), "Your NRI360 portal password was changed", "\n".join(lines), s, reply_to=contact)
+
+
+def notify_document_uploaded(*, name: str, service: str, filename_count: int = 1) -> None:
+    """Tell the admin a client uploaded document(s). File names stay in the admin area."""
+    s = get_settings()
+    who = _clean(name, 80)
+    body = (
+        f"{who} uploaded {filename_count} document(s) for {service_label(service)}.\n\n"
+        f"Review them here: {_link(s)}\n(Open the request, then Documents. Files are only available after you sign in.)\n"
+    )
+    send_admin_email(f"[NRI360] New document from {who}", body, s)

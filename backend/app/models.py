@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime, timezone
 
-from sqlalchemy import JSON, Boolean, DateTime, ForeignKey, Index, String, Text, Uuid
+from sqlalchemy import JSON, Boolean, DateTime, ForeignKey, Index, Integer, String, Text, Uuid
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .db import Base
@@ -23,8 +23,16 @@ class Client(Base):
     contact_pref: Mapped[str] = mapped_column(String(20), default="WhatsApp")
     city: Mapped[str] = mapped_column(String(120), default="")
     visa_status: Mapped[str] = mapped_column(String(40), default="Other")
+    # Optional portal password. Email-code sign-in always works and is how a password is created or reset.
+    password_hash: Mapped[str | None] = mapped_column(String(256), nullable=True)
+    password_failed_attempts: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    password_locked_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+    @property
+    def has_password(self) -> bool:
+        return bool(self.password_hash)
 
     intakes: Mapped[list["Intake"]] = relationship(back_populates="client", cascade="all, delete-orphan")
 
@@ -164,6 +172,22 @@ class CaseMessage(Base):
     intake_service: Mapped[IntakeService] = relationship(back_populates="messages")
     sender_admin: Mapped[AdminUser | None] = relationship()
     sender_client: Mapped[Client | None] = relationship()
+
+
+class CaseDocument(Base):
+    """A document a client uploaded for one approved service request. The file itself lives encrypted on disk."""
+
+    __tablename__ = "case_documents"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    intake_service_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("intake_services.id", ondelete="CASCADE"), index=True)
+    uploaded_by_client_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("clients.id", ondelete="SET NULL"), nullable=True)
+    original_name: Mapped[str] = mapped_column(String(200))
+    content_type: Mapped[str] = mapped_column(String(100))
+    size_bytes: Mapped[int] = mapped_column(Integer)
+    sha256: Mapped[str] = mapped_column(String(64))
+    storage_name: Mapped[str] = mapped_column(String(64), unique=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
 
 
 class CaseActivity(Base):

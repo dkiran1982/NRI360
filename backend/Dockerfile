@@ -7,6 +7,7 @@ RUN pip install -r requirements.txt
 COPY alembic.ini .
 COPY alembic ./alembic
 COPY app ./app
+RUN mkdir -p /data/uploads && chown api:api /data/uploads && chmod 700 /data/uploads
 USER api
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \

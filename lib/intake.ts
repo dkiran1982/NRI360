@@ -120,6 +120,11 @@ const serviceLabels = new Map(
   serviceGroups.flatMap((group) => group.options.map((option) => [option.value, option.label] as const)),
 );
 
+/** Human-readable service name for a service slug (falls back to the slug). */
+export function serviceLabel(slug: string): string {
+  return serviceLabels.get(slug) ?? slug;
+}
+
 export function getProfileApproach(criteria: ProfileApproachCriteria): ProfileApproach {
   const focus: string[] = [];
 
