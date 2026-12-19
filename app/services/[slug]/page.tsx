@@ -233,6 +233,31 @@ function FinancialManagementIcon({ icon }: { icon: typeof financialManagementAre
   );
 }
 
+const taxFilingColumns = [
+  {
+    country: "United States",
+    flag: "US",
+    text: "Records people commonly gather for a US return. Your tax professional confirms what applies to you.",
+    items: [
+      "Income statements such as W-2, 1099 and brokerage forms",
+      "Bank and investment account statements, including accounts held in India",
+      "Records of rental or other income from property",
+      "Prior-year returns and any notices received",
+    ],
+  },
+  {
+    country: "India",
+    flag: "IN",
+    text: "Records people commonly gather for an Indian return. Your tax professional confirms what applies to you.",
+    items: [
+      "Bank statements and interest certificates for NRE, NRO or FCNR accounts",
+      "Rental, sale or other property records and TDS certificates",
+      "Investment and dividend statements",
+      "Prior-year returns, PAN details and any notices received",
+    ],
+  },
+] as const;
+
 const financialAdvocacyStages = [
   {
     title: "Clarify the issue",
@@ -402,6 +427,42 @@ export default async function ServicePage({ params }: Props) {
                   </div>
                 </article>
               ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {s.slug === "tax-filing-help" && (
+        <section className="border-y border-line bg-panel py-16">
+          <div className="wrap">
+            <SectionHead
+              eyebrow="Two countries, one checklist"
+              title="Get your records ready before your tax professional asks"
+              text="A tax professional of your choice decides what you must file and when. We help you arrive with the documents in order."
+            />
+            <div className="grid gap-5 md:grid-cols-2">
+              {taxFilingColumns.map((col) => (
+                <article key={col.country} className="card flex h-full flex-col gap-4">
+                  <div className="flex items-center gap-3">
+                    <span aria-hidden="true" className="grid h-12 w-12 place-items-center rounded-2xl bg-nav/10 font-display text-sm font-bold text-nav">{col.flag}</span>
+                    <h3 className="text-lg font-semibold">{col.country}</h3>
+                  </div>
+                  <p className="text-sm text-muted">{col.text}</p>
+                  <ul className="space-y-2 text-sm">
+                    {col.items.map((item) => (
+                      <li key={item} className="flex gap-3">
+                        <span aria-hidden="true" className="mt-2 h-0.5 w-3 shrink-0 bg-saffron" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+            <div className="mt-6">
+              <Notice>
+                Filing requirements, forms and deadlines differ by country and change over time. Always confirm them with a licensed tax professional or the official tax authority; this list is general and is not tax advice.
+              </Notice>
             </div>
           </div>
         </section>

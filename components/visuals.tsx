@@ -87,6 +87,7 @@ const serviceIcons: Record<string, IconName> = {
   "wealth-management": "wealth",
   "financial-advocacy": "shield",
   "financial-management": "calculator",
+  "tax-filing-help": "document",
   "property-in-india": "property",
   "immigration-coordination": "immigration",
   "eb1a-profile-orchestration": "star",
