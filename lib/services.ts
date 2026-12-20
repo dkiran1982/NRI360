@@ -569,6 +569,56 @@ const serviceContent: ServiceContent[] = [
     ],
   },
   {
+    slug: "tax-filing-help",
+    summary:
+      "Organized, coordinated support for your US and India tax filings: documents, checklists and follow-ups, with licensed tax professionals preparing and filing your returns.",
+    intro:
+      "If you earn, save or own property in both countries, tax season can mean two sets of paperwork, two sets of dates and a lot of back-and-forth. We help you gather and organize your documents, build a clear checklist and timeline, and coordinate with a licensed tax professional of your choice. The tax professional gives tax advice and prepares and files your returns; we do not. Fees for tax professionals are separate and quoted by them.",
+    includes: [
+      "A personalized document checklist for your US and India tax situation (income, bank and brokerage statements, rental and property records)",
+      "Organization of your records so they are ready to hand to your tax professional",
+      "Coordination with a CPA, Enrolled Agent or Indian tax professional, who determines what you must file and prepares the returns",
+      "Document organization for foreign account and asset reporting, such as FBAR, Form 8938 and FATCA-related requests, when your tax professional says they apply",
+      "A tracking view of income and records from rental or other property in India",
+      "A filing calendar that follows dates confirmed by your tax professional, with reminders for follow-ups",
+    ],
+    steps: [
+      { title: "Tell us your situation", text: "Share where you live, where you earn and what you own in each country, and the questions you want answered." },
+      { title: "Collect your documents", text: "Use your checklist to gather statements, forms and records, and share them through a secure channel." },
+      { title: "Hand off to a professional", text: "A licensed tax professional reviews your records, advises you and prepares your returns under their own engagement." },
+      { title: "Follow up to completion", text: "We help track questions, document requests and notices until your professional confirms the filing is complete." },
+    ],
+    tags: ["US and India", "Document checklist", "Filing calendar"],
+    partnerNote:
+      "NRI360 provides administrative coordination only. We are not a tax preparer, CPA firm, law firm or tax adviser, and we do not give tax or legal advice, prepare, sign or submit tax returns, or represent you before any tax authority. Tax advice and filings are provided by independent licensed professionals under their own engagement and fees. Tax rules, forms and deadlines change and depend on your situation; confirm them with your professional or the official tax authority. Never share tax-portal passwords, bank passwords or one-time codes with us.",
+    faqs: [
+      {
+        q: "Do you prepare or file my tax return?",
+        a: "No. A licensed tax professional, such as a CPA or Enrolled Agent for US returns or a qualified professional for Indian returns, prepares and files your returns under their own engagement. We help organize your documents and coordinate follow-ups.",
+      },
+      {
+        q: "Do I need to file in both the US and India?",
+        a: "That depends on your residency, income and assets, and the rules in each country, so we cannot tell you. A licensed tax professional can confirm what applies to you. We can help you gather the records they ask for.",
+      },
+      {
+        q: "What if I have missed a filing or received a notice?",
+        a: "Speak to a licensed tax professional promptly; they can advise you on your options. We can help organize your records and the notice, and coordinate follow-ups with your professional, but we cannot advise on penalties or respond to a tax authority on your behalf.",
+      },
+      {
+        q: "Can you help with foreign account reporting such as FBAR, Form 8938 or FATCA?",
+        a: "We can help organize account records and track document requests. Your tax professional determines which reports apply to you and prepares them.",
+      },
+      {
+        q: "What documents will I need?",
+        a: "It depends on your situation. Typically it includes income statements, bank and brokerage statements, records of rental or property income and prior-year returns. We give you a checklist after you tell us about your situation, and your tax professional may ask for more.",
+      },
+      {
+        q: "How is tax filing help priced?",
+        a: "Request a quote. We confirm the scope and our coordination fee before work begins. Fees charged by tax professionals or other partners are separate and set by them.",
+      },
+    ],
+  },
+  {
     slug: "property-in-india",
     summary: "Coordinated support for buying, renting, managing and selling residential property in India through an on-the-ground partner.",
     intro:

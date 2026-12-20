@@ -78,6 +78,7 @@ const serviceApproaches: Record<string, string> = {
   "wealth-management": "Map your US and India financial goals and accounts; a registered adviser handles investment advice.",
   "financial-advocacy": "Define the unresolved account, transfer, or claim and organize the follow-up needed to address it.",
   "financial-management": "List the accounts or tax-coordination questions; qualified tax professionals handle tax advice and filings.",
+  "tax-filing-help": "Tell us where you live, earn and own assets; a licensed tax professional gives tax advice and prepares your returns.",
   "property-rental": "Confirm the property location and rental needs, then check local service availability and next steps.",
   "property-buy": "Clarify your location, property requirements, and timing, then confirm local availability and process.",
   "property-sell": "Outline the property and sale timeline, then coordinate local service availability and professional support.",

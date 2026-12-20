@@ -96,7 +96,7 @@ export const audiences: Audience[] = [
       "Selling, repatriating proceeds and tax",
       "Inheritance and succession paperwork",
     ],
-    services: ["property-in-india", "financial-advocacy", "financial-management", "wealth-management"],
+    services: ["property-in-india", "financial-advocacy", "financial-management", "tax-filing-help", "wealth-management"],
   },
   {
     slug: "returning-to-india",
@@ -110,7 +110,7 @@ export const audiences: Audience[] = [
       "Selling or keeping US assets",
       "Finding the right role in India",
     ],
-    services: ["wealth-management", "financial-management", "career-orchestration", "property-in-india"],
+    services: ["wealth-management", "financial-management", "tax-filing-help", "career-orchestration", "property-in-india"],
   },
 ];
 

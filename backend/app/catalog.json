@@ -85,6 +85,12 @@
       "note": "NRI accounts and tax coordination, CPA partner"
     },
     {
+      "slug": "tax-filing-help",
+      "vertical": "wealth",
+      "name": "Tax filing help",
+      "note": "document coordination with licensed tax professionals"
+    },
+    {
       "slug": "property-rental",
       "vertical": "wealth",
       "name": "Rental management",
