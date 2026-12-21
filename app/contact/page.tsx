@@ -2,6 +2,7 @@ import { HeroArt } from "@/components/visuals";
 import type { Metadata } from "next";
 import { IntakeForm } from "@/components/IntakeForm";
 import { allServiceValues } from "@/lib/intake";
+import { assessmentMessage, parseEvidenceParam } from "@/lib/eb1a";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -10,12 +11,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-type Props = { searchParams: Promise<{ service?: string; plan?: string }> };
+type Props = { searchParams: Promise<{ service?: string; plan?: string; ev?: string; maj?: string }> };
 
 export default async function Contact({ searchParams }: Props) {
-  const { service, plan } = await searchParams;
+  const { service, plan, ev, maj } = await searchParams;
   const wanted = service === "property-in-india" ? "" : service ?? "";
   const preselect = wanted && allServiceValues.includes(wanted) ? [wanted] : [];
+  const initialMessage = wanted === "eb1a-profile-orchestration" ? assessmentMessage(parseEvidenceParam(ev), maj === "1") : "";
   const wa = site.whatsapp.replace(/\D/g, "");
   return (
     <section className="bg-paper text-ink">
@@ -46,7 +48,7 @@ export default async function Contact({ searchParams }: Props) {
             {site.bookingUrl && <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-navy/20 px-5 py-3 text-sm font-bold text-navy transition-colors hover:border-navy/35 hover:bg-white">Book a time</a>}
           </div>
         </div>
-        <IntakeForm preselect={preselect} plan={plan ?? ""} />
+        <IntakeForm preselect={preselect} plan={plan ?? ""} initialMessage={initialMessage} />
       </div>
     </section>
   );

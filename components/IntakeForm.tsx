@@ -29,7 +29,7 @@ function Dropdown({
   );
 }
 
-export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]; plan?: string }) {
+export function IntakeForm({ preselect = [], plan = "", initialMessage = "" }: { preselect?: string[]; plan?: string; initialMessage?: string }) {
   const [picked, setPicked] = useState<string[]>(preselect);
   const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
@@ -354,7 +354,7 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
           </label>
         </div>
         <label className={labelCls}>Tell us about your situation
-          <textarea name="message" rows={5} className={field} placeholder="For example: I'm on H-1B, my wife is on H-4, and we want to rent out our flat in Hyderabad." aria-invalid={!!errors.message} />
+          <textarea name="message" rows={5} defaultValue={initialMessage} className={field} placeholder="For example: I'm on H-1B, my wife is on H-4, and we want to rent out our flat in Hyderabad." aria-invalid={!!errors.message} />
           {err("message")}
         </label>
         <p className="text-xs leading-5 text-muted">Please do not include passport numbers, A-numbers, SSNs or bank details. We will request documents securely if needed.</p>

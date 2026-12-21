@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
-    "", "/services", "/media", "/who-we-help", "/pricing", "/about", "/resources", "/blog", "/contact",
+    "", "/services", "/media", "/who-we-help", "/pricing", "/about", "/resources", "/resources/eb1a-evidence-checklist", "/blog", "/contact",
     ...services.map((s) => `/services/${s.slug}`),
     ...audiences.map((a) => `/who-we-help/${a.slug}`),
     ...legalDocs.map((d) => `/legal/${d.slug}`),

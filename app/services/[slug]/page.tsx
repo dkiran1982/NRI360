@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ButtonLink, CtaBand, FaqList, JsonLd, Notice, PageHero, SectionHead } from "@/components/ui";
-import { eb1aCriteria, getService, niwFramework, pillars, services, type CourseTrack } from "@/lib/services";
+import { getService, niwFramework, pillars, services, type CourseTrack } from "@/lib/services";
+import { eb1aCriteria, eb1aDisclaimer, eb1aExtraPaths, relevanceLabels } from "@/lib/eb1a";
+import { Eb1aSelfCheck } from "@/components/Eb1aSelfCheck";
 import { audiences, plans } from "@/lib/content";
 import { site } from "@/lib/site";
 import { IconTile, StatusJourney, StepFlow, type IconName } from "@/components/visuals";
@@ -637,19 +639,67 @@ export default async function ServicePage({ params }: Props) {
       )}
 
       {s.slug === "eb1a-profile-orchestration" && (
-        <section className="py-16">
-          <div className="wrap">
-            <SectionHead eyebrow="The ten criteria" title="What USCIS looks for" text="Meeting three is the start. The petition must also show sustained acclaim in your field. Your attorney evaluates and files." />
-            <ol className="grid gap-x-8 sm:grid-cols-2">
-              {eb1aCriteria.map(([t, d], i) => (
-                <li key={t} className="grid grid-cols-[2.5rem_1fr] border-b border-line py-3 text-sm">
-                  <span className="font-mono text-xs text-saffron-ink">{String(i + 1).padStart(2, "0")}</span>
-                  <span><b className="block">{t}</b><span className="text-muted">{d}</span></span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
+        <>
+          <section className="py-16">
+            <div className="wrap">
+              <SectionHead
+                eyebrow="The ten criteria"
+                title="What USCIS looks for"
+                text="A petition generally shows evidence under at least three of ten criteria, or a single major award, and then the whole record is weighed. Not every criterion fits every field. Your attorney evaluates and files."
+              />
+              <ol className="grid gap-4 md:grid-cols-2">
+                {eb1aCriteria.map((c, i) => (
+                  <li key={c.key} className="card space-y-3">
+                    <div className="flex items-start gap-3">
+                      <span className="font-mono text-xs text-saffron-ink">{String(i + 1).padStart(2, "0")}</span>
+                      <div className="space-y-1">
+                        <b className="block">{c.title}</b>
+                        <span className="block text-sm text-muted">{c.short}</span>
+                      </div>
+                    </div>
+                    <span className="chip">{relevanceLabels[c.relevance]}</span>
+                    <details className="text-sm">
+                      <summary className="cursor-pointer font-semibold text-saffron-ink hover:underline">Evidence that may support it</summary>
+                      <ul className="mt-2 space-y-1.5 text-muted">
+                        {c.evidence.map((e) => (
+                          <li key={e} className="flex gap-3">
+                            <span aria-hidden="true" className="mt-2 h-0.5 w-3 shrink-0 bg-saffron" />
+                            <span>{e}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-4 text-xs text-muted">The tags are general patterns, not rules. Your attorney decides which criteria suit your occupation and what evidence counts.</p>
+              <div className="mt-8 grid gap-4 md:grid-cols-3">
+                {eb1aExtraPaths.map((x) => (
+                  <article key={x.title} className="rounded-xl border border-line bg-panel p-5">
+                    <h3 className="text-base font-semibold">{x.title}</h3>
+                    <p className="mt-2 text-sm text-muted">{x.text}</p>
+                  </article>
+                ))}
+              </div>
+              <p className="mt-6 text-sm">
+                Want the full list with evidence examples? Read the{" "}
+                <Link href="/resources/eb1a-evidence-checklist" className="font-semibold text-saffron-ink hover:underline">EB-1A evidence checklist</Link>.
+              </p>
+            </div>
+          </section>
+
+          <section id="self-check" className="scroll-mt-24 border-y border-line bg-panel py-16">
+            <div className="wrap">
+              <SectionHead
+                eyebrow="Self-check"
+                title="Where do you stand today?"
+                text="Tick the areas where you already have documents to show for it. You get a plain-language reading and the areas that are often worth building next."
+              />
+              <Eb1aSelfCheck />
+              <div className="mt-6"><Notice>{eb1aDisclaimer}</Notice></div>
+            </div>
+          </section>
+        </>
       )}
 
       {s.slug === "niw-profile-building" && (

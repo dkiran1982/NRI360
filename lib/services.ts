@@ -863,19 +863,6 @@ export const services: Service[] = serviceContent
 export const getService = (slug: string) => services.find((s) => s.slug === slug);
 export const servicesByPillar = (p: Pillar) => services.filter((s) => s.pillar === p);
 
-export const eb1aCriteria = [
-  ["Awards", "Nationally or internationally recognized prizes"],
-  ["Memberships", "Associations that require outstanding achievement"],
-  ["Published material", "Articles about you and your work"],
-  ["Judging", "Reviewing the work of others in your field"],
-  ["Original contributions", "Work of major significance to the field"],
-  ["Scholarly articles", "Authorship in journals or major media"],
-  ["Exhibitions", "Display of your work at artistic showcases"],
-  ["Leading or critical role", "For organizations with a distinguished reputation"],
-  ["High salary", "Pay well above others in the field"],
-  ["Commercial success", "In the performing arts"],
-] as const;
-
 export const niwFramework = [
   ["Substantial merit and national importance", "Why your proposed endeavor matters beyond one employer or place, such as to an industry, a field or the public."],
   ["Well positioned to advance it", "Your education, skills, track record, progress so far and plan, supported by evidence."],

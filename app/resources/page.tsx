@@ -18,9 +18,10 @@ export default function Resources() {
         <div className="wrap grid gap-4 sm:grid-cols-2">
           {resourceGuides.map((r) => (
             <article id={`resource-${r.slug}`} key={r.slug} className="card space-y-2 scroll-mt-24">
-              <div className="flex items-center justify-between"><IconTile name="document" size="sm" /><span className="chip">Coming soon</span></div>
+              <div className="flex items-center justify-between"><IconTile name="document" size="sm" /><span className="chip">{r.href ? "Available now" : "Coming soon"}</span></div>
               <h2 className="text-lg font-semibold">{r.title}</h2>
               <p className="text-sm text-muted">{r.text}</p>
+              {r.href && <Link href={r.href} className="inline-block text-sm font-semibold text-saffron-ink hover:underline">Read the guide →</Link>}
             </article>
           ))}
         </div>
