@@ -22,7 +22,7 @@ const mediaMenu = [
 ];
 const aboutSections = [
   { title: "Our story", href: "/about#our-story" },
-  { title: "Meet the founder", href: "/about#founder" },
+  { title: "Meet the founders", href: "/about#founder" },
   { title: "Meet our leadership", href: "/about#leadership" },
   { title: "Our values", href: "/about#values" },
   { title: "Partner network", href: "/about#partners" },
@@ -36,7 +36,8 @@ export function Header() {
   const [blogLoaded, setBlogLoaded] = useState(false);
   const [blogError, setBlogError] = useState("");
   const navRef = useRef<HTMLElement>(null);
-  const hoveredMenuRef = useRef<string | null>(null);
+  const leaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const openedByHover = useRef(false);
   const path = usePathname();
 
   const loadBlogPosts = useCallback(async () => {
@@ -71,22 +72,52 @@ export function Header() {
     }
   }, [openMenu, blogLoaded, blogLoading, loadBlogPosts]);
 
+  // Mouse only: hovering the menu symbol opens the dropdown; leaving the symbol and the dropdown closes it after a short delay.
+  function hoverOpen(event: React.PointerEvent) {
+    if (event.pointerType !== "mouse") return;
+    if (leaveTimer.current) clearTimeout(leaveTimer.current);
+    if (!open) openedByHover.current = true;
+    setOpen(true);
+  }
+  function hoverLeave(event: React.PointerEvent) {
+    if (event.pointerType !== "mouse") return;
+    if (leaveTimer.current) clearTimeout(leaveTimer.current);
+    leaveTimer.current = setTimeout(() => {
+      openedByHover.current = false;
+      setOpen(false);
+      setOpenMenu(null);
+    }, 300);
+  }
+
   function closeMenus() {
+    openedByHover.current = false;
     setOpen(false);
     setOpenMenu(null);
   }
 
   return (
-    <header className="sticky top-0 z-30 border-b border-white/10 bg-nav-deep/95 text-white shadow-lg shadow-nav-deep/10 backdrop-blur-xl">
-      <div className="wrap flex items-center justify-between gap-4 py-3.5">
+    <header className="sticky top-0 z-40 border-b border-line bg-white/[0.94] text-navy shadow-[0_12px_30px_-24px_rgb(11_31_77/35%)] backdrop-blur-2xl backdrop-saturate-150">
+      <div className="wrap-wide relative grid min-h-[4.5rem] grid-cols-[1fr_auto_1fr] items-center gap-4 py-2 xl:flex xl:justify-between">
+        <Link href="/" aria-label="NRI360 home" onClick={closeMenus} className="col-start-2 row-start-1 flex shrink-0 items-center gap-3.5 rounded-[0.65rem] xl:col-auto xl:row-auto">
+          <Logo alt="" size={46} />
+          <span className="hidden leading-none min-[420px]:block xl:hidden 2xl:block">
+            <span className="block font-display text-[1.85rem] font-medium tracking-[-0.02em] text-navy">NRI360</span>
+            <span className="mt-1 block text-[0.6rem] font-bold uppercase tracking-[0.3em] text-saffron-ink">US ↔ India</span>
+          </span>
+        </Link>
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/25 transition-colors hover:bg-white/10 focus-visible:outline-white lg:hidden"
+          className="col-start-1 row-start-1 inline-flex h-11 w-11 shrink-0 justify-self-start items-center justify-center rounded-full border border-navy/25 transition-colors hover:bg-navy/5 xl:hidden"
           aria-expanded={open}
           aria-controls="site-nav"
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+          onPointerEnter={hoverOpen}
+          onPointerLeave={hoverLeave}
           onClick={() => {
-            setOpen((o) => !o);
+            if (leaveTimer.current) clearTimeout(leaveTimer.current);
+            // A click on the symbol right after hovering it keeps the menu open; any later click closes it.
+            if (open && openedByHover.current) openedByHover.current = false;
+            else setOpen((o) => !o);
             setOpenMenu(null);
           }}
         >
@@ -94,30 +125,20 @@ export function Header() {
             {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 6h16M4 12h16M4 18h16" />}
           </svg>
         </button>
-        <Link href="/" aria-label="NRI360 home" onClick={closeMenus} className="ml-auto lg:ml-0">
-          <Logo alt="" />
-        </Link>
         <nav
           ref={navRef}
           id="site-nav"
           aria-label="Main"
-          onPointerLeave={() => {
-            hoveredMenuRef.current = null;
-          }}
-          className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col gap-1 border-b border-line bg-paper px-4 pb-4 text-ink shadow-xl lg:static lg:flex lg:flex-row lg:items-center lg:gap-1 xl:gap-5 lg:border-0 lg:bg-transparent lg:p-0 lg:text-white lg:shadow-none`}
+          onPointerEnter={hoverOpen}
+          onPointerLeave={hoverLeave}
+          className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] flex-col gap-1 overflow-y-auto border-b border-line bg-white px-5 py-4 text-navy shadow-2xl backdrop-blur-2xl xl:static xl:flex xl:max-h-none xl:flex-row xl:items-center xl:gap-0.5 2xl:gap-2 xl:overflow-visible xl:border-0 xl:bg-transparent xl:p-0 xl:text-navy xl:shadow-none`}
         >
           {nav.map((n) => {
             const active = path === n.href || path.startsWith(n.href + "/");
             return (
               <div
                 key={n.href}
-                className="relative w-full lg:w-auto"
-                onPointerEnter={(event) => {
-                  if (event.pointerType === "mouse") {
-                    hoveredMenuRef.current = n.href;
-                    setOpenMenu(n.href);
-                  }
-                }}
+                className="relative w-full xl:w-auto"
                 onKeyDown={(event) => {
                   if (event.key === "Escape") {
                     setOpenMenu(null);
@@ -129,34 +150,32 @@ export function Header() {
                   type="button"
                   aria-expanded={openMenu === n.href}
                   aria-controls={`nav-menu-${n.href.slice(1).replaceAll("/", "-")}`}
-                  onClick={() => {
-                    if (hoveredMenuRef.current === n.href) {
-                      setOpenMenu(n.href);
-                    } else {
-                      setOpenMenu((current) => current === n.href ? null : n.href);
-                    }
-                  }}
-                  className={`relative flex w-full items-center justify-between rounded-lg border-b border-line px-3 py-3 text-left text-sm font-semibold transition-colors lg:w-auto lg:justify-start lg:gap-1 lg:whitespace-nowrap lg:border-0 lg:px-2 lg:py-2.5 xl:px-3 ${active || openMenu === n.href ? "bg-navy/5 text-navy lg:bg-white/10 lg:text-white lg:after:absolute lg:after:inset-x-3 lg:after:bottom-0 lg:after:h-0.5 lg:after:rounded-full lg:after:bg-saffron lg:after:content-['']" : "text-muted hover:bg-navy/5 hover:text-navy lg:text-mist lg:hover:bg-white/10 lg:hover:text-white"}`}
+                  onClick={() => setOpenMenu((current) => current === n.href ? null : n.href)}
+                  className={`relative flex min-h-12 w-full items-center justify-between rounded-xl border border-transparent px-3 py-3 text-left text-[0.8rem] font-bold uppercase tracking-[0.09em] transition duration-300 xl:min-h-11 xl:w-auto xl:justify-start xl:gap-1.5 xl:whitespace-nowrap xl:rounded-full xl:px-3 xl:py-2.5 2xl:px-3.5 ${active || openMenu === n.href ? "border-saffron/50 bg-saffron/10 text-navy shadow-[0_10px_24px_-16px_rgb(242_106_33/60%)] after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:bg-gradient-to-r after:from-saffron-soft after:to-saffron after:content-['']" : "text-navy-soft hover:border-navy/15 hover:bg-navy/[0.05] hover:text-navy"}`}
                 >
                   {n.label}
-                  <span aria-hidden="true" className={`text-xs transition-transform ${openMenu === n.href ? "rotate-180" : ""}`}>⌄</span>
+                  <span aria-hidden="true" className={`text-xs text-saffron-soft transition-transform duration-300 ${openMenu === n.href ? "rotate-180" : ""}`}>⌄</span>
                 </button>
                 <div
                   id={`nav-menu-${n.href.slice(1).replaceAll("/", "-")}`}
-                  className={`${openMenu === n.href ? "block" : "hidden"} mt-2 rounded-2xl border border-line bg-white p-4 text-ink shadow-2xl shadow-navy/15 lg:fixed lg:left-1/2 lg:right-auto lg:top-[4.75rem] lg:z-50 lg:mt-0 lg:max-h-[calc(100vh-6rem)] lg:w-[min(90vw,68rem)] lg:-translate-x-1/2 lg:overflow-y-auto lg:p-6`}
+                  className={`${openMenu === n.href ? "block" : "hidden"} mega-panel glow-edge mt-2 rounded-[2rem] p-6 xl:fixed xl:left-1/2 xl:right-auto xl:top-[5.25rem] xl:z-50 xl:mt-0 xl:max-h-[calc(100dvh-5.75rem)] xl:w-[min(94vw,74rem)] xl:overflow-y-auto xl:p-8`}
                 >
-                  <div className="mb-5 flex items-center justify-between border-b border-line pb-4">
-                    <p className="text-sm font-bold text-ink">Explore {n.label.toLowerCase()}</p>
-                    <Link href={n.href} onClick={closeMenus} className="text-sm font-semibold text-saffron-ink hover:underline">
-                      All {n.label.toLowerCase()} →
+                  <div className="mb-7 flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
+                    <div>
+                      <p className="text-[0.65rem] font-bold uppercase tracking-[0.3em] text-saffron-soft">NRI360 · US ↔ India</p>
+                      <p className="mt-2 font-display text-4xl leading-none tracking-[-0.02em] text-white">Explore <span className="text-gradient italic">{n.label.toLowerCase()}</span></p>
+                    </div>
+                    <Link href={n.href} onClick={closeMenus} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-saffron/45 bg-saffron/10 px-5 py-2.5 text-sm font-bold text-saffron-soft transition duration-300 hover:-translate-y-px hover:bg-saffron/20 hover:text-white">
+                      All {n.label.toLowerCase()} <span aria-hidden="true">→</span>
                     </Link>
                   </div>
                   {n.href === "/services" && (
-                    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-                      {pillarOrder.map((pillar) => (
-                        <section key={pillar}>
-                          <a href={pillars[pillar].href} onClick={closeMenus} className="mb-2 block text-sm font-bold text-saffron-ink hover:underline">
-                            {pillars[pillar].label}
+                    <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-5">
+                      {pillarOrder.map((pillar, pillarIndex) => (
+                        <section key={pillar} className="mega-tile rounded-3xl p-4">
+                          <a href={pillars[pillar].href} onClick={closeMenus} className="group relative mb-3 block">
+                            <span className="block font-display text-sm italic text-saffron-soft">0{pillarIndex + 1}</span>
+                            <span className="mt-1 block text-[0.72rem] font-bold uppercase tracking-[0.16em] text-white group-hover:text-saffron-soft">{pillars[pillar].label}</span>
                           </a>
                           <ul className="space-y-1">
                             {servicesByPillar(pillar).map((service) => (
@@ -165,9 +184,10 @@ export function Header() {
                                   href={serviceHref(pillar, service.slug)}
                                   onClick={closeMenus}
                                   aria-current={path === `/services/${service.slug}` ? "page" : undefined}
-                                  className="block rounded-md py-1 text-sm text-muted transition-colors hover:text-navy"
+                                  className="mega-link group flex min-h-10 items-center justify-between gap-2 rounded-xl border border-transparent px-2.5 py-1.5 text-sm leading-5 text-mist"
                                 >
-                                  {service.name}
+                                  <span>{service.name}</span>
+                                  <span aria-hidden="true" className="text-saffron-soft opacity-0 transition-opacity duration-200 group-hover:opacity-100">→</span>
                                 </a>
                               </li>
                             ))}
@@ -178,58 +198,63 @@ export function Header() {
                   )}
                   {n.href === "/media" && (
                     <div className="grid gap-2 sm:grid-cols-2">
-                      {mediaMenu.map((item) => (
-                        <Link key={item.href} href={item.href} onClick={closeMenus} className="rounded-lg p-3 transition-colors hover:bg-paper">
-                          <span className="block text-sm font-semibold text-ink">{item.title}</span>
-                          <span className="mt-1 block text-xs leading-5 text-muted">{item.text}</span>
+                      {mediaMenu.map((item, itemIndex) => (
+                        <Link key={item.href} href={item.href} onClick={closeMenus} className="mega-tile group block rounded-3xl p-5">
+                          <span className="relative block font-display text-sm italic text-saffron-soft">0{itemIndex + 1}</span>
+                          <span className="relative mt-2 flex items-start justify-between gap-3 text-[0.95rem] font-bold leading-6 text-white">{item.title}</span>
+                          <span className="relative mt-1.5 block text-[0.84rem] leading-6 text-mist">{item.text}</span>
                         </Link>
                       ))}
                     </div>
                   )}
                   {n.href === "/who-we-help" && (
-                    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                      {audiences.map((audience) => (
-                        <Link key={audience.slug} href={`/who-we-help/${audience.slug}`} onClick={closeMenus} className="rounded-lg p-3 transition-colors hover:bg-paper">
-                          <span className="block text-sm font-semibold text-ink">{audience.name}</span>
-                          <span className="mt-1 block text-xs leading-5 text-muted">{audience.summary}</span>
+                    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                      {audiences.map((audience, itemIndex) => (
+                        <Link key={audience.slug} href={`/who-we-help/${audience.slug}`} onClick={closeMenus} className="mega-tile group block rounded-3xl p-5">
+                          <span className="relative block font-display text-sm italic text-saffron-soft">0{itemIndex + 1}</span>
+                          <span className="relative mt-2 flex items-start justify-between gap-3 text-[0.95rem] font-bold leading-6 text-white">{audience.name}</span>
+                          <span className="relative mt-1.5 block text-[0.84rem] leading-6 text-mist">{audience.summary}</span>
                         </Link>
                       ))}
                     </div>
                   )}
                   {n.href === "/pricing" && (
-                    <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                      {plans.map((plan) => (
-                        <Link key={plan.key} href={`/pricing#plan-${plan.key}`} onClick={closeMenus} className="rounded-lg p-3 transition-colors hover:bg-paper">
-                          <span className="block text-sm font-semibold text-ink">{plan.name}</span>
-                          <span className="mt-1 block text-xs leading-5 text-muted">{plan.desc}</span>
+                    <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+                      {plans.map((plan, itemIndex) => (
+                        <Link key={plan.key} href={`/pricing#plan-${plan.key}`} onClick={closeMenus} className="mega-tile group block rounded-3xl p-5">
+                          <span className="relative block font-display text-sm italic text-saffron-soft">0{itemIndex + 1}</span>
+                          <span className="relative mt-2 flex items-start justify-between gap-3 text-[0.95rem] font-bold leading-6 text-white">{plan.name}</span>
+                          <span className="relative mt-1.5 block text-[0.84rem] leading-6 text-mist">{plan.desc}</span>
                         </Link>
                       ))}
                     </div>
                   )}
                   {n.href === "/resources" && (
                     <div className="grid gap-2 sm:grid-cols-2">
-                      {resourceGuides.map((resource) => (
-                        <Link key={resource.slug} href={`/resources#resource-${resource.slug}`} onClick={closeMenus} className="rounded-lg p-3 transition-colors hover:bg-paper">
-                          <span className="block text-sm font-semibold text-ink">{resource.title}</span>
-                          <span className="mt-1 block text-xs leading-5 text-muted">{resource.text}</span>
+                      {resourceGuides.map((resource, itemIndex) => (
+                        <Link key={resource.slug} href={`/resources#resource-${resource.slug}`} onClick={closeMenus} className="mega-tile group block rounded-3xl p-5">
+                          <span className="relative block font-display text-sm italic text-saffron-soft">0{itemIndex + 1}</span>
+                          <span className="relative mt-2 flex items-start justify-between gap-3 text-[0.95rem] font-bold leading-6 text-white">{resource.title}</span>
+                          <span className="relative mt-1.5 block text-[0.84rem] leading-6 text-mist">{resource.text}</span>
                         </Link>
                       ))}
                     </div>
                   )}
                   {n.href === "/blog" && (
-                    <div className="space-y-2">
-                      {blogLoading && <p className="px-3 py-2 text-sm text-muted">Loading latest articles…</p>}
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      {blogLoading && <p className="px-3 py-2 text-sm text-mist">Loading latest articles…</p>}
                       {blogError && (
                         <div className="flex flex-wrap items-center gap-3 px-3 py-2">
-                          <p role="alert" className="text-sm text-red-700">{blogError}</p>
-                          <button type="button" onClick={() => { setBlogLoaded(false); setBlogError(""); }} className="text-sm font-semibold text-saffron-ink hover:underline">Try again</button>
+                          <p role="alert" className="text-sm text-red-300">{blogError}</p>
+                          <button type="button" onClick={() => { setBlogLoaded(false); setBlogError(""); }} className="inline-flex min-h-11 items-center text-sm font-bold text-saffron-soft hover:underline hover:underline-offset-4">Try again</button>
                         </div>
                       )}
-                      {!blogLoading && !blogError && blogPosts.length === 0 && <p className="px-3 py-2 text-sm text-muted">No published articles yet.</p>}
-                      {blogPosts.slice(0, 5).map((post) => (
-                        <Link key={post.id} href={`/blog/${post.slug}`} onClick={closeMenus} className="block rounded-lg p-3 transition-colors hover:bg-paper">
-                          <span className="block text-sm font-semibold text-ink">{post.title}</span>
-                          {post.excerpt && <span className="mt-1 block text-xs leading-5 text-muted">{post.excerpt}</span>}
+                      {!blogLoading && !blogError && blogPosts.length === 0 && <p className="px-3 py-2 text-sm text-mist">No published articles yet.</p>}
+                      {blogPosts.slice(0, 5).map((post, itemIndex) => (
+                        <Link key={post.id} href={`/blog/${post.slug}`} onClick={closeMenus} className="mega-tile group block rounded-3xl p-5">
+                          <span className="relative block font-display text-sm italic text-saffron-soft">0{itemIndex + 1}</span>
+                          <span className="relative mt-2 flex items-start justify-between gap-3 text-[0.95rem] font-bold leading-6 text-white">{post.title}</span>
+                          {post.excerpt && <span className="relative mt-1.5 block text-[0.84rem] leading-6 text-mist">{post.excerpt}</span>}
                         </Link>
                       ))}
                     </div>
@@ -237,8 +262,9 @@ export function Header() {
                   {n.href === "/about" && (
                     <div className="grid gap-2 sm:grid-cols-2">
                       {aboutSections.map((section) => (
-                        <Link key={section.href} href={section.href} onClick={closeMenus} className="rounded-lg p-3 text-sm font-semibold text-ink transition-colors hover:bg-paper">
-                          {section.title}
+                        <Link key={section.href} href={section.href} onClick={closeMenus} className="mega-tile group flex min-h-14 items-center justify-between gap-3 rounded-3xl px-5 py-4 text-[0.95rem] font-bold text-white">
+                          <span className="relative">{section.title}</span>
+                          <span aria-hidden="true" className="relative text-saffron-soft transition-transform duration-300 group-hover:translate-x-1">→</span>
                         </Link>
                       ))}
                     </div>
@@ -250,7 +276,7 @@ export function Header() {
           <Link
             href="/contact"
             onClick={closeMenus}
-            className="mt-3 rounded-xl bg-saffron px-4 py-3 text-center text-sm font-bold text-navy-deep shadow-md shadow-black/10 transition-colors hover:bg-saffron-soft lg:mt-0"
+            className="mt-3 inline-flex min-h-12 items-center justify-center rounded-full bg-gradient-to-b from-saffron-soft to-saffron px-6 py-3 text-center text-sm font-bold text-abyss shadow-[0_16px_36px_-14px_rgb(242_106_33/85%)] transition duration-300 hover:-translate-y-px hover:brightness-[1.05] xl:ml-3 xl:mt-0"
           >
             Book a consultation
           </Link>
@@ -258,7 +284,7 @@ export function Header() {
             href="/portal"
             onClick={closeMenus}
             aria-current={path === "/portal" || path.startsWith("/portal/") ? "page" : undefined}
-            className={`rounded-lg px-3 py-2 text-center text-sm font-semibold transition-colors lg:px-3 lg:py-2.5 ${path === "/portal" || path.startsWith("/portal/") ? "bg-navy/5 text-navy lg:bg-white/10 lg:text-white lg:shadow-[inset_0_-2px_0_var(--color-saffron)]" : "text-muted hover:bg-navy/5 hover:text-navy lg:text-mist lg:hover:bg-white/10 lg:hover:text-white"}`}
+            className={`inline-flex min-h-11 items-center justify-center rounded-full px-3 py-2 text-center text-sm font-semibold transition-colors xl:px-3 xl:py-2.5 ${path === "/portal" || path.startsWith("/portal/") ? "bg-navy/[0.06] text-navy shadow-[inset_0_-2px_0_var(--color-saffron)]" : "text-navy-soft hover:bg-navy/[0.05] hover:text-navy"}`}
           >
             Client login
           </Link>

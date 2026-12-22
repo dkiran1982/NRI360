@@ -6,8 +6,8 @@ import { getProfileApproach, serviceGroups, statuses, type ProfileApproach } fro
 
 type Errors = Record<string, string>;
 
-const field = "form-select w-full rounded-xl border border-line bg-white px-3.5 py-3 text-sm text-ink shadow-sm placeholder:text-muted/70";
-const labelCls = "grid gap-1.5 text-sm font-semibold text-ink";
+const field = "form-select premium-input";
+const labelCls = "grid gap-2 text-sm font-semibold text-ink";
 
 type DropdownOption = { value: string; label: string };
 
@@ -93,7 +93,7 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
 
   if (state === "done") {
     return (
-      <section aria-labelledby="profile-approach-title" className="rounded-2xl border border-line bg-white p-6 text-ink shadow-lg">
+      <section aria-labelledby="profile-approach-title" className="glow-edge rounded-[2.5rem] border border-white/60 bg-panel p-7 text-ink shadow-panel sm:p-10">
         <p role="status" className="text-sm font-semibold text-saffron-ink">{msg}</p>
         <p className="mt-2 text-sm text-muted">We also emailed you a confirmation with the services you chose.</p>
         {waDigits && (
@@ -101,19 +101,19 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
             href={`https://wa.me/${waDigits}?text=${encodeURIComponent(`Hello NRI360, I just requested a consultation about: ${pickedLabels.join(", ")}.`)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 inline-flex items-center rounded-full bg-saffron px-5 py-2.5 text-sm font-bold text-navy-deep shadow-sm hover:brightness-95"
+            className="mt-4 inline-flex min-h-12 items-center rounded-full bg-gradient-to-b from-saffron-soft to-saffron px-7 py-3 text-sm font-bold text-abyss shadow-[0_20px_44px_-16px_rgb(242_106_33/75%)] transition duration-300 hover:-translate-y-0.5 hover:brightness-[1.04]"
           >
             Message us on WhatsApp
           </a>
         )}
         <div className="mt-5">
           <p className="eyebrow">Based on your profile</p>
-          <h2 id="profile-approach-title" className="mt-2 text-2xl font-bold">Suggested coordination approach</h2>
+          <h2 id="profile-approach-title" className="mt-2 text-3xl text-navy-deep">Suggested coordination approach</h2>
           <p className="mt-2 text-sm text-muted">These are practical starting points for the services you selected.</p>
         </div>
         <ol className="mt-5 grid gap-3">
           {approach?.steps.map((step, index) => (
-            <li key={step.service} className="flex gap-3 rounded-xl border border-line bg-paper p-4">
+            <li key={step.service} className="flex gap-4 rounded-[1.5rem] border border-line bg-gradient-to-br from-paper to-ivory/60 p-5">
               <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-saffron text-sm font-bold text-navy-deep">
                 {index + 1}
               </span>
@@ -146,14 +146,14 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
   const err = (k: string) => errors[k] && <span className="text-xs font-normal text-red-700">{errors[k]}</span>;
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid gap-6 rounded-2xl border border-line bg-white p-6 shadow-lg sm:p-8">
+    <form onSubmit={onSubmit} noValidate className="glow-edge grid gap-8 rounded-[2.5rem] border border-white/60 bg-panel p-7 shadow-panel sm:p-10">
       <input type="hidden" name="plan" value={plan} />
       <div aria-hidden="true" className="hidden">
         <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
       </div>
 
       <fieldset className="grid gap-4">
-        <legend className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-saffron-ink">1. Your details</legend>
+        <legend className="eyebrow mb-1">Step 01 · Your details</legend>
         <div className="grid gap-4 sm:grid-cols-2">
           <label className={labelCls}>Full name *<input name="name" required autoComplete="name" className={field} aria-invalid={!!errors.name} />{err("name")}</label>
           <label className={labelCls}>Email *<input name="email" type="email" required autoComplete="email" className={field} aria-invalid={!!errors.email} />{err("email")}</label>
@@ -181,15 +181,15 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
       </fieldset>
 
       <fieldset className="grid gap-3">
-        <legend className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-saffron-ink">2. Services you are looking for *</legend>
+        <legend className="eyebrow mb-1">Step 02 · Services you are looking for *</legend>
         {err("services")}
         <div className="grid gap-3 sm:grid-cols-2">
           {serviceGroups.map((g) => (
-            <div key={g.group} className="rounded-xl border border-line bg-paper p-4">
+            <div key={g.group} className="rounded-[1.5rem] border border-line bg-gradient-to-br from-paper to-ivory/60 p-5">
               <p className="mb-2 text-sm font-bold text-ink">{g.group}</p>
               {g.options.map((o) => (
-                <label key={o.value} className="flex cursor-pointer items-start gap-2.5 py-1.5 text-sm text-ink">
-                  <input type="checkbox" name="services" value={o.value} checked={picked.includes(o.value)} onChange={() => toggle(o.value)} className="mt-0.5 h-4 w-4 accent-navy" />
+                <label key={o.value} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-2 py-2 text-sm text-ink transition hover:bg-panel">
+                  <input type="checkbox" name="services" value={o.value} checked={picked.includes(o.value)} onChange={() => toggle(o.value)} className="h-5 w-5 shrink-0 accent-saffron" />
                   {o.label}
                 </label>
               ))}
@@ -199,7 +199,7 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
       </fieldset>
 
       {more.has("eb1a") && (
-        <fieldset className="grid gap-4 rounded-xl border border-dashed border-saffron/50 p-4 sm:grid-cols-2">
+        <fieldset className="grid gap-4 rounded-[1.75rem] border border-dashed border-saffron/60 bg-gradient-to-br from-ivory/80 to-paper p-6 sm:grid-cols-2">
           <legend className="px-1 text-xs font-bold uppercase tracking-[0.14em] text-saffron-ink">EB-1A details</legend>
           <label className={labelCls}>Your field<input name="eb1aField" placeholder="e.g. AI / machine learning" className={field} /></label>
           <label className={labelCls}>Highest degree
@@ -217,7 +217,7 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
         </fieldset>
       )}
       {more.has("ivy") && (
-        <fieldset className="grid gap-4 rounded-xl border border-dashed border-saffron/50 p-4 sm:grid-cols-2">
+        <fieldset className="grid gap-4 rounded-[1.75rem] border border-dashed border-saffron/60 bg-gradient-to-br from-ivory/80 to-paper p-6 sm:grid-cols-2">
           <legend className="px-1 text-xs font-bold uppercase tracking-[0.14em] text-saffron-ink">Ivy pathway details</legend>
           <label className={labelCls}>Target schools and interests<input name="ivyFocus" maxLength={120} placeholder="e.g. Cornell, Penn; computer science" className={field} /></label>
           <label className={labelCls}>Current level
@@ -237,7 +237,7 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
         </fieldset>
       )}
       {more.has("research") && (
-        <fieldset className="grid gap-4 rounded-xl border border-dashed border-saffron/50 p-4 sm:grid-cols-2">
+        <fieldset className="grid gap-4 rounded-[1.75rem] border border-dashed border-saffron/60 bg-gradient-to-br from-ivory/80 to-paper p-6 sm:grid-cols-2">
           <legend className="px-1 text-xs font-bold uppercase tracking-[0.14em] text-saffron-ink">Research project details</legend>
           <label className={labelCls}>Area of interest<input name="resArea" maxLength={120} placeholder="e.g. machine learning for climate data" className={field} /></label>
           <label className={labelCls}>Your current level
@@ -256,7 +256,7 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
         </fieldset>
       )}
       {more.has("niw") && (
-        <fieldset className="grid gap-4 rounded-xl border border-dashed border-saffron/50 p-4 sm:grid-cols-2">
+        <fieldset className="grid gap-4 rounded-[1.75rem] border border-dashed border-saffron/60 bg-gradient-to-br from-ivory/80 to-paper p-6 sm:grid-cols-2">
           <legend className="px-1 text-xs font-bold uppercase tracking-[0.14em] text-saffron-ink">NIW details</legend>
           <label className={labelCls}>Your field and proposed endeavor<input name="niwField" maxLength={120} placeholder="e.g. cybersecurity for healthcare systems" className={field} /></label>
           <label className={labelCls}>Where are you now?
@@ -274,7 +274,7 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
         </fieldset>
       )}
       {more.has("admissions") && (
-        <fieldset className="grid gap-4 rounded-xl border border-dashed border-saffron/50 p-4 sm:grid-cols-2">
+        <fieldset className="grid gap-4 rounded-[1.75rem] border border-dashed border-saffron/60 bg-gradient-to-br from-ivory/80 to-paper p-6 sm:grid-cols-2">
           <legend className="px-1 text-xs font-bold uppercase tracking-[0.14em] text-saffron-ink">Admissions details</legend>
           <label className={labelCls}>Program level
             <Dropdown
@@ -303,7 +303,7 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
         </fieldset>
       )}
       {more.has("property") && (
-        <fieldset className="grid gap-4 rounded-xl border border-dashed border-saffron/50 p-4 sm:grid-cols-2">
+        <fieldset className="grid gap-4 rounded-[1.75rem] border border-dashed border-saffron/60 bg-gradient-to-br from-ivory/80 to-paper p-6 sm:grid-cols-2">
           <legend className="px-1 text-xs font-bold uppercase tracking-[0.14em] text-saffron-ink">Property details</legend>
           <label className={labelCls}>Property city in India<input name="propCity" placeholder="e.g. Hyderabad" className={field} /></label>
           <label className={labelCls}>Property type
@@ -323,7 +323,7 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
       )}
 
       <fieldset className="grid gap-4">
-        <legend className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-saffron-ink">3. Timing and notes</legend>
+        <legend className="eyebrow mb-1">Step 03 · Timing and notes</legend>
         <div className="grid gap-4 sm:grid-cols-2">
           <label className={labelCls}>How soon do you need help?
             <Dropdown
@@ -361,14 +361,14 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
       </fieldset>
 
       <div className="grid gap-2">
-        <label className="flex items-start gap-2.5 text-sm text-ink"><input type="checkbox" name="consentContact" required className="mt-0.5 h-4 w-4 accent-navy" />I agree to be contacted by NRI360 about my request. *</label>
+        <label className="flex items-start gap-2.5 text-sm text-ink"><input type="checkbox" name="consentContact" required className="h-5 w-5 shrink-0 accent-saffron" />I agree to be contacted by NRI360 about my request. *</label>
         {err("consentContact")}
-        <label className="flex items-start gap-2.5 text-sm text-ink"><input type="checkbox" name="consentLegal" required className="mt-0.5 h-4 w-4 accent-navy" />I understand NRI360 is not a law firm. Immigration legal advice comes from licensed partner attorneys. *</label>
+        <label className="flex items-start gap-2.5 text-sm text-ink"><input type="checkbox" name="consentLegal" required className="h-5 w-5 shrink-0 accent-saffron" />I understand NRI360 is not a law firm. Immigration legal advice comes from licensed partner attorneys. *</label>
         {err("consentLegal")}
       </div>
 
       <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" disabled={state === "sending"} className="rounded-xl bg-saffron px-6 py-3 text-sm font-bold text-navy-deep transition-colors hover:bg-saffron-soft disabled:opacity-60">
+        <button type="submit" disabled={state === "sending"} className="inline-flex min-h-[3.6rem] items-center justify-center rounded-full bg-gradient-to-b from-saffron-soft to-saffron px-9 py-4 text-[0.98rem] font-bold text-abyss shadow-[0_24px_50px_-16px_rgb(242_106_33/85%)] transition duration-300 hover:-translate-y-0.5 hover:brightness-[1.04] disabled:opacity-60">
           {state === "sending" ? "Sending…" : "Submit client profile"}
         </button>
         <p role="status" aria-live="polite" className="text-sm text-red-700">{state === "error" ? msg : ""}</p>

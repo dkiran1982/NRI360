@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AdminLogin } from "@/components/AdminLogin";
+import { BrandShell } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Admin sign in",
@@ -7,5 +8,9 @@ export const metadata: Metadata = {
 };
 
 export default function AdminLoginPage() {
-  return <AdminLogin />;
+  return (
+    <BrandShell eyebrow="Admin sign in">
+      <AdminLogin />
+    </BrandShell>
+  );
 }

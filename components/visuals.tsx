@@ -11,7 +11,7 @@ export type IconName =
 const stroke = {
   fill: "none",
   stroke: "currentColor",
-  strokeWidth: 1.7,
+  strokeWidth: 1.6,
   strokeLinecap: "round",
   strokeLinejoin: "round",
 } as const;
@@ -64,11 +64,14 @@ function Glyph({ name, cx, cy, size = 22, className = "text-nav" }: { name: Icon
 }
 
 export function IconTile({ name, size = "md", tone = "nav" }: { name: IconName; size?: "sm" | "md" | "lg"; tone?: "nav" | "saffron" }) {
-  const box = { sm: "h-10 w-10 rounded-xl", md: "h-12 w-12 rounded-2xl", lg: "h-14 w-14 rounded-2xl" }[size];
+  const box = { sm: "h-11 w-11 rounded-2xl", md: "h-14 w-14 rounded-[1.15rem]", lg: "h-16 w-16 rounded-[1.3rem]" }[size];
   const icon = { sm: "h-5 w-5", md: "h-6 w-6", lg: "h-7 w-7" }[size];
-  const color = tone === "saffron" ? "bg-saffron/15 text-saffron-ink" : "bg-nav/10 text-nav";
+  const color =
+    tone === "saffron"
+      ? "border-saffron/35 bg-gradient-to-br from-saffron/25 to-saffron/5 text-saffron-soft shadow-[0_14px_30px_-14px_rgb(242_106_33/70%)]"
+      : "border-navy/10 bg-gradient-to-br from-white to-ivory text-navy shadow-[0_14px_30px_-18px_rgb(8_26_64/45%)]";
   return (
-    <span className={`grid shrink-0 place-items-center ${box} ${color}`}>
+    <span className={`grid shrink-0 place-items-center border ${box} ${color}`}>
       <Icon name={name} className={icon} />
     </span>
   );
@@ -123,7 +126,7 @@ const pillarIcons: Record<Pillar, IconName> = {
 
 const partnerIcons: Record<string, IconName> = { Immigration: "scale", Investments: "wealth", Tax: "calculator", "Property in India": "property" };
 const valueIcons: Record<string, IconName> = {
-  "One plan, not four vendors": "plan",
+  "One plan, not five vendors": "plan",
   "Licensed where it matters": "shield",
   "Honest about outcomes": "check",
   "Two countries by default": "immigration",
@@ -278,7 +281,7 @@ export function HeroArt({ variant }: { variant: ArtVariant }) {
 /** Wraps a hero illustration for PageHero: hidden on small screens, purely decorative. */
 export function HeroArtSlot({ variant }: { variant: ArtVariant }) {
   return (
-    <div aria-hidden="true" className="hidden justify-self-end md:block">
+    <div aria-hidden="true" className="grid place-items-center [&>svg]:w-full [&>svg]:max-w-md">
       <HeroArt variant={variant} />
     </div>
   );
@@ -390,18 +393,28 @@ export function HomeHeroArt() {
 
 export function StatStrip({ stats }: { stats: { value: string; label: string; icon: IconName }[] }) {
   return (
-    <section aria-label="NRI360 at a glance" className="border-y border-line bg-panel">
-      <dl className="wrap grid grid-cols-2 gap-6 py-8 md:grid-cols-4">
-        {stats.map((s) => (
-          <div key={s.label} className="flex items-center gap-4">
-            <IconTile name={s.icon} size="lg" />
-            <div>
-              <dd className="font-display text-2xl font-bold leading-none text-navy">{s.value}</dd>
-              <dt className="mt-1 text-sm text-muted">{s.label}</dt>
-            </div>
+    <section aria-label="NRI360 at a glance" className="relative overflow-hidden bg-abyss text-white">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50rem_16rem_at_50%_-30%,rgb(242_106_33/16%),transparent_65%)]"
+      />
+      <dl className="wrap relative grid grid-cols-2 lg:grid-cols-4">
+        {stats.map((s, i) => (
+          <div
+            key={s.label}
+            className={`px-2 py-12 sm:px-8 sm:py-16 ${i > 0 ? "border-l border-white/[0.08]" : ""} ${i >= 2 ? "max-lg:border-t max-lg:border-white/[0.08]" : ""} ${i === 2 ? "max-lg:border-l-0" : ""}`}
+          >
+            <dd className="flex items-baseline gap-3">
+              <span className="font-display text-6xl leading-none tracking-[-0.03em] text-white sm:text-7xl">{s.value}</span>
+              <Icon name={s.icon} className="h-5 w-5 shrink-0 self-center text-saffron-soft" />
+            </dd>
+            <dt className="mt-4 max-w-[13rem] text-[0.7rem] font-bold uppercase leading-5 tracking-[0.18em] text-mist">
+              {s.label}
+            </dt>
           </div>
         ))}
       </dl>
+      <div aria-hidden="true" className="relative h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
     </section>
   );
 }
@@ -409,16 +422,19 @@ export function StatStrip({ stats }: { stats: { value: string; label: string; ic
 export function ProcessTimeline({ steps }: { steps: { title: string; text: string }[] }) {
   const icons: IconName[] = ["chat", "search", "plan", "repeat"];
   return (
-    <ol className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-      <div aria-hidden="true" className="absolute left-7 right-[22%] top-7 hidden h-0.5 bg-gradient-to-r from-saffron/60 via-nav/30 to-nav/10 lg:block" />
+    <ol className="relative grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+      <div
+        aria-hidden="true"
+        className="absolute left-8 right-[20%] top-8 hidden h-px bg-gradient-to-r from-saffron via-nav/35 to-nav/10 lg:block"
+      />
       {steps.map((s, i) => (
-        <li key={s.title} className="relative space-y-3">
-          <span className="relative z-10 grid h-14 w-14 place-items-center rounded-full border-2 border-saffron/60 bg-white text-nav shadow-sm">
-            <Icon name={icons[i] ?? "check"} className="h-6 w-6" />
+        <li key={s.title} className="group relative">
+          <span className="relative z-10 grid h-16 w-16 place-items-center rounded-full border border-saffron/50 bg-gradient-to-br from-navy to-abyss text-white shadow-[0_22px_44px_-18px_rgb(8_26_64/70%)] ring-8 ring-paper transition duration-300 group-hover:border-saffron group-hover:shadow-[0_22px_48px_-16px_rgb(242_106_33/65%)]">
+            <Icon name={icons[i] ?? "check"} className="h-7 w-7" />
           </span>
-          <p className="eyebrow">Step {i + 1}</p>
-          <h3 className="text-lg font-semibold">{s.title}</h3>
-          <p className="text-sm text-muted">{s.text}</p>
+          <p className="eyebrow mt-8">Step {String(i + 1).padStart(2, "0")}</p>
+          <h3 className="mt-3 text-2xl">{s.title}</h3>
+          <p className="mt-3 max-w-xs text-[0.98rem] leading-7 text-muted">{s.text}</p>
         </li>
       ))}
     </ol>
@@ -432,15 +448,15 @@ export function StepFlow({ items, cols = 4, label }: { items: FlowItem[]; cols?:
   return (
     <ol aria-label={label} className={`grid gap-4 ${grid}`}>
       {items.map((it, i) => (
-        <li key={it.title} className="card relative flex flex-col gap-3">
+        <li key={it.title} className="bento-card relative flex flex-col gap-4">
           <div className="flex items-center justify-between">
             <IconTile name={it.icon} />
-            <span className="font-mono text-xs font-semibold text-saffron-ink">{String(i + 1).padStart(2, "0")}</span>
+            <span className="number-display text-2xl">{String(i + 1).padStart(2, "0")}</span>
           </div>
-          <h3 className="text-base font-semibold">{it.title}</h3>
-          <p className="text-sm text-muted">{it.text}</p>
+          <h3 className="font-display text-[1.45rem] font-medium leading-[1.15] text-navy-deep">{it.title}</h3>
+          <p className="leading-7 text-muted">{it.text}</p>
           {i < items.length - 1 && (
-            <span aria-hidden="true" className={`absolute -right-3 top-1/2 z-10 hidden h-6 w-6 -translate-y-1/2 place-items-center rounded-full bg-saffron text-xs font-bold text-navy-deep ${cols === 3 ? "md:grid" : "lg:grid"}`}>
+            <span aria-hidden="true" className={`absolute -right-3 top-1/2 z-10 hidden h-6 w-6 -translate-y-1/2 place-items-center rounded-full bg-navy-deep text-xs font-bold text-white shadow-card ${cols === 3 ? "md:grid" : "lg:grid"}`}>
               →
             </span>
           )}
@@ -487,7 +503,7 @@ export function StatusJourney() {
   return (
     <div className="space-y-4">
       <StepFlow items={items} label="An illustrative immigration journey" />
-      <p className="rounded-xl border border-line bg-white p-4 text-sm text-muted">
+      <p className="glass-card text-[0.98rem] leading-7 text-mist">
         Illustration only. Paths differ by person, and many people take a different route. A licensed immigration attorney
         advises on your options, eligibility and filings; NRI360 helps you stay organized around their guidance.
       </p>
@@ -499,14 +515,16 @@ export function TwoCountryPlan() {
   const us = ["Income and retirement accounts", "US taxes and filings", "Savings and investments"];
   const india = ["Property and rent", "NRE and NRO accounts", "Family and long-term plans"];
   const column = (title: string, flag: IconName, rows: string[]) => (
-    <div className="card space-y-4">
-      <div className="flex items-center gap-3">
-        <IconTile name={flag} size="sm" />
-        <h3 className="font-semibold">{title}</h3>
+    <div className="glass-card space-y-5">
+      <div className="flex items-center gap-4">
+        <IconTile name={flag} tone="saffron" />
+        <h3 className="font-display text-2xl font-medium text-white">{title}</h3>
       </div>
-      <ul className="space-y-2 text-sm text-muted">
+      <ul className="divide-y divide-white/[0.09]">
         {rows.map((r) => (
-          <li key={r} className="flex gap-2"><span aria-hidden="true" className="mt-2 h-0.5 w-2.5 shrink-0 bg-saffron" />{r}</li>
+          <li key={r} className="flex items-center gap-3 py-3.5 text-[1.02rem] text-mist">
+            <span aria-hidden="true" className="h-0.5 w-3 shrink-0 bg-saffron" />{r}
+          </li>
         ))}
       </ul>
     </div>
@@ -514,7 +532,7 @@ export function TwoCountryPlan() {
   return (
     <div className="grid items-center gap-4 md:grid-cols-[1fr_auto_1fr]">
       {column("In the US", "flag", us)}
-      <div className="mx-auto grid h-28 w-28 place-items-center rounded-full border-2 border-saffron bg-nav text-center text-white shadow-lg">
+      <div className="mx-auto grid h-36 w-36 place-items-center rounded-full border border-saffron/60 bg-gradient-to-br from-navy to-abyss text-center text-white shadow-[0_0_80px_-14px_rgb(242_106_33/70%)]">
         <span className="px-3 text-sm font-bold leading-tight">One coordinated plan<span aria-hidden="true" className="block pt-1 text-saffron-soft">⇄</span></span>
       </div>
       {column("In India", "property", india)}

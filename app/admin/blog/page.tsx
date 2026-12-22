@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BlogAdmin } from "@/components/BlogAdmin";
+import { BrandShell } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Blog administration",
@@ -7,5 +8,9 @@ export const metadata: Metadata = {
 };
 
 export default function BlogAdminPage() {
-  return <BlogAdmin />;
+  return (
+    <BrandShell eyebrow="Blog administration">
+      <BlogAdmin />
+    </BrandShell>
+  );
 }

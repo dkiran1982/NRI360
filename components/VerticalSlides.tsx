@@ -182,11 +182,11 @@ const scenes: Record<Pillar, () => ReactNode> = {
 };
 
 const tints: Record<Pillar, string> = {
-  career: "from-[#e8f1f8] to-[#f6fafd]",
-  education: "from-[#eef2f9] to-[#f8fafd]",
-  wealth: "from-[#e9f3f1] to-[#f7fbfa]",
-  immigration: "from-[#e8f0fa] to-[#f6f9fd]",
-  media: "from-[#f9f0e8] to-[#fdf8f3]",
+  career: "from-[#0B1F4D]/80 to-[#02080f]/40",
+  education: "from-[#123a5e]/80 to-[#02080f]/40",
+  wealth: "from-[#0c3a3a]/80 to-[#02080f]/40",
+  immigration: "from-[#102f52]/80 to-[#02080f]/40",
+  media: "from-[#4a2c12]/80 to-[#02080f]/40",
 };
 
 /* ---------------------------------------------------------------- carousel */
@@ -207,9 +207,9 @@ export function VerticalSlides({ slides }: { slides: HomeSlide[] }) {
   }, [index, paused, count]);
 
   return (
-    <section aria-roledescription="carousel" aria-label="NRI360 verticals" className="border-b border-line bg-white py-10 md:py-14">
+    <section aria-roledescription="carousel" aria-label="NRI360 verticals" className="dark-band py-24 sm:py-32">
       <div
-        className="wrap"
+        className="wrap relative"
         onMouseEnter={() => setHovering(true)}
         onMouseLeave={() => setHovering(false)}
         onFocus={() => setHovering(true)}
@@ -219,29 +219,32 @@ export function VerticalSlides({ slides }: { slides: HomeSlide[] }) {
           if (e.key === "ArrowLeft") go(index - 1);
         }}
       >
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p className="eyebrow">Five verticals</p>
-            <h2 className="mt-1 text-2xl font-bold text-navy md:text-3xl">One plan across everything that matters</h2>
+        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-3xl">
+            <p className="eyebrow-light flex items-center gap-3">
+              <span aria-hidden="true" className="h-px w-10 bg-gradient-to-r from-saffron to-transparent" />
+              Five verticals
+            </p>
+            <h2 className="mt-6 text-[2.6rem] leading-[1.04] text-white sm:text-6xl">One plan across <span className="text-gradient italic">everything that matters</span></h2>
           </div>
           <div className="flex items-center gap-2">
-            <button type="button" onClick={() => go(index - 1)} aria-label="Previous slide" className="grid h-10 w-10 place-items-center rounded-full border border-line text-navy transition hover:border-saffron hover:bg-paper">
+            <button type="button" onClick={() => go(index - 1)} aria-label="Previous slide" className="grid h-12 w-12 place-items-center rounded-full border border-white/25 bg-white/[0.05] text-white backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-saffron/60 hover:bg-white/10">
               <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6" /></svg>
             </button>
-            <button type="button" onClick={() => setUserPaused((p) => !p)} aria-label={userPaused ? "Play slideshow" : "Pause slideshow"} className="grid h-10 w-10 place-items-center rounded-full border border-line text-navy transition hover:border-saffron hover:bg-paper">
+            <button type="button" onClick={() => setUserPaused((p) => !p)} aria-label={userPaused ? "Play slideshow" : "Pause slideshow"} className="grid h-12 w-12 place-items-center rounded-full border border-white/25 bg-white/[0.05] text-white backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-saffron/60 hover:bg-white/10">
               {userPaused ? (
                 <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor"><path d="M7 4.5v15l13-7.5z" /></svg>
               ) : (
                 <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z" /></svg>
               )}
             </button>
-            <button type="button" onClick={() => go(index + 1)} aria-label="Next slide" className="grid h-10 w-10 place-items-center rounded-full border border-line text-navy transition hover:border-saffron hover:bg-paper">
+            <button type="button" onClick={() => go(index + 1)} aria-label="Next slide" className="grid h-12 w-12 place-items-center rounded-full border border-white/25 bg-white/[0.05] text-white backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-saffron/60 hover:bg-white/10">
               <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6" /></svg>
             </button>
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-3xl border border-line shadow-sm" aria-live={paused ? "polite" : "off"}>
+        <div className="glass-panel glow-edge overflow-hidden rounded-[2rem]" aria-live={paused ? "polite" : "off"}>
           <div className="flex transition-transform duration-700 ease-in-out motion-reduce:transition-none" style={{ transform: `translateX(-${index * 100}%)` }}>
           {slides.map((slide, i) => {
             const Scene = scenes[slide.key];
@@ -254,26 +257,26 @@ export function VerticalSlides({ slides }: { slides: HomeSlide[] }) {
                 aria-label={`${i + 1} of ${count}: ${slide.label}`}
                 aria-hidden={!active}
                 inert={!active}
-                className={`grid w-full shrink-0 items-center gap-6 bg-gradient-to-br ${tints[slide.key]} p-6 md:grid-cols-[1fr_1.1fr] md:gap-10 md:p-10`}
+                className={`grid w-full shrink-0 items-center gap-8 bg-gradient-to-br ${tints[slide.key]} p-7 sm:p-10 md:grid-cols-[1fr_1.1fr] md:gap-12 md:p-12`}
               >
                 <div className="order-2 md:order-1">
-                  <p className="eyebrow">{`0${i + 1} / 0${count}`}</p>
-                  <h3 className="mt-2 text-2xl font-bold leading-tight text-navy md:text-4xl">{slide.label}</h3>
-                  <p className="mt-1 text-base font-semibold text-saffron-ink md:text-lg">{slide.title}</p>
-                  <p className="mt-3 max-w-lg text-sm leading-6 text-muted md:text-base md:leading-7">{slide.text}</p>
+                  <p className="eyebrow-light">{`0${i + 1} / 0${count}`}</p>
+                  <h3 className="mt-4 font-display text-4xl font-medium leading-[1.05] text-white md:text-5xl">{slide.label}</h3>
+                  <p className="mt-3 text-lg font-semibold text-saffron-soft">{slide.title}</p>
+                  <p className="mt-4 max-w-lg text-[0.98rem] leading-7 text-mist">{slide.text}</p>
                   <ul className="mt-5 flex flex-wrap gap-2">
                     {slide.services.map((s) => (
                       <li key={s.href}>
-                        <Link href={s.href} className="chip transition hover:border-saffron hover:bg-white">{s.name}</Link>
+                        <Link href={s.href} className="chip-dark transition duration-300 hover:-translate-y-0.5 hover:border-saffron/60 hover:text-white">{s.name}</Link>
                       </li>
                     ))}
                   </ul>
-                  <Link href={slide.href} className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg bg-saffron px-5 py-2.5 text-sm font-bold text-navy-deep shadow-sm shadow-black/10 transition-colors hover:bg-saffron-soft">
+                  <Link href={slide.href} className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-gradient-to-b from-saffron-soft to-saffron px-7 py-3 text-sm font-bold text-abyss shadow-[0_20px_44px_-16px_rgb(242_106_33/75%)] transition duration-300 hover:-translate-y-0.5 hover:brightness-[1.04]">
                     Explore {slide.label.split(" & ")[0]}
                     <span aria-hidden="true">→</span>
                   </Link>
                 </div>
-                <div className="order-1 md:order-2" aria-hidden="true">
+                <div className="order-1 overflow-hidden rounded-[1.75rem] border border-white/20 bg-gradient-to-br from-[#fdfaf3] to-[#f1e7d6] p-4 shadow-[0_36px_80px_-36px_rgb(0_0_0/80%)] md:order-2" aria-hidden="true">
                   <svg viewBox="0 0 560 380" className="h-auto w-full" role="presentation">
                     <Scene />
                   </svg>
@@ -284,7 +287,7 @@ export function VerticalSlides({ slides }: { slides: HomeSlide[] }) {
           </div>
         </div>
 
-        <div className="mt-5 flex items-center justify-center gap-2" role="tablist" aria-label="Choose a vertical">
+        <div className="mt-8 flex items-center justify-center gap-2" role="tablist" aria-label="Choose a vertical">
           {slides.map((slide, i) => (
             <button
               key={slide.key}
@@ -293,7 +296,7 @@ export function VerticalSlides({ slides }: { slides: HomeSlide[] }) {
               aria-selected={i === index}
               aria-label={`Show ${slide.label}`}
               onClick={() => go(i)}
-              className={`h-2.5 rounded-full transition-all ${i === index ? "w-8 bg-saffron" : "w-2.5 bg-navy/25 hover:bg-navy/45"}`}
+              className={`h-2.5 rounded-full transition-all duration-500 ${i === index ? "w-10 bg-gradient-to-r from-saffron-soft to-saffron" : "w-2.5 bg-white/25 hover:bg-white/50"}`}
             />
           ))}
         </div>
