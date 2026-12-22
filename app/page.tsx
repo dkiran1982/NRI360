@@ -90,21 +90,21 @@ function TrustItem({ icon, children }: { icon: IconName; children: React.ReactNo
 function OrbitVisual() {
   return (
     <div aria-hidden="true" className="relative mx-auto aspect-square w-full max-w-[26rem]">
-      <div className="absolute inset-0 rounded-full bg-[radial-gradient(ellipse_at_center,rgb(224_122_42/20%),transparent_66%)] blur-xl" />
+      <div className="absolute inset-0 rounded-full bg-[radial-gradient(ellipse_at_center,rgb(242_106_33/20%),transparent_66%)] blur-xl" />
       <div className="orbit-slow absolute inset-[3%] rounded-full border border-dashed border-white/[0.16]" />
       <div className="orbit-rev absolute inset-[16%] rounded-full border border-white/[0.1]" />
       <div className="absolute inset-[29%] rounded-full border border-saffron/25" />
       <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full">
         <defs>
           <linearGradient id="orbit-arc" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#075a96" />
-            <stop offset="55%" stopColor="#f39b56" />
-            <stop offset="100%" stopColor="#e87924" />
+            <stop offset="0%" stopColor="#0E7FC0" />
+            <stop offset="55%" stopColor="#FF8A4C" />
+            <stop offset="100%" stopColor="#F26A21" />
           </linearGradient>
         </defs>
         <path d="M8 88 Q50 58 92 88" fill="none" stroke="url(#orbit-arc)" strokeWidth="0.7" strokeDasharray="1.6 2.4" strokeLinecap="round" />
-        <circle className="pulse-dot" cx="8" cy="88" r="4" fill="#f39b56" />
-        <circle className="pulse-dot" cx="92" cy="88" r="4" fill="#e87924" style={{ animationDelay: "1.3s" }} />
+        <circle className="pulse-dot" cx="8" cy="88" r="4" fill="#FF8A4C" />
+        <circle className="pulse-dot" cx="92" cy="88" r="4" fill="#F26A21" style={{ animationDelay: "1.3s" }} />
       </svg>
       <span className="absolute bottom-[4%] left-0 text-[0.65rem] font-bold uppercase tracking-[0.22em] text-mist">US</span>
       <span className="absolute bottom-[4%] right-0 text-[0.65rem] font-bold uppercase tracking-[0.22em] text-mist">India</span>
@@ -120,7 +120,7 @@ function OrbitVisual() {
           <span className="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-mist">{node.label}</span>
         </div>
       ))}
-      <div className="absolute left-1/2 top-1/2 grid h-28 w-28 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-saffron/50 bg-gradient-to-br from-navy via-night to-abyss text-center shadow-[0_0_70px_-12px_rgb(224_122_42/65%)] sm:h-32 sm:w-32">
+      <div className="absolute left-1/2 top-1/2 grid h-28 w-28 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-saffron/50 bg-gradient-to-br from-navy via-night to-abyss text-center shadow-[0_0_70px_-12px_rgb(242_106_33/65%)] sm:h-32 sm:w-32">
         <span>
           <span className="block text-[0.62rem] font-bold uppercase tracking-[0.3em] text-mist">NRI</span>
           <span className="text-gradient block font-display text-4xl leading-none sm:text-[2.6rem]">360</span>
@@ -189,7 +189,7 @@ export default function Home() {
           <div className="rise relative mt-20 w-full max-w-6xl text-left lg:mt-24" style={{ animationDelay: "560ms" }}>
             <div
               aria-hidden="true"
-              className="absolute -inset-x-8 -bottom-16 top-10 rounded-[4rem] bg-[radial-gradient(ellipse_at_center,rgb(224_122_42/24%),transparent_66%)] blur-3xl"
+              className="absolute -inset-x-8 -bottom-16 top-10 rounded-[4rem] bg-[radial-gradient(ellipse_at_center,rgb(242_106_33/24%),transparent_66%)] blur-3xl"
             />
             <div className="glass-panel glow-edge relative overflow-hidden rounded-[2.5rem]">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.09] px-7 py-5 sm:px-10">
@@ -516,7 +516,7 @@ export default function Home() {
                       href={`/pricing#plan-${plan.key}`}
                       className={`inline-flex min-h-[3.2rem] w-full items-center justify-center rounded-full px-7 py-3 text-sm font-bold transition duration-300 hover:-translate-y-0.5 ${
                         index === 1
-                          ? "bg-gradient-to-b from-saffron-soft to-saffron text-abyss shadow-[0_20px_44px_-16px_rgb(224_122_42/75%)]"
+                          ? "bg-gradient-to-b from-saffron-soft to-saffron text-abyss shadow-[0_20px_44px_-16px_rgb(242_106_33/75%)]"
                           : "border border-white/25 text-white hover:border-white/50 hover:bg-white/[0.07]"
                       }`}
                     >
@@ -561,7 +561,7 @@ export default function Home() {
       <div className="fixed inset-x-4 bottom-4 z-40 lg:hidden">
         <Link
           href="/contact"
-          className="flex min-h-14 items-center justify-center rounded-full bg-gradient-to-b from-saffron-soft to-saffron px-6 py-3 text-sm font-bold text-abyss shadow-[0_24px_48px_-16px_rgb(224_122_42/80%)] ring-1 ring-abyss/10"
+          className="flex min-h-14 items-center justify-center rounded-full bg-gradient-to-b from-saffron-soft to-saffron px-6 py-3 text-sm font-bold text-abyss shadow-[0_24px_48px_-16px_rgb(242_106_33/80%)] ring-1 ring-abyss/10"
         >
           Book a consultation
         </Link>

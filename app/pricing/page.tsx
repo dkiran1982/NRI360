@@ -40,11 +40,11 @@ export default function Pricing() {
                 {p.fine && <p className="text-sm leading-6 text-muted">{p.fine}</p>}
                 <div className="mt-auto pt-2">
                   {live ? (
-                    <a href={p.payUrl} target="_blank" rel="noopener noreferrer" className="flex min-h-[3.4rem] items-center justify-center rounded-full bg-gradient-to-b from-saffron-soft to-saffron px-6 py-3.5 text-center text-sm font-bold text-abyss shadow-[0_20px_44px_-16px_rgb(224_122_42/75%)] transition duration-300 hover:-translate-y-0.5 hover:brightness-[1.04]">
+                    <a href={p.payUrl} target="_blank" rel="noopener noreferrer" className="flex min-h-[3.4rem] items-center justify-center rounded-full bg-gradient-to-b from-saffron-soft to-saffron px-6 py-3.5 text-center text-sm font-bold text-abyss shadow-[0_20px_44px_-16px_rgb(242_106_33/75%)] transition duration-300 hover:-translate-y-0.5 hover:brightness-[1.04]">
                       Pay securely
                     </a>
                   ) : (
-                    <Link href={`/contact?plan=${p.key}`} className="flex min-h-[3.4rem] items-center justify-center rounded-full bg-gradient-to-b from-saffron-soft to-saffron px-6 py-3.5 text-center text-sm font-bold text-abyss shadow-[0_20px_44px_-16px_rgb(224_122_42/75%)] transition duration-300 hover:-translate-y-0.5 hover:brightness-[1.04]">
+                    <Link href={`/contact?plan=${p.key}`} className="flex min-h-[3.4rem] items-center justify-center rounded-full bg-gradient-to-b from-saffron-soft to-saffron px-6 py-3.5 text-center text-sm font-bold text-abyss shadow-[0_20px_44px_-16px_rgb(242_106_33/75%)] transition duration-300 hover:-translate-y-0.5 hover:brightness-[1.04]">
                       Request this package
                     </Link>
                   )}

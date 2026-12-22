@@ -10,7 +10,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
           margin: 0,
           fontFamily: "system-ui, -apple-system, 'Segoe UI', sans-serif",
           background:
-            "radial-gradient(ellipse 60rem 34rem at 85% -12%, rgba(224,122,42,.26), transparent 62%), linear-gradient(155deg, #07365d 0%, #092b49 46%, #02080f 100%)",
+            "radial-gradient(ellipse 60rem 34rem at 85% -12%, rgba(224,122,42,.26), transparent 62%), linear-gradient(155deg, #0B1F4D 0%, #081A40 46%, #02080f 100%)",
           color: "#ffffff",
           minHeight: "100vh",
         }}
@@ -25,7 +25,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
               fontWeight: 500,
               lineHeight: 0.8,
               letterSpacing: "-0.025em",
-              background: "linear-gradient(180deg, #ffffff 0%, #f3e7d3 34%, #f39b56 62%, #e87924 88%, #b85c14 100%)",
+              background: "linear-gradient(180deg, #ffffff 0%, #f3e7d3 34%, #FF8A4C 62%, #F26A21 88%, #b85c14 100%)",
               WebkitBackgroundClip: "text",
               backgroundClip: "text",
               color: "transparent",
@@ -33,13 +33,13 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
           >
             NRI360
           </p>
-          <p style={{ color: "#f39b56", fontSize: 12, fontWeight: 700, letterSpacing: "0.24em", textTransform: "uppercase", marginTop: 48 }}>
+          <p style={{ color: "#FF8A4C", fontSize: 12, fontWeight: 700, letterSpacing: "0.24em", textTransform: "uppercase", marginTop: 48 }}>
             Something went wrong
           </p>
           <h1 style={{ fontFamily: "Georgia, 'Iowan Old Style', serif", fontSize: "clamp(40px, 7vw, 72px)", fontWeight: 500, lineHeight: 1.02, margin: "16px 0" }}>
             We hit a problem
           </h1>
-          <p style={{ color: "#d5e0e9", fontSize: 18, lineHeight: 1.65, maxWidth: 560, margin: "0 auto" }}>
+          <p style={{ color: "#B7C6E0", fontSize: 18, lineHeight: 1.65, maxWidth: 560, margin: "0 auto" }}>
             Something went wrong on our side. Please try again in a moment.
           </p>
           <button
@@ -50,7 +50,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
               padding: "16px 34px",
               border: 0,
               borderRadius: 999,
-              background: "linear-gradient(180deg, #f39b56, #e87924)",
+              background: "linear-gradient(180deg, #FF8A4C, #F26A21)",
               color: "#02080f",
               fontWeight: 700,
               fontSize: 15,

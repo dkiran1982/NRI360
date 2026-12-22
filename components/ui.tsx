@@ -136,7 +136,7 @@ export function PageHero({
           <div className="rise relative hidden lg:block" style={{ animationDelay: "260ms" }}>
             <div
               aria-hidden="true"
-              className="absolute -inset-6 rounded-[3rem] bg-[radial-gradient(ellipse_at_center,rgb(224_122_42/22%),transparent_68%)] blur-2xl"
+              className="absolute -inset-6 rounded-[3rem] bg-[radial-gradient(ellipse_at_center,rgb(242_106_33/22%),transparent_68%)] blur-2xl"
             />
             <div className="hero-panel glow-edge relative rounded-[2.5rem] p-8">
               <HeroArtSlot variant={art} />
@@ -161,13 +161,13 @@ export function ButtonLink({
 }) {
   const styles = {
     primary:
-      "bg-gradient-to-b from-saffron-soft to-saffron text-abyss shadow-[0_20px_44px_-16px_rgb(224_122_42/75%)] hover:shadow-[0_26px_54px_-16px_rgb(224_122_42/85%)] hover:brightness-[1.04]",
+      "bg-gradient-to-b from-saffron-soft to-saffron text-abyss shadow-[0_20px_44px_-16px_rgb(242_106_33/75%)] hover:shadow-[0_26px_54px_-16px_rgb(242_106_33/85%)] hover:brightness-[1.04]",
     ghost:
       "border border-navy/20 bg-panel/70 text-navy hover:border-navy/40 hover:bg-panel",
     outline: "border border-line bg-panel text-navy hover:border-saffron/60 hover:bg-paper",
     light:
       "border border-white/30 bg-white/[0.05] text-white backdrop-blur-md hover:border-white/55 hover:bg-white/[0.11]",
-    navy: "bg-navy-deep text-white shadow-[0_20px_44px_-18px_rgb(7_31_53/70%)] hover:bg-nav-deep",
+    navy: "bg-navy-deep text-white shadow-[0_20px_44px_-18px_rgb(8_26_64/70%)] hover:bg-nav-deep",
   }[variant];
   return (
     <Link
@@ -268,7 +268,7 @@ export function CtaBand({
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[20rem] w-[20rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgb(224_122_42/20%),transparent_68%)] blur-2xl"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[20rem] w-[20rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgb(242_106_33/20%),transparent_68%)] blur-2xl"
       />
       <Reveal className="wrap relative flex flex-col items-center py-28 text-center sm:py-36">
         <p aria-hidden="true" className="monument mb-10 text-[13vw] sm:text-[5.5rem]">

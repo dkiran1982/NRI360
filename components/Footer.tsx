@@ -32,7 +32,7 @@ export function Footer() {
     <footer className="relative overflow-hidden bg-abyss text-white">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60rem_26rem_at_85%_-10%,rgb(224_122_42/14%),transparent_62%),radial-gradient(ellipse_44rem_30rem_at_-8%_110%,rgb(20_80_127/40%),transparent_64%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60rem_26rem_at_85%_-10%,rgb(242_106_33/14%),transparent_62%),radial-gradient(ellipse_44rem_30rem_at_-8%_110%,rgb(14_127_192/40%),transparent_64%)]"
       />
       <div aria-hidden="true" className="relative h-px bg-gradient-to-r from-transparent via-saffron/70 to-transparent" />
       <div className="wrap relative grid gap-14 py-24 sm:py-28 lg:grid-cols-[1.25fr_1fr_1fr_0.7fr_0.85fr]">
@@ -53,7 +53,7 @@ export function Footer() {
           </p>
           <Link
             href="/contact"
-            className="mt-9 inline-flex min-h-[3.3rem] items-center justify-center rounded-full bg-gradient-to-b from-saffron-soft to-saffron px-8 py-3.5 text-sm font-bold text-abyss shadow-[0_20px_44px_-16px_rgb(224_122_42/75%)] transition duration-300 hover:-translate-y-0.5 hover:brightness-[1.04]"
+            className="mt-9 inline-flex min-h-[3.3rem] items-center justify-center rounded-full bg-gradient-to-b from-saffron-soft to-saffron px-8 py-3.5 text-sm font-bold text-abyss shadow-[0_20px_44px_-16px_rgb(242_106_33/75%)] transition duration-300 hover:-translate-y-0.5 hover:brightness-[1.04]"
           >
             Book a consultation
           </Link>

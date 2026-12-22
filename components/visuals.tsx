@@ -68,8 +68,8 @@ export function IconTile({ name, size = "md", tone = "nav" }: { name: IconName; 
   const icon = { sm: "h-5 w-5", md: "h-6 w-6", lg: "h-7 w-7" }[size];
   const color =
     tone === "saffron"
-      ? "border-saffron/35 bg-gradient-to-br from-saffron/25 to-saffron/5 text-saffron-soft shadow-[0_14px_30px_-14px_rgb(224_122_42/70%)]"
-      : "border-navy/10 bg-gradient-to-br from-white to-ivory text-navy shadow-[0_14px_30px_-18px_rgb(7_31_53/45%)]";
+      ? "border-saffron/35 bg-gradient-to-br from-saffron/25 to-saffron/5 text-saffron-soft shadow-[0_14px_30px_-14px_rgb(242_106_33/70%)]"
+      : "border-navy/10 bg-gradient-to-br from-white to-ivory text-navy shadow-[0_14px_30px_-18px_rgb(8_26_64/45%)]";
   return (
     <span className={`grid shrink-0 place-items-center border ${box} ${color}`}>
       <Icon name={name} className={icon} />
@@ -396,7 +396,7 @@ export function StatStrip({ stats }: { stats: { value: string; label: string; ic
     <section aria-label="NRI360 at a glance" className="relative overflow-hidden bg-abyss text-white">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50rem_16rem_at_50%_-30%,rgb(224_122_42/16%),transparent_65%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50rem_16rem_at_50%_-30%,rgb(242_106_33/16%),transparent_65%)]"
       />
       <dl className="wrap relative grid grid-cols-2 lg:grid-cols-4">
         {stats.map((s, i) => (
@@ -429,7 +429,7 @@ export function ProcessTimeline({ steps }: { steps: { title: string; text: strin
       />
       {steps.map((s, i) => (
         <li key={s.title} className="group relative">
-          <span className="relative z-10 grid h-16 w-16 place-items-center rounded-full border border-saffron/50 bg-gradient-to-br from-navy to-abyss text-white shadow-[0_22px_44px_-18px_rgb(7_31_53/70%)] ring-8 ring-paper transition duration-300 group-hover:border-saffron group-hover:shadow-[0_22px_48px_-16px_rgb(224_122_42/65%)]">
+          <span className="relative z-10 grid h-16 w-16 place-items-center rounded-full border border-saffron/50 bg-gradient-to-br from-navy to-abyss text-white shadow-[0_22px_44px_-18px_rgb(8_26_64/70%)] ring-8 ring-paper transition duration-300 group-hover:border-saffron group-hover:shadow-[0_22px_48px_-16px_rgb(242_106_33/65%)]">
             <Icon name={icons[i] ?? "check"} className="h-7 w-7" />
           </span>
           <p className="eyebrow mt-8">Step {String(i + 1).padStart(2, "0")}</p>
@@ -532,7 +532,7 @@ export function TwoCountryPlan() {
   return (
     <div className="grid items-center gap-4 md:grid-cols-[1fr_auto_1fr]">
       {column("In the US", "flag", us)}
-      <div className="mx-auto grid h-36 w-36 place-items-center rounded-full border border-saffron/60 bg-gradient-to-br from-navy to-abyss text-center text-white shadow-[0_0_80px_-14px_rgb(224_122_42/70%)]">
+      <div className="mx-auto grid h-36 w-36 place-items-center rounded-full border border-saffron/60 bg-gradient-to-br from-navy to-abyss text-center text-white shadow-[0_0_80px_-14px_rgb(242_106_33/70%)]">
         <span className="px-3 text-sm font-bold leading-tight">One coordinated plan<span aria-hidden="true" className="block pt-1 text-saffron-soft">⇄</span></span>
       </div>
       {column("In India", "property", india)}

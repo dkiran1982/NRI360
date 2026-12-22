@@ -96,18 +96,18 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-abyss/[0.82] text-white shadow-[0_24px_50px_-32px_rgb(0_0_0/90%)] backdrop-blur-2xl backdrop-saturate-150">
+    <header className="sticky top-0 z-40 border-b border-line bg-white/[0.94] text-navy shadow-[0_12px_30px_-24px_rgb(11_31_77/35%)] backdrop-blur-2xl backdrop-saturate-150">
       <div className="wrap-wide relative flex min-h-[4.5rem] items-center justify-between gap-4 py-2">
         <Link href="/" aria-label="NRI360 home" onClick={closeMenus} className="flex shrink-0 items-center gap-3.5 rounded-[0.65rem]">
           <Logo alt="" size={46} />
           <span className="hidden leading-none min-[420px]:block xl:hidden 2xl:block">
-            <span className="block font-display text-[1.85rem] font-medium tracking-[-0.02em] text-white">NRI360</span>
-            <span className="mt-1 block text-[0.6rem] font-bold uppercase tracking-[0.3em] text-saffron-soft">US ↔ India</span>
+            <span className="block font-display text-[1.85rem] font-medium tracking-[-0.02em] text-navy">NRI360</span>
+            <span className="mt-1 block text-[0.6rem] font-bold uppercase tracking-[0.3em] text-saffron-ink">US ↔ India</span>
           </span>
         </Link>
         <button
           type="button"
-          className="ml-auto inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/25 transition-colors hover:bg-white/10 focus-visible:outline-white xl:hidden"
+          className="ml-auto inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-navy/25 transition-colors hover:bg-navy/5 xl:hidden"
           aria-expanded={open}
           aria-controls="site-nav"
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
@@ -131,7 +131,7 @@ export function Header() {
           aria-label="Main"
           onPointerEnter={hoverOpen}
           onPointerLeave={hoverLeave}
-          className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] flex-col gap-1 overflow-y-auto border-b border-white/10 bg-abyss/[0.97] px-5 py-4 text-white shadow-2xl backdrop-blur-2xl xl:static xl:flex xl:max-h-none xl:flex-row xl:items-center xl:gap-0.5 2xl:gap-2 xl:overflow-visible xl:border-0 xl:bg-transparent xl:p-0 xl:text-white xl:shadow-none`}
+          className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] flex-col gap-1 overflow-y-auto border-b border-line bg-white/[0.98] px-5 py-4 text-navy shadow-2xl backdrop-blur-2xl xl:static xl:flex xl:max-h-none xl:flex-row xl:items-center xl:gap-0.5 2xl:gap-2 xl:overflow-visible xl:border-0 xl:bg-transparent xl:p-0 xl:text-navy xl:shadow-none`}
         >
           {nav.map((n) => {
             const active = path === n.href || path.startsWith(n.href + "/");
@@ -151,7 +151,7 @@ export function Header() {
                   aria-expanded={openMenu === n.href}
                   aria-controls={`nav-menu-${n.href.slice(1).replaceAll("/", "-")}`}
                   onClick={() => setOpenMenu((current) => current === n.href ? null : n.href)}
-                  className={`relative flex min-h-12 w-full items-center justify-between rounded-xl border border-transparent px-3 py-3 text-left text-[0.8rem] font-bold uppercase tracking-[0.09em] transition duration-300 xl:min-h-11 xl:w-auto xl:justify-start xl:gap-1.5 xl:whitespace-nowrap xl:rounded-full xl:px-3 xl:py-2.5 2xl:px-3.5 ${active || openMenu === n.href ? "border-saffron/40 bg-white/10 text-white shadow-[inset_0_1px_0_rgb(255_255_255/14%),0_14px_30px_-16px_rgb(224_122_42/70%)] after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:bg-gradient-to-r after:from-saffron-soft after:to-saffron after:content-['']" : "text-mist hover:border-white/15 hover:bg-white/[0.07] hover:text-white"}`}
+                  className={`relative flex min-h-12 w-full items-center justify-between rounded-xl border border-transparent px-3 py-3 text-left text-[0.8rem] font-bold uppercase tracking-[0.09em] transition duration-300 xl:min-h-11 xl:w-auto xl:justify-start xl:gap-1.5 xl:whitespace-nowrap xl:rounded-full xl:px-3 xl:py-2.5 2xl:px-3.5 ${active || openMenu === n.href ? "border-saffron/50 bg-saffron/10 text-navy shadow-[0_10px_24px_-16px_rgb(242_106_33/60%)] after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:bg-gradient-to-r after:from-saffron-soft after:to-saffron after:content-['']" : "text-navy-soft hover:border-navy/15 hover:bg-navy/[0.05] hover:text-navy"}`}
                 >
                   {n.label}
                   <span aria-hidden="true" className={`text-xs text-saffron-soft transition-transform duration-300 ${openMenu === n.href ? "rotate-180" : ""}`}>⌄</span>
@@ -276,7 +276,7 @@ export function Header() {
           <Link
             href="/contact"
             onClick={closeMenus}
-            className="mt-3 inline-flex min-h-12 items-center justify-center rounded-full bg-gradient-to-b from-saffron-soft to-saffron px-6 py-3 text-center text-sm font-bold text-abyss shadow-[0_16px_36px_-14px_rgb(224_122_42/85%)] transition duration-300 hover:-translate-y-px hover:brightness-[1.05] xl:ml-3 xl:mt-0"
+            className="mt-3 inline-flex min-h-12 items-center justify-center rounded-full bg-gradient-to-b from-saffron-soft to-saffron px-6 py-3 text-center text-sm font-bold text-abyss shadow-[0_16px_36px_-14px_rgb(242_106_33/85%)] transition duration-300 hover:-translate-y-px hover:brightness-[1.05] xl:ml-3 xl:mt-0"
           >
             Book a consultation
           </Link>
@@ -284,7 +284,7 @@ export function Header() {
             href="/portal"
             onClick={closeMenus}
             aria-current={path === "/portal" || path.startsWith("/portal/") ? "page" : undefined}
-            className={`inline-flex min-h-11 items-center justify-center rounded-full px-3 py-2 text-center text-sm font-semibold transition-colors xl:px-3 xl:py-2.5 ${path === "/portal" || path.startsWith("/portal/") ? "bg-white/10 text-white shadow-[inset_0_-2px_0_var(--color-saffron)]" : "text-mist hover:bg-white/[0.07] hover:text-white"}`}
+            className={`inline-flex min-h-11 items-center justify-center rounded-full px-3 py-2 text-center text-sm font-semibold transition-colors xl:px-3 xl:py-2.5 ${path === "/portal" || path.startsWith("/portal/") ? "bg-navy/[0.06] text-navy shadow-[inset_0_-2px_0_var(--color-saffron)]" : "text-navy-soft hover:bg-navy/[0.05] hover:text-navy"}`}
           >
             Client login
           </Link>

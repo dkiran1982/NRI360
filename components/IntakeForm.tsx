@@ -101,7 +101,7 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
             href={`https://wa.me/${waDigits}?text=${encodeURIComponent(`Hello NRI360, I just requested a consultation about: ${pickedLabels.join(", ")}.`)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex min-h-12 items-center rounded-full bg-gradient-to-b from-saffron-soft to-saffron px-7 py-3 text-sm font-bold text-abyss shadow-[0_20px_44px_-16px_rgb(224_122_42/75%)] transition duration-300 hover:-translate-y-0.5 hover:brightness-[1.04]"
+            className="mt-4 inline-flex min-h-12 items-center rounded-full bg-gradient-to-b from-saffron-soft to-saffron px-7 py-3 text-sm font-bold text-abyss shadow-[0_20px_44px_-16px_rgb(242_106_33/75%)] transition duration-300 hover:-translate-y-0.5 hover:brightness-[1.04]"
           >
             Message us on WhatsApp
           </a>
@@ -368,7 +368,7 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
       </div>
 
       <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" disabled={state === "sending"} className="inline-flex min-h-[3.6rem] items-center justify-center rounded-full bg-gradient-to-b from-saffron-soft to-saffron px-9 py-4 text-[0.98rem] font-bold text-abyss shadow-[0_24px_50px_-16px_rgb(224_122_42/85%)] transition duration-300 hover:-translate-y-0.5 hover:brightness-[1.04] disabled:opacity-60">
+        <button type="submit" disabled={state === "sending"} className="inline-flex min-h-[3.6rem] items-center justify-center rounded-full bg-gradient-to-b from-saffron-soft to-saffron px-9 py-4 text-[0.98rem] font-bold text-abyss shadow-[0_24px_50px_-16px_rgb(242_106_33/85%)] transition duration-300 hover:-translate-y-0.5 hover:brightness-[1.04] disabled:opacity-60">
           {state === "sending" ? "Sending…" : "Submit client profile"}
         </button>
         <p role="status" aria-live="polite" className="text-sm text-red-700">{state === "error" ? msg : ""}</p>

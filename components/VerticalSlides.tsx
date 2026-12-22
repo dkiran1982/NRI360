@@ -182,7 +182,7 @@ const scenes: Record<Pillar, () => ReactNode> = {
 };
 
 const tints: Record<Pillar, string> = {
-  career: "from-[#123b5d]/80 to-[#02080f]/40",
+  career: "from-[#0B1F4D]/80 to-[#02080f]/40",
   education: "from-[#123a5e]/80 to-[#02080f]/40",
   wealth: "from-[#0c3a3a]/80 to-[#02080f]/40",
   immigration: "from-[#102f52]/80 to-[#02080f]/40",
@@ -271,7 +271,7 @@ export function VerticalSlides({ slides }: { slides: HomeSlide[] }) {
                       </li>
                     ))}
                   </ul>
-                  <Link href={slide.href} className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-gradient-to-b from-saffron-soft to-saffron px-7 py-3 text-sm font-bold text-abyss shadow-[0_20px_44px_-16px_rgb(224_122_42/75%)] transition duration-300 hover:-translate-y-0.5 hover:brightness-[1.04]">
+                  <Link href={slide.href} className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-gradient-to-b from-saffron-soft to-saffron px-7 py-3 text-sm font-bold text-abyss shadow-[0_20px_44px_-16px_rgb(242_106_33/75%)] transition duration-300 hover:-translate-y-0.5 hover:brightness-[1.04]">
                     Explore {slide.label.split(" & ")[0]}
                     <span aria-hidden="true">→</span>
                   </Link>

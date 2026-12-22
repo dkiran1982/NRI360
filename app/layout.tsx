@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-export const viewport: Viewport = { themeColor: "#07365d" };
+export const viewport: Viewport = { themeColor: "#0B1F4D" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const org = {
