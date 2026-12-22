@@ -97,8 +97,8 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white/[0.94] text-navy shadow-[0_12px_30px_-24px_rgb(11_31_77/35%)] backdrop-blur-2xl backdrop-saturate-150">
-      <div className="wrap-wide relative flex min-h-[4.5rem] items-center justify-between gap-4 py-2">
-        <Link href="/" aria-label="NRI360 home" onClick={closeMenus} className="flex shrink-0 items-center gap-3.5 rounded-[0.65rem]">
+      <div className="wrap-wide relative grid min-h-[4.5rem] grid-cols-[1fr_auto_1fr] items-center gap-4 py-2 xl:flex xl:justify-between">
+        <Link href="/" aria-label="NRI360 home" onClick={closeMenus} className="col-start-2 row-start-1 flex shrink-0 items-center gap-3.5 rounded-[0.65rem] xl:col-auto xl:row-auto">
           <Logo alt="" size={46} />
           <span className="hidden leading-none min-[420px]:block xl:hidden 2xl:block">
             <span className="block font-display text-[1.85rem] font-medium tracking-[-0.02em] text-navy">NRI360</span>
@@ -107,7 +107,7 @@ export function Header() {
         </Link>
         <button
           type="button"
-          className="ml-auto inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-navy/25 transition-colors hover:bg-navy/5 xl:hidden"
+          className="col-start-1 row-start-1 inline-flex h-11 w-11 shrink-0 justify-self-start items-center justify-center rounded-full border border-navy/25 transition-colors hover:bg-navy/5 xl:hidden"
           aria-expanded={open}
           aria-controls="site-nav"
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
@@ -131,7 +131,7 @@ export function Header() {
           aria-label="Main"
           onPointerEnter={hoverOpen}
           onPointerLeave={hoverLeave}
-          className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] flex-col gap-1 overflow-y-auto border-b border-line bg-white/[0.98] px-5 py-4 text-navy shadow-2xl backdrop-blur-2xl xl:static xl:flex xl:max-h-none xl:flex-row xl:items-center xl:gap-0.5 2xl:gap-2 xl:overflow-visible xl:border-0 xl:bg-transparent xl:p-0 xl:text-navy xl:shadow-none`}
+          className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] flex-col gap-1 overflow-y-auto border-b border-line bg-white px-5 py-4 text-navy shadow-2xl backdrop-blur-2xl xl:static xl:flex xl:max-h-none xl:flex-row xl:items-center xl:gap-0.5 2xl:gap-2 xl:overflow-visible xl:border-0 xl:bg-transparent xl:p-0 xl:text-navy xl:shadow-none`}
         >
           {nav.map((n) => {
             const active = path === n.href || path.startsWith(n.href + "/");
