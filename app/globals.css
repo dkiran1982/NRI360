@@ -8,25 +8,25 @@
   Colour names from v1 are kept stable so every existing page inherits v2.
 */
 @theme {
-  --color-nav: #14507f;
-  --color-nav-deep: #0a2c4a;
-  --color-navy: #0d3556;
-  --color-navy-deep: #071f35;
-  --color-navy-soft: #33566f;
-  --color-night: #051423;
-  --color-abyss: #02080f;
-  --color-saffron: #e07a2a;
-  --color-saffron-soft: #f2a65e;
-  --color-saffron-ink: #96470b;
-  --color-gold: #c49a5c;
-  --color-paper: #fbfaf7;
-  --color-ivory: #f3eee3;
+  --color-nav: #075a96;
+  --color-nav-deep: #07365d;
+  --color-navy: #123b5d;
+  --color-navy-deep: #092b49;
+  --color-navy-soft: #355b79;
+  --color-night: #092b49;
+  --color-abyss: #07365d;
+  --color-saffron: #e87924;
+  --color-saffron-soft: #f39b56;
+  --color-saffron-ink: #a64b0b;
+  --color-gold: #f39b56;
+  --color-paper: #f5f8fb;
+  --color-ivory: #eef4f8;
   --color-panel: #ffffff;
-  --color-ink: #0e1d2b;
-  --color-muted: #43586a;
-  --color-line: #e3dccb;
-  --color-line-blue: #d3dde5;
-  --color-mist: #c3d2df;
+  --color-ink: #172b3b;
+  --color-muted: #526779;
+  --color-line: #d9e3ec;
+  --color-line-blue: #d9e3ec;
+  --color-mist: #d5e0e9;
 
   --font-display: var(--font-serif), "Iowan Old Style", Georgia, serif;
   --font-sans: var(--font-body), "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -36,10 +36,10 @@
   --radius-2xl: 1.5rem;
   --radius-3xl: 2rem;
 
-  --shadow-card: 0 1px 2px rgb(7 31 53 / 4%), 0 24px 48px -32px rgb(7 31 53 / 28%);
-  --shadow-lift: 0 2px 4px rgb(7 31 53 / 5%), 0 40px 72px -40px rgb(7 31 53 / 45%);
+  --shadow-card: 0 1px 2px rgb(9 43 73 / 4%), 0 24px 48px -32px rgb(9 43 73 / 28%);
+  --shadow-lift: 0 2px 4px rgb(9 43 73 / 5%), 0 40px 72px -40px rgb(9 43 73 / 45%);
   --shadow-panel: 0 48px 110px -48px rgb(0 0 0 / 80%);
-  --shadow-glow: 0 0 0 1px rgb(242 166 94 / 35%), 0 24px 70px -24px rgb(224 122 42 / 55%);
+  --shadow-glow: 0 0 0 1px rgb(243 155 86 / 35%), 0 24px 70px -24px rgb(232 121 36 / 55%);
 }
 
 @layer base {
@@ -127,10 +127,10 @@
   .hero-backdrop {
     background-color: var(--color-abyss);
     background-image:
-      radial-gradient(ellipse 60rem 34rem at 85% -12%, rgb(224 122 42 / 26%), transparent 62%),
-      radial-gradient(ellipse 52rem 40rem at -8% 108%, rgb(20 80 127 / 62%), transparent 64%),
-      radial-gradient(ellipse 30rem 20rem at 55% 118%, rgb(196 154 92 / 14%), transparent 65%),
-      linear-gradient(155deg, #0a2c4a 0%, var(--color-night) 46%, var(--color-abyss) 100%);
+      radial-gradient(ellipse 60rem 34rem at 85% -12%, rgb(232 121 36 / 26%), transparent 62%),
+      radial-gradient(ellipse 52rem 40rem at -8% 108%, rgb(7 90 150 / 62%), transparent 64%),
+      radial-gradient(ellipse 30rem 20rem at 55% 118%, rgb(243 155 86 / 14%), transparent 65%),
+      linear-gradient(155deg, #07365d 0%, var(--color-night) 46%, var(--color-abyss) 100%);
   }
   .hero-backdrop::before {
     content: "";
@@ -147,12 +147,12 @@
   .light-backdrop {
     background-color: var(--color-paper);
     background-image:
-      radial-gradient(ellipse 56rem 30rem at 92% -10%, rgb(224 122 42 / 7%), transparent 60%),
-      radial-gradient(ellipse 48rem 34rem at -10% 110%, rgb(20 80 127 / 7%), transparent 62%);
+      radial-gradient(ellipse 56rem 30rem at 92% -10%, rgb(232 121 36 / 7%), transparent 60%),
+      radial-gradient(ellipse 48rem 34rem at -10% 110%, rgb(7 90 150 / 7%), transparent 62%);
   }
   .hero-panel {
     border: 1px solid rgb(255 255 255 / 70%);
-    background: linear-gradient(165deg, #ffffff, #fbf8f1);
+    background: linear-gradient(165deg, #ffffff, #f5f8fb);
     box-shadow: var(--shadow-panel);
   }
   /* Dark glass data panel with a luminous edge. */
@@ -174,7 +174,7 @@
     border-radius: inherit;
     pointer-events: none;
     padding: 1px;
-    background: linear-gradient(150deg, rgb(242 166 94 / 75%), rgb(255 255 255 / 8%) 38%, rgb(20 80 127 / 55%) 100%);
+    background: linear-gradient(150deg, rgb(243 155 86 / 75%), rgb(255 255 255 / 8%) 38%, rgb(7 90 150 / 55%) 100%);
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
@@ -207,7 +207,7 @@
     @apply inline-flex min-h-11 items-center gap-2 text-sm font-bold text-saffron-ink underline-offset-4 hover:underline;
   }
   .text-gradient {
-    background: linear-gradient(96deg, #f7c08a 0%, var(--color-saffron-soft) 34%, var(--color-saffron) 68%, var(--color-gold) 100%);
+    background: linear-gradient(96deg, #f7b27a 0%, var(--color-saffron-soft) 34%, var(--color-saffron) 68%, var(--color-gold) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -240,8 +240,8 @@
         rgb(255 255 255 / 96%) 0%,
         rgb(255 246 232 / 78%) 26%,
         rgb(250 214 175 / 58%) 48%,
-        rgb(242 166 94 / 46%) 72%,
-        rgb(224 122 42 / 34%) 100%
+        rgb(243 155 86 / 46%) 72%,
+        rgb(232 121 36 / 34%) 100%
       );
     -webkit-background-clip: text;
     background-clip: text;
@@ -249,7 +249,7 @@
     -webkit-text-stroke: 1px rgb(255 240 220 / 38%);
     filter:
       drop-shadow(0 2px 10px rgb(255 220 180 / 22%))
-      drop-shadow(0 22px 48px rgb(224 122 42 / 26%));
+      drop-shadow(0 22px 48px rgb(232 121 36 / 26%));
   }
   .monument-fade {
     @apply select-none font-display font-medium;
@@ -257,21 +257,21 @@
     letter-spacing: -0.02em;
     background:
       linear-gradient(112deg, rgb(255 255 255 / 0%) 34%, rgb(255 255 255 / 22%) 47%, rgb(255 255 255 / 0%) 60%),
-      linear-gradient(180deg, rgb(255 255 255 / 42%) 0%, rgb(250 214 175 / 26%) 42%, rgb(242 166 94 / 16%) 72%, rgb(255 255 255 / 2%) 100%);
+      linear-gradient(180deg, rgb(255 255 255 / 42%) 0%, rgb(250 214 175 / 26%) 42%, rgb(243 155 86 / 16%) 72%, rgb(255 255 255 / 2%) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
     -webkit-text-stroke: 1px rgb(255 240 220 / 22%);
-    filter: drop-shadow(0 16px 40px rgb(224 122 42 / 16%));
+    filter: drop-shadow(0 16px 40px rgb(232 121 36 / 16%));
   }
   /* Cinematic dark band for alternating sections on every page. */
   .dark-band {
     @apply relative overflow-hidden text-white;
     background-color: var(--color-abyss);
     background-image:
-      radial-gradient(ellipse 60rem 34rem at 85% -12%, rgb(224 122 42 / 22%), transparent 62%),
-      radial-gradient(ellipse 52rem 40rem at -8% 108%, rgb(20 80 127 / 55%), transparent 64%),
-      linear-gradient(155deg, #0a2c4a 0%, var(--color-night) 46%, var(--color-abyss) 100%);
+      radial-gradient(ellipse 60rem 34rem at 85% -12%, rgb(232 121 36 / 22%), transparent 62%),
+      radial-gradient(ellipse 52rem 40rem at -8% 108%, rgb(7 90 150 / 55%), transparent 64%),
+      linear-gradient(155deg, #07365d 0%, var(--color-night) 46%, var(--color-abyss) 100%);
   }
   .dark-band::before {
     content: "";
@@ -293,13 +293,13 @@
     border: 1px solid rgb(255 255 255 / 14%);
     background-color: var(--color-abyss);
     background-image:
-      radial-gradient(ellipse 44rem 22rem at 88% -18%, rgb(224 122 42 / 26%), transparent 62%),
-      radial-gradient(ellipse 38rem 26rem at -6% 112%, rgb(20 80 127 / 60%), transparent 64%),
-      linear-gradient(155deg, rgb(10 44 74 / 97%) 0%, rgb(5 20 35 / 98%) 48%, rgb(2 8 15 / 99%) 100%);
+      radial-gradient(ellipse 44rem 22rem at 88% -18%, rgb(232 121 36 / 26%), transparent 62%),
+      radial-gradient(ellipse 38rem 26rem at -6% 112%, rgb(7 90 150 / 60%), transparent 64%),
+      linear-gradient(155deg, rgb(7 54 93 / 97%) 0%, rgb(9 43 73 / 98%) 48%, rgb(7 54 93 / 99%) 100%);
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 16%),
       0 64px 130px -44px rgb(0 0 0 / 92%),
-      0 24px 60px -30px rgb(224 122 42 / 45%);
+      0 24px 60px -30px rgb(232 121 36 / 45%);
     backdrop-filter: blur(22px) saturate(150%);
     animation: mega-in 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
@@ -345,17 +345,17 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: radial-gradient(ellipse 18rem 10rem at 85% -20%, rgb(224 122 42 / 30%), transparent 65%);
+    background: radial-gradient(ellipse 18rem 10rem at 85% -20%, rgb(232 121 36 / 30%), transparent 65%);
     opacity: 0;
     transition: opacity 300ms ease;
   }
   .mega-tile:hover,
   .mega-tile:focus-visible {
     transform: translateY(-3px);
-    border-color: rgb(242 166 94 / 55%);
+    border-color: rgb(243 155 86 / 55%);
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 14%),
-      0 26px 50px -26px rgb(224 122 42 / 60%);
+      0 26px 50px -26px rgb(232 121 36 / 60%);
   }
   .mega-tile:hover::before,
   .mega-tile:focus-visible::before {
@@ -372,7 +372,7 @@
   .mega-link:focus-visible {
     transform: translateX(4px);
     background: rgb(255 255 255 / 7%);
-    border-color: rgb(242 166 94 / 45%);
+    border-color: rgb(243 155 86 / 45%);
     color: #fff;
   }
   @media (prefers-reduced-motion: reduce) {
@@ -400,8 +400,8 @@
   }
   .glass-card:hover {
     transform: translateY(-5px);
-    border-color: rgb(242 166 94 / 45%);
-    box-shadow: 0 34px 70px -34px rgb(224 122 42 / 55%);
+    border-color: rgb(243 155 86 / 45%);
+    box-shadow: 0 34px 70px -34px rgb(232 121 36 / 55%);
   }
   .bento-card {
     @apply relative overflow-hidden rounded-3xl border border-line bg-panel p-6 sm:p-8;
@@ -442,7 +442,7 @@
   .brand-shell select:focus,
   .brand-shell textarea:focus {
     border-color: var(--color-saffron);
-    box-shadow: 0 0 0 4px rgb(224 122 42 / 16%);
+    box-shadow: 0 0 0 4px rgb(232 121 36 / 16%);
     outline: none;
   }
   .brand-shell button {

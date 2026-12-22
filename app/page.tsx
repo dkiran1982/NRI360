@@ -97,14 +97,14 @@ function OrbitVisual() {
       <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full">
         <defs>
           <linearGradient id="orbit-arc" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#14507f" />
-            <stop offset="55%" stopColor="#f2a65e" />
-            <stop offset="100%" stopColor="#e07a2a" />
+            <stop offset="0%" stopColor="#075a96" />
+            <stop offset="55%" stopColor="#f39b56" />
+            <stop offset="100%" stopColor="#e87924" />
           </linearGradient>
         </defs>
         <path d="M8 88 Q50 58 92 88" fill="none" stroke="url(#orbit-arc)" strokeWidth="0.7" strokeDasharray="1.6 2.4" strokeLinecap="round" />
-        <circle className="pulse-dot" cx="8" cy="88" r="4" fill="#f2a65e" />
-        <circle className="pulse-dot" cx="92" cy="88" r="4" fill="#e07a2a" style={{ animationDelay: "1.3s" }} />
+        <circle className="pulse-dot" cx="8" cy="88" r="4" fill="#f39b56" />
+        <circle className="pulse-dot" cx="92" cy="88" r="4" fill="#e87924" style={{ animationDelay: "1.3s" }} />
       </svg>
       <span className="absolute bottom-[4%] left-0 text-[0.65rem] font-bold uppercase tracking-[0.22em] text-mist">US</span>
       <span className="absolute bottom-[4%] right-0 text-[0.65rem] font-bold uppercase tracking-[0.22em] text-mist">India</span>

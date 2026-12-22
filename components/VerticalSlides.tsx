@@ -182,7 +182,7 @@ const scenes: Record<Pillar, () => ReactNode> = {
 };
 
 const tints: Record<Pillar, string> = {
-  career: "from-[#0d3556]/80 to-[#02080f]/40",
+  career: "from-[#123b5d]/80 to-[#02080f]/40",
   education: "from-[#123a5e]/80 to-[#02080f]/40",
   wealth: "from-[#0c3a3a]/80 to-[#02080f]/40",
   immigration: "from-[#102f52]/80 to-[#02080f]/40",
