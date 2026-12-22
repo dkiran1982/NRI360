@@ -34,6 +34,11 @@ class Settings(BaseSettings):
     # Optional notification webhook (Slack, HubSpot workflow, Zapier) called after each new intake.
     intake_webhook_url: str = ""
 
+    # Client documents are stored encrypted on this directory (a Docker volume in production).
+    upload_dir: str = "/data/uploads"
+    # Optional dedicated key (any long random string). When empty, a key is derived from CLIENT_AUTH_SECRET.
+    document_encryption_key: str = ""
+
     rate_limit_per_window: int = 5
     rate_limit_window_seconds: int = 600
 

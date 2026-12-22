@@ -14,7 +14,7 @@ type Message = {
 
 const PAGE_SIZE = 200;
 
-export function CaseConversation({ endpoint, canPost }: { endpoint: string; canPost: boolean }) {
+export function CaseConversation({ endpoint, canPost, lockedNote }: { endpoint: string; canPost: boolean; lockedNote?: string }) {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [message, setMessage] = useState("");
@@ -45,6 +45,22 @@ export function CaseConversation({ endpoint, canPost }: { endpoint: string; canP
         if (active) setLoading(false);
       });
     return () => { active = false; };
+  }, [endpoint, open]);
+
+  // While the conversation is open, quietly pick up new messages every 20 seconds (only when the tab is visible).
+  useEffect(() => {
+    if (!open) return;
+    const timer = setInterval(() => {
+      if (document.visibilityState !== "visible") return;
+      fetch(`${endpoint}?limit=${PAGE_SIZE}&offset=0`, { cache: "no-store" })
+        .then(async (response) => {
+          if (!response.ok) return;
+          const latest: Message[] = await response.json();
+          setMessages((current) => (latest.length > current.length ? latest : current));
+        })
+        .catch(() => undefined);
+    }, 20000);
+    return () => clearInterval(timer);
   }, [endpoint, open]);
 
   async function loadMore() {
@@ -133,7 +149,7 @@ export function CaseConversation({ endpoint, canPost }: { endpoint: string; canP
               </button>
             </form>
           ) : (
-            <p className="text-sm text-muted">Messaging is available after this service request is approved.</p>
+            <p className="text-sm text-muted">{lockedNote || "Messaging is available after this service request is approved."}</p>
           )}
         </div>
       )}

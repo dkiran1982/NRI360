@@ -233,6 +233,31 @@ function FinancialManagementIcon({ icon }: { icon: typeof financialManagementAre
   );
 }
 
+const taxFilingColumns = [
+  {
+    country: "United States",
+    flag: "US",
+    text: "Records people commonly gather for a US return. Your tax professional confirms what applies to you.",
+    items: [
+      "Income statements such as W-2, 1099 and brokerage forms",
+      "Bank and investment account statements, including accounts held in India",
+      "Records of rental or other income from property",
+      "Prior-year returns and any notices received",
+    ],
+  },
+  {
+    country: "India",
+    flag: "IN",
+    text: "Records people commonly gather for an Indian return. Your tax professional confirms what applies to you.",
+    items: [
+      "Bank statements and interest certificates for NRE, NRO or FCNR accounts",
+      "Rental, sale or other property records and TDS certificates",
+      "Investment and dividend statements",
+      "Prior-year returns, PAN details and any notices received",
+    ],
+  },
+] as const;
+
 const financialAdvocacyStages = [
   {
     title: "Clarify the issue",
@@ -409,6 +434,45 @@ export default async function ServicePage({ params }: Props) {
         </section>
       )}
 
+      {s.slug === "tax-filing-help" && (
+        <section className="light-backdrop border-y border-line py-24 sm:py-32">
+          <div className="wrap">
+            <SectionHead
+              eyebrow="Two countries, one checklist"
+              title="Get your records ready before your tax professional asks"
+              text="A tax professional of your choice decides what you must file and when. We help you arrive with the documents in order."
+            />
+            <div className="grid gap-5 md:grid-cols-2">
+              {taxFilingColumns.map((col, index) => (
+                <article key={col.country} className="bento-card flex h-full flex-col gap-5">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-4">
+                      <span aria-hidden="true" className="grid h-14 w-14 place-items-center rounded-[1.1rem] border border-line bg-ivory font-display text-sm font-bold text-navy">{col.flag}</span>
+                      <h3 className="font-display text-2xl font-medium text-navy-deep">{col.country}</h3>
+                    </div>
+                    <p className="eyebrow">0{index + 1}</p>
+                  </div>
+                  <p className="text-[0.98rem] leading-7 text-muted">{col.text}</p>
+                  <ul className="space-y-3">
+                    {col.items.map((item) => (
+                      <li key={item} className="flex gap-3 text-[0.98rem] leading-7 text-ink">
+                        <span aria-hidden="true" className="mt-3.5 h-0.5 w-3 shrink-0 bg-saffron" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+            <div className="mt-6">
+              <Notice>
+                Filing requirements, forms and deadlines differ by country and change over time. Always confirm them with a licensed tax professional or the official tax authority; this list is general and is not tax advice.
+              </Notice>
+            </div>
+          </div>
+        </section>
+      )}
+
       {s.slug === "financial-advocacy" && (
         <section className="light-backdrop border-y border-line py-24 sm:py-32">
           <div className="wrap">
@@ -556,7 +620,7 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </section>
 
-      {s.slug === "pr-and-digital-marketing" && (
+      {s.slug === "community-media-services" && (
         <section className="dark-band py-24 sm:py-32">
           <div className="wrap">
             <SectionHead tone="dark" eyebrow="Where we focus" title="Media relations, press materials, interviews, podcasts and news coverage" text="Outlets decide what to publish or broadcast, so coverage is never guaranteed. Any paid placement is clearly identified." />

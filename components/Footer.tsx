@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { disclaimer, site } from "@/lib/site";
-import { pillars, type Pillar } from "@/lib/services";
+import { allPillars, pillars, servicesByPillar, type Pillar } from "@/lib/services";
 
-const pillarOrder: Pillar[] = ["career", "education", "wealth-property", "immigration", "media"];
+const serviceGroups: { heading: string; pillars: Pillar[] }[] = [
+  { heading: "Services", pillars: allPillars.slice(0, 3) },
+  { heading: "More services", pillars: allPillars.slice(3) },
+];
 const company = [
   { href: "/about", label: "About NRI360" },
   { href: "/who-we-help", label: "Who we help" },
@@ -32,7 +35,7 @@ export function Footer() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60rem_26rem_at_85%_-10%,rgb(224_122_42/14%),transparent_62%),radial-gradient(ellipse_44rem_30rem_at_-8%_110%,rgb(20_80_127/40%),transparent_64%)]"
       />
       <div aria-hidden="true" className="relative h-px bg-gradient-to-r from-transparent via-saffron/70 to-transparent" />
-      <div className="wrap relative grid gap-14 py-24 sm:py-28 lg:grid-cols-[1.4fr_1fr_0.8fr_0.9fr]">
+      <div className="wrap relative grid gap-14 py-24 sm:py-28 lg:grid-cols-[1.25fr_1fr_1fr_0.7fr_0.85fr]">
         <div className="max-w-md">
           <div className="flex items-center gap-4">
             <Logo alt="NRI360" size={54} />
@@ -46,7 +49,7 @@ export function Footer() {
           <p className="mt-9 font-display text-[2rem] leading-[1.15] text-white">{site.tagline}</p>
           <p className="mt-5 text-[0.98rem] leading-7 text-mist">
             One coordinated plan across career, education, wealth and property, immigration, and
-            community media — with licensed professionals where the work requires them.
+            PR services — with licensed professionals where the work requires them.
           </p>
           <Link
             href="/contact"
@@ -56,23 +59,31 @@ export function Footer() {
           </Link>
         </div>
 
-        <nav aria-label="Practice areas">
-          <h2 className={headingClass}>Practice areas</h2>
-          <ul className="mt-6 space-y-1">
-            {pillarOrder.map((pillar) => (
-              <li key={pillar}>
-                <a href={pillars[pillar].href} className={linkClass}>
-                  {pillars[pillar].label}
-                </a>
-              </li>
-            ))}
-            <li>
-              <Link href="/services" className={linkClass}>
-                All services
-              </Link>
-            </li>
-          </ul>
-        </nav>
+        {serviceGroups.map((group) => (
+          <nav key={group.heading} aria-label={group.heading}>
+            <h2 className={headingClass}>{group.heading}</h2>
+            <div className="mt-6 space-y-7">
+              {group.pillars.map((pillar) => (
+                <div key={pillar}>
+                  <h3 className="text-[0.72rem] font-bold uppercase tracking-[0.16em] text-white/85">
+                    <a href={pillars[pillar].href} className="transition-colors hover:text-saffron-soft">
+                      {pillars[pillar].label}
+                    </a>
+                  </h3>
+                  <ul className="mt-2.5 space-y-0.5">
+                    {servicesByPillar(pillar).map((service) => (
+                      <li key={service.slug}>
+                        <Link href={`/services/${service.slug}`} className="inline-flex min-h-8 items-center text-[0.92rem] text-mist transition-colors hover:text-white hover:underline hover:underline-offset-4">
+                          {service.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </nav>
+        ))}
 
         <nav aria-label="Company">
           <h2 className={headingClass}>Company</h2>

@@ -6,6 +6,7 @@ import { services } from "@/lib/services";
 import { responseError } from "@/lib/blog";
 import { CaseActivityFeed } from "@/components/CaseActivityFeed";
 import { CaseConversation } from "@/components/CaseConversation";
+import { CaseDocuments } from "@/components/CaseDocuments";
 import { ConsultationEditor } from "@/components/ConsultationEditor";
 import type { ApprovalStatus, Consultation, IntakeStatus } from "@/lib/consultations";
 
@@ -245,6 +246,7 @@ export function AdminConsultations() {
                     endpoint={`/api/blog/admin/consultations/${row.id}/services/${service.id}/messages`}
                     canPost={service.approval_status === "approved"}
                   />
+                  <CaseDocuments endpoint={`/api/blog/admin/consultations/${row.id}/services/${service.id}/documents`} />
                 </div>
               ))}
             </div>

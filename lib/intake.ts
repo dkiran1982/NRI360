@@ -1,47 +1,16 @@
 import { z } from "zod";
 
-export const serviceGroups: { group: string; options: { value: string; label: string; more?: "eb1a" | "niw" | "research" | "ivy" | "admissions" | "property" }[] }[] = [
-  {
-    group: "Career Orchestration & Professional Growth",
-    options: [
-      { value: "career-orchestration", label: "Career orchestration" },
-      { value: "training-and-job-search", label: "Training and job search" },
-    ],
-  },
-  {
-    group: "Community Media & Publicity",
-    options: [{ value: "pr-and-digital-marketing", label: "PR and digital marketing" }],
-  },
-  {
-    group: "Education & Admissions",
-    options: [
-      { value: "admissions", label: "Undergraduate, master's, and PhD admissions", more: "admissions" },
-      { value: "research-academic-projects", label: "Research and academic projects", more: "research" },
-      { value: "ivy-league-pathway", label: "Pathway to Ivy League and top universities", more: "ivy" },
-    ],
-  },
-  {
-    group: "Wealth & Property Services",
-    options: [
-      { value: "wealth-management", label: "Wealth management (registered adviser partner)" },
-      { value: "financial-advocacy", label: "Financial advocacy" },
-      { value: "financial-management", label: "NRI accounts and tax coordination (CPA partner)" },
-      { value: "property-rental", label: "Rental management", more: "property" },
-      { value: "property-buy", label: "Buying a property", more: "property" },
-      { value: "property-sell", label: "Selling a property", more: "property" },
-      { value: "property-maintenance", label: "Maintenance and inspections", more: "property" },
-    ],
-  },
-  {
-    group: "Immigration & Global Mobility",
-    options: [
-      { value: "immigration-coordination", label: "Immigration coordination (attorney-led)" },
-      { value: "visitor-visa", label: "B1/B2 visitor visa coordination (attorney-led)" },
-      { value: "eb1a-profile-orchestration", label: "EB-1A Profile Orchestration", more: "eb1a" },
-      { value: "niw-profile-building", label: "NIW Profile Building (green card, national interest waiver)", more: "niw" },
-    ],
-  },
-];
+import { catalogServices, catalogVerticals, serviceFormLabel, serviceName, type IntakeMore } from "@/lib/catalog";
+
+/** The booking form's service checklist: one group per vertical, in catalog order. Built from catalog/catalog.json. */
+export const serviceGroups: { group: string; options: { value: string; label: string; more?: IntakeMore }[] }[] = catalogVerticals
+  .map((vertical) => ({
+    group: vertical.label,
+    options: catalogServices
+      .filter((service) => service.vertical === vertical.key)
+      .map((service) => ({ value: service.slug, label: serviceFormLabel(service), more: service.more })),
+  }))
+  .filter((group) => group.options.length > 0);
 
 export const allServiceValues = serviceGroups.flatMap((g) => g.options.map((o) => o.value));
 
@@ -99,13 +68,17 @@ export type ProfileApproach = {
 const serviceApproaches: Record<string, string> = {
   "career-orchestration": "Clarify your target role and priorities, then map them into practical career milestones.",
   "training-and-job-search": "Identify skill gaps, choose relevant project work, and outline a focused job-search plan.",
-  "pr-and-digital-marketing": "Define your audience and visibility goals, then choose suitable channels and content.",
+  "community-media-services": "Clarify the story and audience, then prepare press materials and plan outreach to suitable outlets; coverage is decided by the outlets.",
+  "personality-building-services": "Take stock of your strengths and goals, then shape a clear story and a realistic visibility plan.",
+  "pr-and-digital-marketing": "Define your audience and goals, then choose suitable digital channels, content and measures.",
+  "branding-strategies": "Describe the business and who it serves, then outline positioning, messages and a brand guide.",
   "research-academic-projects": "Describe your interests and current level, then outline a focused project scope, a mentor outreach plan and realistic milestones; the work and authorship stay yours.",
   "ivy-league-pathway": "Share your current level, interests and target schools, then outline a long-term plan for academics, activities, testing and applications; admission is never guaranteed and the work stays yours.",
   admissions: "Confirm your program goals and intake, then organize a school shortlist and application timeline.",
   "wealth-management": "Map your US and India financial goals and accounts; a registered adviser handles investment advice.",
   "financial-advocacy": "Define the unresolved account, transfer, or claim and organize the follow-up needed to address it.",
   "financial-management": "List the accounts or tax-coordination questions; qualified tax professionals handle tax advice and filings.",
+  "tax-filing-help": "Tell us where you live, earn and own assets; a licensed tax professional gives tax advice and prepares your returns.",
   "property-rental": "Confirm the property location and rental needs, then check local service availability and next steps.",
   "property-buy": "Clarify your location, property requirements, and timing, then confirm local availability and process.",
   "property-sell": "Outline the property and sale timeline, then coordinate local service availability and professional support.",
@@ -116,9 +89,11 @@ const serviceApproaches: Record<string, string> = {
   "niw-profile-building": "Describe your proposed endeavor and organize your record and evidence for a planning discussion; a licensed attorney assesses eligibility and legal strategy.",
 };
 
-const serviceLabels = new Map(
-  serviceGroups.flatMap((group) => group.options.map((option) => [option.value, option.label] as const)),
-);
+
+/** Human-readable service name for a service slug (falls back to the slug). */
+export function serviceLabel(slug: string): string {
+  return serviceName(slug);
+}
 
 export function getProfileApproach(criteria: ProfileApproachCriteria): ProfileApproach {
   const focus: string[] = [];
@@ -138,7 +113,7 @@ export function getProfileApproach(criteria: ProfileApproachCriteria): ProfileAp
 
   return {
     steps: criteria.services.map((service) => ({
-      service: serviceLabels.get(service) ?? service,
+      service: serviceName(service),
       action: serviceApproaches[service] ?? "Review your goals and identify practical next steps.",
     })),
     timing: criteria.urgency.startsWith("Urgent")

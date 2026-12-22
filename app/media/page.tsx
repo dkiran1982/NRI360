@@ -6,7 +6,7 @@ import { IconTile, StepFlow, type IconName } from "@/components/visuals";
 import { mediaHighlights } from "@/lib/media-highlights";
 import { pillars, servicesByPillar } from "@/lib/services";
 
-const title = "Community Media & Publicity";
+const title = "PR Services";
 const description =
   "Coordinate publicity for community groups, businesses and professionals with media outlets and social platforms in India and the US. Coverage is never guaranteed.";
 
@@ -58,11 +58,11 @@ export default function MediaHub() {
   const hubServices = servicesByPillar("media");
   return (
     <>
-      <PageHero art="media" eyebrow="Media hub" title={title} text={pillars.media.text}>
+      <PageHero art="media" eyebrow="PR Services" title={title} text={pillars.media.text}>
         <div className="mt-8 flex flex-wrap gap-3">
-          <ButtonLink href="/contact?service=pr-and-digital-marketing">Start your client profile</ButtonLink>
-          <ButtonLink href="/services/pr-and-digital-marketing" variant="light">
-            See the PR service
+          <ButtonLink href="/contact?service=community-media-services">Start your client profile</ButtonLink>
+          <ButtonLink href="/services#pillar-media" variant="light">
+            See our PR services
           </ButtonLink>
         </div>
       </PageHero>

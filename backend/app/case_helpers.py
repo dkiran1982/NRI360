@@ -130,9 +130,19 @@ def activity_payload(activity: CaseActivity) -> dict:
     return {
         "id": activity.id,
         "actor_role": activity.actor_role,
-        "actor_name": activity.actor_admin.display_name if activity.actor_admin else "Former admin",
+        "actor_name": activity.actor_admin.display_name if activity.actor_admin else ("Client" if activity.actor_role == "client" else "Former admin"),
         "event_type": activity.event_type,
         "summary": activity.summary,
         "changes": activity.changes,
         "created_at": activity.created_at,
+    }
+
+
+def document_payload(document) -> dict:
+    return {
+        "id": document.id,
+        "original_name": document.original_name,
+        "content_type": document.content_type,
+        "size_bytes": document.size_bytes,
+        "created_at": document.created_at,
     }

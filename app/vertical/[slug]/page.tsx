@@ -52,7 +52,7 @@ export default async function VerticalLandingPage({ params }: Props) {
             <StatusJourney />
           </div>
         </section>
-      ) : slug === "wealth-property" ? (
+      ) : slug === "wealth" ? (
         <section className="dark-band py-24 sm:py-32">
           <div className="wrap">
             <SectionHead tone="dark" eyebrow="Two countries" title="One plan across the US and India" />

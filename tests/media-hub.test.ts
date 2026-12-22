@@ -10,9 +10,9 @@ test("the media hub is a pillar without a subdomain", () => {
   assert.equal(verticals.length, 4);
 });
 
-test("PR and digital marketing is filed under media and links stay on the main site", () => {
-  assert.deepEqual(servicesByPillar("media").map((s) => s.slug), ["pr-and-digital-marketing"]);
-  assert.equal(serviceHref("media", "pr-and-digital-marketing"), "/services/pr-and-digital-marketing");
+test("the four PR services are filed under media and links stay on the main site", () => {
+  assert.deepEqual(servicesByPillar("media").map((s) => s.slug), ["community-media-services", "personality-building-services", "pr-and-digital-marketing", "branding-strategies"]);
+  assert.equal(serviceHref("media", "branding-strategies"), "/services/branding-strategies");
   assert.equal(serviceHref("career", "career-orchestration"), "https://careerorch.nri360hub.com/services/career-orchestration");
 });
 
@@ -24,5 +24,5 @@ test("every service belongs to a known pillar and is offered in the intake form"
     if (s.slug !== "property-in-india") assert.ok(offered.has(s.slug), `${s.slug} missing from intake`);
   }
   const group = serviceGroups.find((g) => g.options.some((o) => o.value === "pr-and-digital-marketing"));
-  assert.equal(group?.group, "Community Media & Publicity");
+  assert.equal(group?.group, "PR Services");
 });

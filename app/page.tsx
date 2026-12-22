@@ -3,16 +3,18 @@ import Link from "next/link";
 import { ButtonLink, CtaBand, FaqList, MonumentWordmark, SectionHead } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
 import { Icon, IconTile, ProcessTimeline, StatStrip, audienceIcon, pillarIcon, type IconName } from "@/components/visuals";
-import { pillars, services, servicesByPillar, type Pillar } from "@/lib/services";
+import { VerticalSlides } from "@/components/VerticalSlides";
+import { homeSlides } from "@/lib/home-slides";
+import { allPillars, pillars, services, servicesByPillar, type Pillar } from "@/lib/services";
 import { audiences, generalFaqs, partners, plans, steps, values } from "@/lib/content";
 import { site } from "@/lib/site";
 
-const order: Pillar[] = ["career", "education", "wealth-property", "immigration", "media"];
+const order: Pillar[] = allPillars;
 
 const planRows: { pillar: Pillar; when: string; detail: string }[] = [
   { pillar: "career", when: "Now", detail: "Five-year roadmap, skill priorities and quarterly reviews" },
   { pillar: "education", when: "Next", detail: "Program shortlist, application calendar and funding comparison" },
-  { pillar: "wealth-property", when: "Ongoing", detail: "Two-country accounts, tax calendar and property care" },
+  { pillar: "wealth", when: "Ongoing", detail: "Two-country accounts, tax calendar and property care" },
   { pillar: "immigration", when: "Milestones", detail: "Attorney-led filings, with documents and dates organized" },
   { pillar: "media", when: "When ready", detail: "Your story, target outlets and materials you approve" },
 ];
@@ -21,9 +23,9 @@ const planRows: { pillar: Pillar; when: string; detail: string }[] = [
 const orbitNodes: { pillar: Pillar; label: string; x: number; y: number }[] = [
   { pillar: "career", label: "Career", x: 50, y: 9 },
   { pillar: "education", label: "Education", x: 89, y: 37 },
-  { pillar: "wealth-property", label: "Wealth", x: 74, y: 84 },
+  { pillar: "wealth", label: "Wealth", x: 74, y: 84 },
   { pillar: "immigration", label: "Immigration", x: 26, y: 84 },
-  { pillar: "media", label: "Media", x: 11, y: 37 },
+  { pillar: "media", label: "PR", x: 11, y: 37 },
 ];
 
 const people = [
@@ -165,7 +167,7 @@ export default function Home() {
             className="rise mt-9 max-w-2xl text-lg leading-8 text-mist sm:text-[1.4rem] sm:leading-9"
             style={{ animationDelay: "340ms" }}
           >
-            Career, education, wealth and property, immigration and community media — coordinated as
+            Career, education, wealth and property, immigration and PR services — coordinated as
             one plan, with licensed professionals handling legal, investment and tax advice.
           </p>
           <div className="rise mt-12 flex flex-wrap justify-center gap-4" style={{ animationDelay: "350ms" }}>
@@ -240,9 +242,12 @@ export default function Home() {
         <div aria-hidden="true" className="relative h-px bg-gradient-to-r from-transparent via-saffron/70 to-transparent" />
       </section>
 
+      {/* ------------------------------------------- verticals showcase */}
+      <VerticalSlides slides={homeSlides()} />
+
       <StatStrip
         stats={[
-          { value: "5", label: "Practice areas in one plan", icon: "compass" },
+          { value: String(allPillars.length), label: "Verticals in one plan", icon: "compass" },
           { value: String(services.length), label: "Services to start from", icon: "plan" },
           { value: String(audiences.length), label: "Stages of life we plan for", icon: "people" },
           { value: "1 day", label: "Typical reply to new profiles", icon: "chat" },
@@ -326,7 +331,7 @@ export default function Home() {
               return (
                 <Reveal key={pillar} delay={(index % 3) * 100} className={`${span} h-full`}>
                   <section
-                    id={pillar === "media" ? "community-media-publicity" : undefined}
+                    id={pillar === "media" ? "pr-services" : undefined}
                     aria-labelledby={`home-${pillar}-title`}
                     className="glass-panel group relative flex h-full scroll-mt-28 flex-col overflow-hidden rounded-[2rem] p-8 transition duration-500 hover:border-saffron/40 sm:p-10"
                   >

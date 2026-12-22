@@ -80,13 +80,17 @@ export function IconTile({ name, size = "md", tone = "nav" }: { name: IconName; 
 const serviceIcons: Record<string, IconName> = {
   "career-orchestration": "career",
   "training-and-job-search": "laptop",
-  "pr-and-digital-marketing": "media",
+  "community-media-services": "news",
+  "personality-building-services": "star",
+  "pr-and-digital-marketing": "search",
+  "branding-strategies": "pen",
   admissions: "education",
   "research-academic-projects": "research",
   "ivy-league-pathway": "landmark",
   "wealth-management": "wealth",
   "financial-advocacy": "shield",
   "financial-management": "calculator",
+  "tax-filing-help": "document",
   "property-in-india": "property",
   "immigration-coordination": "immigration",
   "eb1a-profile-orchestration": "star",
@@ -116,7 +120,7 @@ const pillarIcons: Record<Pillar, IconName> = {
   media: "media",
   career: "career",
   education: "education",
-  "wealth-property": "wealth",
+  wealth: "wealth",
   immigration: "immigration",
 };
 
@@ -168,7 +172,7 @@ export function HeroArt({ variant }: { variant: ArtVariant }) {
           <circle cx="256" cy="150" r="7" className="fill-saffron" />
         </>
       )}
-      {variant === "wealth-property" && (
+      {variant === "wealth" && (
         <>
           {[0, 1, 2, 3].map((i) => (
             <rect key={i} x={52 + i * 36} y={220 - [50, 80, 70, 120][i]} width="26" height={[50, 80, 70, 120][i]} rx="5" className="fill-nav/40" />
@@ -308,6 +312,83 @@ export function CrossBorderArc({ nodes }: { nodes: IconName[] }) {
   );
 }
 
+/** Home page hero picture: the US and India joined by one hub, with the five verticals around it. Decorative. */
+export function HomeHeroArt() {
+  const windows = (x: number, y: number, w: number, h: number) =>
+    Array.from({ length: Math.floor((h - 12) / 24) }).flatMap((_, r) =>
+      [0, 1].map((c) => <rect key={`${x}-${r}-${c}`} x={x + 8 + c * (w / 2 - 2)} y={y + 10 + r * 24} width={w / 2 - 12} height="12" rx="2" className="fill-white/85" />),
+    );
+  return (
+    <svg role="img" aria-label="The US and India joined by one NRI360 plan covering career, education, wealth, immigration and PR services" viewBox="0 0 560 420" className="h-auto w-full">
+      <circle cx="280" cy="206" r="196" className="fill-nav/5" />
+      <circle cx="280" cy="206" r="170" fill="none" strokeWidth="2" strokeDasharray="3 9" strokeLinecap="round" className="stroke-nav/20" />
+      {/* US skyline */}
+      <rect x="14" y="240" width="52" height="92" rx="3" className="fill-nav/30" />
+      <rect x="72" y="176" width="58" height="156" rx="3" className="fill-nav/50" />
+      <path d="M101 176v-34" strokeWidth="3" strokeLinecap="round" className="stroke-nav/50" />
+      <rect x="136" y="214" width="46" height="118" rx="3" className="fill-nav/35" />
+      {windows(14, 240, 52, 92)}
+      {windows(72, 176, 58, 156)}
+      {windows(136, 214, 46, 118)}
+      {/* India monument */}
+      <rect x="388" y="262" width="124" height="70" className="fill-nav/40" />
+      <path d="M404 262a46 46 0 0 1 92 0z" className="fill-nav/65" />
+      <path d="M450 216v-16" strokeWidth="3" strokeLinecap="round" className="stroke-saffron" />
+      <circle cx="450" cy="196" r="5" className="fill-saffron" />
+      {[[372, 0], [514, 0]].map(([x]) => (
+        <g key={x}>
+          <rect x={x} y="226" width="12" height="106" rx="2" className="fill-nav/50" />
+          <path d={`M${x - 1} 226a7 7 0 0 1 14 0z`} className="fill-nav/70" />
+        </g>
+      ))}
+      {[412, 440, 468].map((x) => (
+        <path key={x} d={`M${x} 332v-30a10 10 0 0 1 20 0v30z`} className="fill-white/85" />
+      ))}
+      <rect x="388" y="262" width="124" height="6" className="fill-nav/70" />
+      <rect x="8" y="330" width="544" height="7" rx="3.5" className="fill-navy/85" />
+      {/* hub and verticals */}
+      <circle cx="280" cy="208" r="80" fill="none" strokeWidth="2.5" strokeDasharray="2 8" strokeLinecap="round" className="stroke-saffron" />
+      <path d="M218 185L190 175" strokeWidth="2.5" strokeLinecap="round" className="stroke-nav/25" />
+      <path d="M242 154L225 129" strokeWidth="2.5" strokeLinecap="round" className="stroke-nav/25" />
+      <path d="M280 142L280 112" strokeWidth="2.5" strokeLinecap="round" className="stroke-nav/25" />
+      <path d="M318 154L335 129" strokeWidth="2.5" strokeLinecap="round" className="stroke-nav/25" />
+      <path d="M342 185L370 175" strokeWidth="2.5" strokeLinecap="round" className="stroke-nav/25" />
+      <circle cx="280" cy="208" r="62" className="fill-navy-deep" />
+      <circle cx="280" cy="208" r="54" fill="none" strokeWidth="1.5" className="stroke-white/25" />
+      <text x="280" y="212" textAnchor="middle" fontSize="23" fontWeight="800" className="fill-white">NRI360</text>
+      <text x="280" y="232" textAnchor="middle" fontSize="11" fontWeight="700" letterSpacing="1.6" className="fill-saffron-soft">ONE PLAN</text>
+      <circle cx="165" cy="166" r="27" className="fill-white stroke-nav/25" strokeWidth="2.5" />
+      <circle cx="165" cy="166" r="21" className="fill-saffron/15" />
+      <Glyph name="career" cx={165} cy={166} size={24} className="text-saffron-ink" />
+      <circle cx="210" cy="108" r="27" className="fill-white stroke-nav/25" strokeWidth="2.5" />
+      <circle cx="210" cy="108" r="21" className="fill-nav/10" />
+      <Glyph name="education" cx={210} cy={108} size={24} className="text-nav" />
+      <circle cx="280" cy="86" r="27" className="fill-white stroke-nav/25" strokeWidth="2.5" />
+      <circle cx="280" cy="86" r="21" className="fill-saffron/15" />
+      <Glyph name="wealth" cx={280} cy={86} size={24} className="text-saffron-ink" />
+      <circle cx="350" cy="108" r="27" className="fill-white stroke-nav/25" strokeWidth="2.5" />
+      <circle cx="350" cy="108" r="21" className="fill-nav/10" />
+      <Glyph name="immigration" cx={350} cy={108} size={24} className="text-nav" />
+      <circle cx="395" cy="166" r="27" className="fill-white stroke-nav/25" strokeWidth="2.5" />
+      <circle cx="395" cy="166" r="21" className="fill-saffron/15" />
+      <Glyph name="media" cx={395} cy={166} size={24} className="text-saffron-ink" />
+      {/* the journey between the two countries */}
+      {[[98, "US", "where you live"], [462, "India", "home and family"]].map(([x, t, sub]) => (
+        <g key={t as string}>
+          <circle cx={x as number} cy="372" r="9" className="fill-saffron" />
+          <circle cx={x as number} cy="372" r="3.5" className="fill-white" />
+          <text x={(x as number) + (x === 98 ? 18 : -18)} y="371" textAnchor={x === 98 ? "start" : "end"} fontSize="15" fontWeight="700" className="fill-navy">{t as string}</text>
+          <text x={(x as number) + (x === 98 ? 18 : -18)} y="387" textAnchor={x === 98 ? "start" : "end"} fontSize="11" className="fill-muted">{sub as string}</text>
+        </g>
+      ))}
+      <path d="M156 372H404" strokeWidth="3" strokeLinecap="round" strokeDasharray="2 9" className="stroke-saffron" />
+      <g transform="translate(280 360) rotate(4)">
+        <path d="M-16 4 20-8 6 16 0 4Z" className="fill-saffron stroke-saffron-ink" strokeWidth="2" strokeLinejoin="round" />
+      </g>
+    </svg>
+  );
+}
+
 /* ------------------------------------------------------------ infographics */
 
 export function StatStrip({ stats }: { stats: { value: string; label: string; icon: IconName }[] }) {
@@ -398,7 +479,7 @@ const journeys: Partial<Record<Pillar, FlowItem[]>> = {
     { title: "Apply with a plan", text: "Follow a calendar, shape student-authored essays and prepare for interviews.", icon: "document" },
     { title: "Compare and decide", text: "Weigh offers, funding and cost before you commit.", icon: "check" },
   ],
-  "wealth-property": [
+  wealth: [
     { title: "Map accounts and goals", text: "List what you hold in the US and India and what you want it to do.", icon: "search" },
     { title: "Plan across both countries", text: "Line up investing, taxes, remittances and property decisions.", icon: "plan" },
     { title: "Act with licensed partners", text: "Registered advisers, CPAs and local partners handle regulated work.", icon: "shield" },

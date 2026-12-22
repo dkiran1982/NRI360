@@ -1,14 +1,17 @@
+import asyncio
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request
-from sqlalchemy import and_, delete, or_, select
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Request
+from sqlalchemy import and_, delete, func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from ..access import managed_services
+from .. import documents as docs
+from ..notify import notify_client_of_reply, notify_service_decision
 from ..admin_auth import require_current_admin
 from ..case_helpers import (
     SERVICE_DETAILS,
@@ -16,10 +19,12 @@ from ..case_helpers import (
     admin_intake,
     admin_service,
     consultation_payload,
+    document_payload,
     message_payload,
 )
 from ..db import get_session
 from ..models import (
+    CaseDocument,
     AdminUser,
     CaseActivity,
     CaseMessage,
@@ -31,6 +36,7 @@ from ..models import (
 )
 from ..schemas import (
     CaseActivityOut,
+    CaseDocumentOut,
     CaseMessageIn,
     CaseMessageOut,
     ConsultationOut,
@@ -216,6 +222,7 @@ async def decide_service_request(
     intake_id: uuid.UUID,
     service_request_id: uuid.UUID,
     body: ServiceDecisionIn,
+    background: BackgroundTasks,
     session: AsyncSession = Depends(get_session),
     admin: AdminUser = Depends(require_current_admin),
 ):
@@ -245,6 +252,11 @@ async def decide_service_request(
         )
         await session.commit()
         await session.refresh(service_request)
+        # Only when the decision actually changed, so re-saving the same choice never re-emails the client.
+        background.add_task(
+            notify_service_decision, name=intake.client.name, email=intake.client.email,
+            service=service_request.service, decision=body.approval_status,
+        )
 
     _, visible_services = await admin_intake(session, intake_id, admin)
     return consultation_payload(intake, visible_services)
@@ -314,10 +326,11 @@ async def post_service_message(
     service_request_id: uuid.UUID,
     body: CaseMessageIn,
     request: Request,
+    background: BackgroundTasks,
     session: AsyncSession = Depends(get_session),
     admin: AdminUser = Depends(require_current_admin),
 ):
-    _, service_request = await admin_service(session, intake_id, service_request_id, admin)
+    intake, service_request = await admin_service(session, intake_id, service_request_id, admin)
     if service_request.approval_status != "approved":
         raise HTTPException(409, "Messaging is available after this service request is approved")
     if looks_sensitive(body.body):
@@ -332,11 +345,66 @@ async def post_service_message(
         body=body.body,
         created_at=datetime.now(timezone.utc),
     )
+    # Email the client about a staff reply, but at most once per 10 minutes per service so a run of messages is one email.
+    recent_staff = (await session.execute(
+        select(func.count()).select_from(CaseMessage).where(
+            CaseMessage.intake_service_id == service_request.id,
+            CaseMessage.sender_role != "client",
+            CaseMessage.created_at > datetime.now(timezone.utc) - timedelta(minutes=10),
+        )
+    )).scalar_one()
     session.add(message)
     await session.commit()
+    if recent_staff == 0:
+        background.add_task(notify_client_of_reply, name=intake.client.name, email=intake.client.email, service=service_request.service)
     result = await session.execute(
         select(CaseMessage)
         .options(selectinload(CaseMessage.sender_admin), selectinload(CaseMessage.sender_client))
         .where(CaseMessage.id == message.id)
     )
     return message_payload(result.scalar_one())
+
+
+
+@router.get(
+    "/{intake_id}/services/{service_request_id}/documents",
+    response_model=list[CaseDocumentOut],
+)
+async def admin_list_documents(
+    intake_id: uuid.UUID,
+    service_request_id: uuid.UUID,
+    session: AsyncSession = Depends(get_session),
+    admin: AdminUser = Depends(require_current_admin),
+):
+    _, service_request = await admin_service(session, intake_id, service_request_id, admin)
+    rows = (await session.execute(
+        select(CaseDocument).where(CaseDocument.intake_service_id == service_request.id).order_by(CaseDocument.created_at.asc())
+    )).scalars().all()
+    return [document_payload(row) for row in rows]
+
+
+@router.get("/{intake_id}/services/{service_request_id}/documents/{document_id}/download")
+async def admin_download_document(
+    intake_id: uuid.UUID,
+    service_request_id: uuid.UUID,
+    document_id: uuid.UUID,
+    session: AsyncSession = Depends(get_session),
+    admin: AdminUser = Depends(require_current_admin),
+):
+    """Only admins whose scope includes this service can download. Every download is recorded in the case history."""
+    from .client_auth import download_response
+
+    intake, service_request = await admin_service(session, intake_id, service_request_id, admin)
+    document = (await session.execute(
+        select(CaseDocument).where(CaseDocument.id == document_id, CaseDocument.intake_service_id == service_request.id)
+    )).scalar_one_or_none()
+    if document is None:
+        raise HTTPException(404, "Document not found")
+    data = await asyncio.to_thread(docs.load, document.storage_name)
+    session.add(CaseActivity(
+        client_id=intake.client_id, intake_id=intake.id, intake_service_id=service_request.id,
+        actor_role=admin.role, actor_admin_id=admin.id, event_type="document_downloaded",
+        summary=f"{admin.display_name} downloaded {document.original_name}", changes={},
+    ))
+    await session.commit()
+    return download_response(document, data)

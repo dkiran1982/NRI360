@@ -9,6 +9,7 @@ import ssl
 from email.message import EmailMessage
 from email.utils import formataddr
 
+from .catalog import SERVICE_NAMES
 from .config import Settings, get_settings
 
 log = logging.getLogger("nri360.notify")
@@ -19,25 +20,7 @@ def _clean(value: str, limit: int = 200) -> str:
     return " ".join(str(value).split())[:limit]
 
 
-SERVICE_LABELS = {
-    "career-orchestration": "Career orchestration",
-    "training-and-job-search": "Training and job search",
-    "pr-and-digital-marketing": "PR and digital marketing",
-    "admissions": "Undergraduate, master's, and PhD admissions",
-    "research-academic-projects": "Research and academic projects",
-    "ivy-league-pathway": "Pathway to Ivy League and top universities",
-    "wealth-management": "Wealth management (registered adviser partner)",
-    "financial-advocacy": "Financial advocacy",
-    "financial-management": "NRI accounts and tax coordination (CPA partner)",
-    "property-rental": "Rental management",
-    "property-buy": "Buying a property",
-    "property-sell": "Selling a property",
-    "property-maintenance": "Maintenance and inspections",
-    "immigration-coordination": "Immigration coordination (attorney-led)",
-    "visitor-visa": "B1/B2 visitor visa coordination (attorney-led)",
-    "eb1a-profile-orchestration": "EB-1A Profile Orchestration",
-    "niw-profile-building": "NIW Profile Building (green card, national interest waiver)",
-}
+SERVICE_LABELS = SERVICE_NAMES  # one name per service, from catalog.json
 
 
 def service_label(slug: str) -> str:
@@ -165,3 +148,93 @@ def notify_client_confirmation(*, name: str, email: str, services: list[str]) ->
         "NRI360 coordinates services with licensed professional partners. It does not give legal, tax or investment advice.",
     ]
     _send(_clean(email), "We received your request | NRI360", "\n".join(lines), s, reply_to=contact)
+
+
+def notify_service_decision(*, name: str, email: str, service: str, decision: str) -> None:
+    """Tell the client when staff approve or decline one of the services they requested. The staff note is never included."""
+    s = get_settings()
+    first = _clean(name, 80).split(" ")[0] or "there"
+    label = service_label(service)
+    contact = (s.contact_email or s.admin_notify_email or "").strip()
+    wa = whatsapp_link(s, [service])
+    portal = f"{(s.site_url or '').rstrip('/')}/portal" if s.site_url else ""
+    if decision == "approved":
+        subject = f"Your request was approved: {label} | NRI360"
+        lines = [
+            f"Hello {first},",
+            "",
+            f"Good news: your request for {label} has been approved.",
+            "",
+            "What happens next: your NRI360 coordinator will contact you to plan the next step.",
+        ]
+        if portal:
+            lines.append(f"You can also sign in to your client portal and message your team about this service: {portal}")
+    else:
+        subject = f"An update on your request: {label} | NRI360"
+        lines = [
+            f"Hello {first},",
+            "",
+            f"Thank you for your interest in {label}. We are not able to take this request forward as submitted.",
+            "",
+            "If you would like to talk it through or consider other options, please contact us.",
+        ]
+    lines += ["", "Reach us:"]
+    if wa:
+        lines.append(f"  WhatsApp: {wa}")
+    if contact:
+        lines.append(f"  Email: {contact}")
+    lines += ["", "Please do not send ID, card or account numbers by email or message.", "", "NRI360"]
+    _send(_clean(email), subject, "\n".join(lines), s, reply_to=contact)
+
+
+def notify_client_of_reply(*, name: str, email: str, service: str) -> None:
+    """Tell the client there is a new message from the team. The message text stays in the portal."""
+    s = get_settings()
+    first = _clean(name, 80).split(" ")[0] or "there"
+    label = service_label(service)
+    portal = f"{(s.site_url or '').rstrip('/')}/portal" if s.site_url else ""
+    contact = (s.contact_email or s.admin_notify_email or "").strip()
+    lines = [
+        f"Hello {first},",
+        "",
+        f"You have a new message from your NRI360 team about {label}.",
+        "",
+        f"Read it and reply in your client portal: {portal}" if portal else "Sign in to your client portal to read it and reply.",
+        "(Sign in with this email address. We will send you a one-time code.)",
+        "",
+        "For your security, we do not put the message itself in this email.",
+    ]
+    if contact:
+        lines += ["", f"Questions? Email {contact}"]
+    lines += ["", "NRI360"]
+    _send(_clean(email), f"New message about {label} | NRI360", "\n".join(lines), s, reply_to=contact)
+
+
+def notify_client_password_changed(*, name: str, email: str) -> None:
+    """Security notice: the portal password was created or changed."""
+    s = get_settings()
+    first = _clean(name, 80).split(" ")[0] or "there"
+    contact = (s.contact_email or s.admin_notify_email or "").strip()
+    lines = [
+        f"Hello {first},",
+        "",
+        "The password for your NRI360 client portal was just created or changed, and other devices were signed out.",
+        "",
+        "If this was you, no action is needed.",
+        "If it was not you, sign in with an email code on the portal and set a new password, then contact us.",
+    ]
+    if contact:
+        lines += ["", f"Contact: {contact}"]
+    lines += ["", "NRI360"]
+    _send(_clean(email), "Your NRI360 portal password was changed", "\n".join(lines), s, reply_to=contact)
+
+
+def notify_document_uploaded(*, name: str, service: str, filename_count: int = 1) -> None:
+    """Tell the admin a client uploaded document(s). File names stay in the admin area."""
+    s = get_settings()
+    who = _clean(name, 80)
+    body = (
+        f"{who} uploaded {filename_count} document(s) for {service_label(service)}.\n\n"
+        f"Review them here: {_link(s)}\n(Open the request, then Documents. Files are only available after you sign in.)\n"
+    )
+    send_admin_email(f"[NRI360] New document from {who}", body, s)
