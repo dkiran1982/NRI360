@@ -36,7 +36,6 @@ export function Header() {
   const [blogLoaded, setBlogLoaded] = useState(false);
   const [blogError, setBlogError] = useState("");
   const navRef = useRef<HTMLElement>(null);
-  const hoveredMenuRef = useRef<string | null>(null);
   const path = usePathname();
 
   const loadBlogPosts = useCallback(async () => {
@@ -105,9 +104,6 @@ export function Header() {
           ref={navRef}
           id="site-nav"
           aria-label="Main"
-          onPointerLeave={() => {
-            hoveredMenuRef.current = null;
-          }}
           className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] flex-col gap-1 overflow-y-auto border-b border-white/10 bg-abyss/[0.97] px-5 py-4 text-white shadow-2xl backdrop-blur-2xl xl:static xl:flex xl:max-h-none xl:flex-row xl:items-center xl:gap-0.5 2xl:gap-2 xl:overflow-visible xl:border-0 xl:bg-transparent xl:p-0 xl:text-white xl:shadow-none`}
         >
           {nav.map((n) => {
@@ -117,10 +113,7 @@ export function Header() {
                 key={n.href}
                 className="relative w-full xl:w-auto"
                 onPointerEnter={(event) => {
-                  if (event.pointerType === "mouse") {
-                    hoveredMenuRef.current = n.href;
-                    setOpenMenu(n.href);
-                  }
+                  if (event.pointerType === "mouse") setOpenMenu(n.href);
                 }}
                 onKeyDown={(event) => {
                   if (event.key === "Escape") {
@@ -133,13 +126,7 @@ export function Header() {
                   type="button"
                   aria-expanded={openMenu === n.href}
                   aria-controls={`nav-menu-${n.href.slice(1).replaceAll("/", "-")}`}
-                  onClick={() => {
-                    if (hoveredMenuRef.current === n.href) {
-                      setOpenMenu(n.href);
-                    } else {
-                      setOpenMenu((current) => current === n.href ? null : n.href);
-                    }
-                  }}
+                  onClick={() => setOpenMenu((current) => current === n.href ? null : n.href)}
                   className={`relative flex min-h-12 w-full items-center justify-between rounded-xl border border-transparent px-3 py-3 text-left text-[0.8rem] font-bold uppercase tracking-[0.09em] transition duration-300 xl:min-h-11 xl:w-auto xl:justify-start xl:gap-1.5 xl:whitespace-nowrap xl:rounded-full xl:px-3 xl:py-2.5 2xl:px-3.5 ${active || openMenu === n.href ? "border-saffron/40 bg-white/10 text-white shadow-[inset_0_1px_0_rgb(255_255_255/14%),0_14px_30px_-16px_rgb(224_122_42/70%)] after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:bg-gradient-to-r after:from-saffron-soft after:to-saffron after:content-['']" : "text-mist hover:border-white/15 hover:bg-white/[0.07] hover:text-white"}`}
                 >
                   {n.label}
