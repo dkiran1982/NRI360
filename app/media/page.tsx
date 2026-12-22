@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CtaBand, FaqList, Notice, PageHero, SectionHead, ServiceCard } from "@/components/ui";
+import { ButtonLink, CtaBand, FaqList, Notice, PageHero, SectionHead, ServiceCard } from "@/components/ui";
 import { OutletStrip } from "@/components/OutletStrip";
 import { IconTile, StepFlow, type IconName } from "@/components/visuals";
 import { mediaHighlights } from "@/lib/media-highlights";
@@ -60,64 +60,63 @@ export default function MediaHub() {
     <>
       <PageHero art="media" eyebrow="Media hub" title={title} text={pillars.media.text}>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/contact?service=pr-and-digital-marketing" className="inline-flex min-h-12 items-center justify-center rounded-lg bg-saffron px-5 py-3 text-sm font-bold text-navy-deep shadow-sm shadow-black/10 transition-colors hover:bg-saffron-soft">
-            Start your client profile
-          </Link>
-          <Link href="/services/pr-and-digital-marketing" className="inline-flex min-h-12 items-center justify-center rounded-lg border border-navy/20 px-5 py-3 text-sm font-bold text-navy transition-colors hover:border-navy/35 hover:bg-navy/5">
+          <ButtonLink href="/contact?service=pr-and-digital-marketing">Start your client profile</ButtonLink>
+          <ButtonLink href="/services/pr-and-digital-marketing" variant="light">
             See the PR service
-          </Link>
+          </ButtonLink>
         </div>
       </PageHero>
 
-      <section id="coordinate" className="scroll-mt-24 py-16">
+      <section id="coordinate" className="light-backdrop scroll-mt-24 py-24 sm:py-32">
         <div className="wrap">
           <SectionHead eyebrow="What we coordinate" title="Media relations, press materials, interviews, podcasts and news coverage" text="Publicity works best as a connected plan: a clear message, the right outlets and content you have approved. Coverage is never guaranteed." />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {mediaHighlights.map((o) => (
-              <article key={o.title} className="card space-y-3">
+              <article key={o.title} className="bento-card space-y-4">
                 <IconTile name={o.icon} />
-                <h3 className="text-base font-semibold">{o.title}</h3>
-                <p className="text-sm text-muted">{o.text}</p>
+                <h3 className="text-lg text-navy-deep">{o.title}</h3>
+                <p className="text-[0.95rem] leading-7 text-muted">{o.text}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="outlets" className="scroll-mt-24 border-y border-line bg-panel py-16">
+      <section id="outlets" className="dark-band scroll-mt-24 py-24 sm:py-32">
         <div className="wrap">
           <SectionHead
+            tone="dark"
             eyebrow="Telugu media landscape"
             title="Satellite channels, print and social platforms"
             text="We focus on the Telugu media your community actually watches and reads: major news channels, leading dailies, digital brands and social platforms."
           />
-          <OutletStrip />
+          <OutletStrip tone="dark" />
         </div>
       </section>
 
-      <section className="py-16">
+      <section className="light-backdrop py-24 sm:py-32">
         <div className="wrap">
           <SectionHead eyebrow="Who it is for" title="Stories worth sharing" />
           <div className="grid gap-4 md:grid-cols-3">
             {audiences.map((a) => (
-              <article key={a.title} className="card space-y-3">
+              <article key={a.title} className="bento-card space-y-4">
                 <IconTile name={a.icon} size="sm" tone="saffron" />
-                <h3 className="text-base font-semibold">{a.title}</h3>
-                <p className="text-sm text-muted">{a.text}</p>
+                <h3 className="text-lg text-navy-deep">{a.title}</h3>
+                <p className="text-[0.95rem] leading-7 text-muted">{a.text}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="border-y border-line bg-panel py-16">
+      <section className="dark-band py-24 sm:py-32">
         <div className="wrap">
-          <SectionHead eyebrow="How it works" title="A simple, reviewed process" />
+          <SectionHead tone="dark" eyebrow="How it works" title="A simple, reviewed process" />
           <StepFlow items={journey} label="How media support works" />
         </div>
       </section>
 
-      <section id="services" className="scroll-mt-24 py-16">
+      <section id="services" className="light-backdrop scroll-mt-24 py-24 sm:py-32">
         <div className="wrap">
           <SectionHead eyebrow="Services" title="Our media and publicity services" />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -129,7 +128,7 @@ export default function MediaHub() {
         </div>
       </section>
 
-      <section className="py-16">
+      <section className="border-t border-line bg-panel py-24 sm:py-32">
         <div className="wrap">
           <SectionHead eyebrow="FAQ" title="Questions about media and publicity" />
           <FaqList items={faqs} />

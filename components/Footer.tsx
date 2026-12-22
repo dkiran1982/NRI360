@@ -1,54 +1,142 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { disclaimer, site } from "@/lib/site";
-import { services } from "@/lib/services";
+import { pillars, type Pillar } from "@/lib/services";
+
+const pillarOrder: Pillar[] = ["career", "education", "wealth-property", "immigration", "media"];
+const company = [
+  { href: "/about", label: "About NRI360" },
+  { href: "/who-we-help", label: "Who we help" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/resources", label: "Resources" },
+  { href: "/blog", label: "Blog & news" },
+  { href: "/portal", label: "Client login" },
+];
+const legal = [
+  { href: "/legal/privacy", label: "Privacy" },
+  { href: "/legal/terms", label: "Terms" },
+  { href: "/legal/refunds", label: "Refunds" },
+  { href: "/legal/cookies", label: "Cookies" },
+  { href: "/legal/disclaimer", label: "Disclaimer" },
+];
+
+const headingClass = "text-[0.68rem] font-bold uppercase tracking-[0.26em] text-saffron-soft";
+const linkClass =
+  "inline-flex min-h-10 items-center text-[0.98rem] text-mist transition-colors hover:text-white hover:underline hover:underline-offset-4";
 
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-panel">
-      <div className="wrap grid gap-10 py-14 md:grid-cols-[1.3fr_1fr_1fr_1fr] md:py-16">
-        <div className="space-y-4">
-          <Logo alt="NRI360" />
-          <p className="max-w-xs text-sm leading-6 text-muted">{site.tagline}</p>
-          <p className="text-sm text-muted">{site.office}</p>
+    <footer className="relative overflow-hidden bg-abyss text-white">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60rem_26rem_at_85%_-10%,rgb(224_122_42/14%),transparent_62%),radial-gradient(ellipse_44rem_30rem_at_-8%_110%,rgb(20_80_127/40%),transparent_64%)]"
+      />
+      <div aria-hidden="true" className="relative h-px bg-gradient-to-r from-transparent via-saffron/70 to-transparent" />
+      <div className="wrap relative grid gap-14 py-24 sm:py-28 lg:grid-cols-[1.4fr_1fr_0.8fr_0.9fr]">
+        <div className="max-w-md">
+          <div className="flex items-center gap-4">
+            <Logo alt="NRI360" size={54} />
+            <div>
+              <p className="font-display text-[1.7rem] leading-none">NRI360</p>
+              <p className="mt-1.5 text-[0.68rem] font-bold uppercase tracking-[0.24em] text-saffron-soft">
+                US ↔ India
+              </p>
+            </div>
+          </div>
+          <p className="mt-9 font-display text-[2rem] leading-[1.15] text-white">{site.tagline}</p>
+          <p className="mt-5 text-[0.98rem] leading-7 text-mist">
+            One coordinated plan across career, education, wealth and property, immigration, and
+            community media — with licensed professionals where the work requires them.
+          </p>
+          <Link
+            href="/contact"
+            className="mt-9 inline-flex min-h-[3.3rem] items-center justify-center rounded-full bg-gradient-to-b from-saffron-soft to-saffron px-8 py-3.5 text-sm font-bold text-abyss shadow-[0_20px_44px_-16px_rgb(224_122_42/75%)] transition duration-300 hover:-translate-y-0.5 hover:brightness-[1.04]"
+          >
+            Book a consultation
+          </Link>
         </div>
-        <div>
-          <h2 className="mb-4 text-sm font-bold">Services</h2>
-          <ul className="space-y-2 text-sm text-muted">
-            {services.slice(0, 5).map((s) => (
-              <li key={s.slug}><Link className="transition-colors hover:text-navy" href={`/services/${s.slug}`}>{s.name}</Link></li>
+
+        <nav aria-label="Practice areas">
+          <h2 className={headingClass}>Practice areas</h2>
+          <ul className="mt-6 space-y-1">
+            {pillarOrder.map((pillar) => (
+              <li key={pillar}>
+                <a href={pillars[pillar].href} className={linkClass}>
+                  {pillars[pillar].label}
+                </a>
+              </li>
+            ))}
+            <li>
+              <Link href="/services" className={linkClass}>
+                All services
+              </Link>
+            </li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Company">
+          <h2 className={headingClass}>Company</h2>
+          <ul className="mt-6 space-y-1">
+            {company.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className={linkClass}>
+                  {item.label}
+                </Link>
+              </li>
             ))}
           </ul>
-        </div>
+        </nav>
+
         <div>
-          <h2 className="mb-4 text-sm font-bold">More services</h2>
-          <ul className="space-y-2 text-sm text-muted">
-            {services.slice(5).map((s) => (
-              <li key={s.slug}><Link className="transition-colors hover:text-navy" href={`/services/${s.slug}`}>{s.name}</Link></li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h2 className="mb-4 text-sm font-bold">Company</h2>
-          <ul className="space-y-2 text-sm text-muted">
-            <li><Link className="transition-colors hover:text-navy" href="/about">About</Link></li>
-            <li><Link className="transition-colors hover:text-navy" href="/pricing">Pricing</Link></li>
-            <li><Link className="transition-colors hover:text-navy" href="/resources">Resources</Link></li>
-            <li><Link className="transition-colors hover:text-navy" href="/blog">Blog & news</Link></li>
-            <li><Link className="transition-colors hover:text-navy" href="/contact">Contact</Link></li>
-          </ul>
+          <h2 className={headingClass}>Contact</h2>
+          <address className="mt-6 space-y-3.5 text-[0.98rem] not-italic leading-7 text-mist">
+            <p>{site.office}</p>
+            {site.email && (
+              <p>
+                <a href={`mailto:${site.email}`} className="break-all hover:text-white hover:underline hover:underline-offset-4">
+                  {site.email}
+                </a>
+              </p>
+            )}
+            {site.phone && (
+              <p>
+                <a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`} className="hover:text-white hover:underline hover:underline-offset-4">
+                  {site.phone}
+                </a>
+              </p>
+            )}
+            <p>
+              <Link href="/contact" className="font-semibold text-white hover:underline hover:underline-offset-4">
+                Start your client profile →
+              </Link>
+            </p>
+          </address>
         </div>
       </div>
-      <div className="wrap space-y-5 border-t border-line py-7 text-xs text-muted">
-        <nav aria-label="Legal" className="flex flex-wrap gap-4 text-sm">
-          <Link className="transition-colors hover:text-navy" href="/legal/privacy">Privacy</Link>
-          <Link className="transition-colors hover:text-navy" href="/legal/terms">Terms</Link>
-          <Link className="transition-colors hover:text-navy" href="/legal/refunds">Refunds</Link>
-          <Link className="transition-colors hover:text-navy" href="/legal/cookies">Cookies</Link>
-          <Link className="transition-colors hover:text-navy" href="/legal/disclaimer">Disclaimer</Link>
-        </nav>
-        <p className="max-w-4xl leading-relaxed">{disclaimer}</p>
-        <p>© {new Date().getFullYear()} NRI360. All rights reserved.</p>
+
+      {/* Monument wordmark */}
+      <div aria-hidden="true" className="wrap relative select-none">
+        <p className="monument-fade text-center text-[19.5vw] lg:text-[16.5rem]">
+          NRI360
+        </p>
+      </div>
+
+      <div className="relative border-t border-white/[0.09]">
+        <div className="wrap space-y-6 py-10">
+          <nav aria-label="Legal" className="flex flex-wrap gap-x-7 gap-y-2">
+            {legal.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="inline-flex min-h-9 items-center text-sm font-semibold text-mist transition-colors hover:text-white hover:underline hover:underline-offset-4"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+          <p className="max-w-5xl text-[0.82rem] leading-6 text-mist/80">{disclaimer}</p>
+          <p className="text-sm text-mist/70">© {new Date().getFullYear()} NRI360. All rights reserved.</p>
+        </div>
       </div>
     </footer>
   );

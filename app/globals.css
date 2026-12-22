@@ -1,137 +1,621 @@
 @import "tailwindcss";
 
+/*
+  NRI360 design system v2 — flagship direction.
+  Apple: enormous tight-tracked type, vast whitespace, one idea per section.
+  NVIDIA: cinematic near-black navy, luminous saffron glow, technical panels,
+  bold uppercase micro-labels. Brand navy + saffron/gold + ivory throughout.
+  Colour names from v1 are kept stable so every existing page inherits v2.
+*/
 @theme {
-  --color-nav: #075a96;
-  --color-nav-deep: #07365d;
-  --color-navy: #123b5d;
-  --color-navy-deep: #092b49;
-  --color-navy-soft: #355b79;
-  --color-saffron: #e87924;
-  --color-saffron-soft: #f39b56;
-  --color-saffron-ink: #a64b0b;
-  --color-paper: #f5f8fb;
+  --color-nav: #14507f;
+  --color-nav-deep: #0a2c4a;
+  --color-navy: #0d3556;
+  --color-navy-deep: #071f35;
+  --color-navy-soft: #33566f;
+  --color-night: #051423;
+  --color-abyss: #02080f;
+  --color-saffron: #e07a2a;
+  --color-saffron-soft: #f2a65e;
+  --color-saffron-ink: #96470b;
+  --color-gold: #c49a5c;
+  --color-paper: #fbfaf7;
+  --color-ivory: #f3eee3;
   --color-panel: #ffffff;
-  --color-ink: #172b3b;
-  --color-muted: #526779;
-  --color-line: #d9e3ec;
-  --color-mist: #d5e0e9;
+  --color-ink: #0e1d2b;
+  --color-muted: #43586a;
+  --color-line: #e3dccb;
+  --color-line-blue: #d3dde5;
+  --color-mist: #c3d2df;
 
-  --font-display: var(--font-body), "Segoe UI", system-ui, sans-serif;
+  --font-display: var(--font-serif), "Iowan Old Style", Georgia, serif;
   --font-sans: var(--font-body), "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+
+  --shadow-card: 0 1px 2px rgb(7 31 53 / 4%), 0 24px 48px -32px rgb(7 31 53 / 28%);
+  --shadow-lift: 0 2px 4px rgb(7 31 53 / 5%), 0 40px 72px -40px rgb(7 31 53 / 45%);
+  --shadow-panel: 0 48px 110px -48px rgb(0 0 0 / 80%);
+  --shadow-glow: 0 0 0 1px rgb(242 166 94 / 35%), 0 24px 70px -24px rgb(224 122 42 / 55%);
 }
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; }
-  body {
-    @apply bg-paper text-ink font-sans antialiased;
-    background-image:
-      radial-gradient(ellipse at 8% 0%, rgb(206 224 238 / 30%), transparent 38rem),
-      radial-gradient(ellipse at 96% 14%, rgb(232 121 36 / 5%), transparent 34rem);
-    letter-spacing: -0.008em;
-    line-height: 1.65;
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
   }
-  h1, h2, h3, h4 {
-    @apply font-display tracking-tight;
-    font-weight: 650;
-    line-height: 1.15;
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    letter-spacing: -0.011em;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  h1,
+  h2 {
+    @apply font-display;
+    font-weight: 500;
+    letter-spacing: -0.028em;
+    line-height: 1.02;
     text-wrap: balance;
   }
-  button, input, select, textarea { font: inherit; }
-  ::selection { background: var(--color-saffron); color: var(--color-navy-deep); }
+  h3,
+  h4 {
+    @apply font-sans;
+    font-weight: 650;
+    letter-spacing: -0.016em;
+    line-height: 1.22;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+  ::selection {
+    background: var(--color-saffron);
+    color: var(--color-abyss);
+  }
   :focus-visible {
     outline: 3px solid var(--color-saffron);
     outline-offset: 3px;
-    border-radius: 5px;
+    border-radius: 6px;
   }
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
   }
 }
 
 @layer components {
-  .wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
-  .eyebrow { @apply text-[0.7rem] font-bold uppercase tracking-[0.16em] text-saffron-ink; }
-  .chip { @apply inline-flex items-center rounded-full border border-navy/10 bg-navy/5 px-2.5 py-1 text-xs font-semibold text-navy; }
+  .wrap {
+    @apply mx-auto w-full max-w-[82rem] px-5 sm:px-8 lg:px-12;
+  }
+  .wrap-wide {
+    @apply mx-auto w-full max-w-[92rem] px-5 sm:px-8 lg:px-12;
+  }
+
+  /* Micro-labels — the technical, uppercase voice of the system. */
+  .eyebrow {
+    @apply font-sans text-[0.7rem] font-bold uppercase tracking-[0.24em] text-saffron-ink;
+  }
+  .eyebrow-light {
+    @apply font-sans text-[0.7rem] font-bold uppercase tracking-[0.24em] text-saffron-soft;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-navy/10 bg-navy/[0.045] px-3 py-1 text-xs font-semibold leading-5 text-navy;
+  }
+  .chip-dark {
+    @apply inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold leading-5 text-white;
+  }
+
+  /* Cinematic dark surface: near-black navy, saffron aurora, fine grid. */
   .hero-backdrop {
+    background-color: var(--color-abyss);
+    background-image:
+      radial-gradient(ellipse 60rem 34rem at 85% -12%, rgb(224 122 42 / 26%), transparent 62%),
+      radial-gradient(ellipse 52rem 40rem at -8% 108%, rgb(20 80 127 / 62%), transparent 64%),
+      radial-gradient(ellipse 30rem 20rem at 55% 118%, rgb(196 154 92 / 14%), transparent 65%),
+      linear-gradient(155deg, #0a2c4a 0%, var(--color-night) 46%, var(--color-abyss) 100%);
+  }
+  .hero-backdrop::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgb(255 255 255 / 3%) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 3%) 1px, transparent 1px);
+    background-size: 76px 76px;
+    mask-image: radial-gradient(ellipse 90% 78% at 50% 32%, black, transparent 100%);
+  }
+  /* Light Apple-style surface: warm paper with a whisper of ivory depth. */
+  .light-backdrop {
     background-color: var(--color-paper);
     background-image:
-      radial-gradient(ellipse at 82% 18%, rgb(232 121 36 / 7%), transparent 30rem),
-      radial-gradient(ellipse at 12% 100%, rgb(206 224 238 / 48%), transparent 34rem),
-      linear-gradient(125deg, #ffffff, var(--color-paper) 62%, #eef4f8);
+      radial-gradient(ellipse 56rem 30rem at 92% -10%, rgb(224 122 42 / 7%), transparent 60%),
+      radial-gradient(ellipse 48rem 34rem at -10% 110%, rgb(20 80 127 / 7%), transparent 62%);
   }
   .hero-panel {
-    border: 1px solid var(--color-line);
-    background: #ffffff;
-    box-shadow: 0 18px 48px -36px rgb(9 43 73 / 35%);
+    border: 1px solid rgb(255 255 255 / 70%);
+    background: linear-gradient(165deg, #ffffff, #fbf8f1);
+    box-shadow: var(--shadow-panel);
   }
+  /* Dark glass data panel with a luminous edge. */
+  .glass-panel {
+    border: 1px solid rgb(255 255 255 / 14%);
+    background: linear-gradient(160deg, rgb(255 255 255 / 9%), rgb(255 255 255 / 3.5%));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 14%),
+      0 48px 110px -48px rgb(0 0 0 / 85%);
+    backdrop-filter: blur(18px);
+  }
+  .glow-edge {
+    position: relative;
+  }
+  .glow-edge::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    padding: 1px;
+    background: linear-gradient(150deg, rgb(242 166 94 / 75%), rgb(255 255 255 / 8%) 38%, rgb(20 80 127 / 55%) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
   .card {
-    @apply rounded-xl border border-line bg-panel p-6;
-    box-shadow: 0 10px 28px -24px rgb(9 43 73 / 38%);
+    @apply rounded-3xl border border-line bg-panel p-6 sm:p-8;
+    box-shadow: var(--shadow-card);
+  }
+  .card-dark {
+    @apply rounded-3xl border border-white/12 bg-white/[0.055] p-6 text-white sm:p-8;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 9%);
   }
   .interactive-card {
-    transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    transition:
+      transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 260ms ease,
+      box-shadow 260ms ease;
   }
   .interactive-card:hover {
-    transform: translateY(-2px);
-    border-color: color-mix(in srgb, var(--color-nav) 28%, var(--color-line));
-    box-shadow: 0 18px 36px -28px rgb(9 43 73 / 40%);
+    transform: translateY(-5px);
+    border-color: color-mix(in srgb, var(--color-saffron) 42%, var(--color-line));
+    box-shadow: var(--shadow-lift);
   }
-  .prose-nri p + p { @apply mt-4; }
-  .prose-nri h2 { @apply mt-10 mb-3 text-2xl font-bold; }
-  .prose-nri ul { @apply mt-3 list-disc space-y-1 pl-5; }
+
+  .rule {
+    @apply h-px w-12 bg-saffron;
+  }
+  .link-arrow {
+    @apply inline-flex min-h-11 items-center gap-2 text-sm font-bold text-saffron-ink underline-offset-4 hover:underline;
+  }
+  .text-gradient {
+    background: linear-gradient(96deg, #f7c08a 0%, var(--color-saffron-soft) 34%, var(--color-saffron) 68%, var(--color-gold) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .prose-nri p + p {
+    @apply mt-4;
+  }
+  .prose-nri h2 {
+    @apply mb-3 mt-10 text-3xl;
+  }
+  .prose-nri ul {
+    @apply mt-3 list-disc space-y-1 pl-5;
+  }
+
+  /* ---------------------------------------------------------- v3 flagship */
+  /* Monument wordmark: the giant NRI360 brand line at the top of every
+     hero and the bottom of every page. Clearly visible, never a watermark. */
+  .monument {
+    @apply select-none font-display font-medium;
+    line-height: 0.8;
+    letter-spacing: -0.025em;
+    /* Lite glassy lettering: translucent frosted gradient with a diagonal
+       sheen, a fine bright edge, and a soft ambient glow — the dark hero
+       shows through the letters like glass. */
+    background:
+      linear-gradient(112deg, rgb(255 255 255 / 0%) 32%, rgb(255 255 255 / 42%) 46%, rgb(255 255 255 / 0%) 60%),
+      linear-gradient(
+        180deg,
+        rgb(255 255 255 / 96%) 0%,
+        rgb(255 246 232 / 78%) 26%,
+        rgb(250 214 175 / 58%) 48%,
+        rgb(242 166 94 / 46%) 72%,
+        rgb(224 122 42 / 34%) 100%
+      );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(255 240 220 / 38%);
+    filter:
+      drop-shadow(0 2px 10px rgb(255 220 180 / 22%))
+      drop-shadow(0 22px 48px rgb(224 122 42 / 26%));
+  }
+  .monument-fade {
+    @apply select-none font-display font-medium;
+    line-height: 0.82;
+    letter-spacing: -0.02em;
+    background:
+      linear-gradient(112deg, rgb(255 255 255 / 0%) 34%, rgb(255 255 255 / 22%) 47%, rgb(255 255 255 / 0%) 60%),
+      linear-gradient(180deg, rgb(255 255 255 / 42%) 0%, rgb(250 214 175 / 26%) 42%, rgb(242 166 94 / 16%) 72%, rgb(255 255 255 / 2%) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(255 240 220 / 22%);
+    filter: drop-shadow(0 16px 40px rgb(224 122 42 / 16%));
+  }
+  /* Cinematic dark band for alternating sections on every page. */
+  .dark-band {
+    @apply relative overflow-hidden text-white;
+    background-color: var(--color-abyss);
+    background-image:
+      radial-gradient(ellipse 60rem 34rem at 85% -12%, rgb(224 122 42 / 22%), transparent 62%),
+      radial-gradient(ellipse 52rem 40rem at -8% 108%, rgb(20 80 127 / 55%), transparent 64%),
+      linear-gradient(155deg, #0a2c4a 0%, var(--color-night) 46%, var(--color-abyss) 100%);
+  }
+  .dark-band::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgb(255 255 255 / 3%) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 3%) 1px, transparent 1px);
+    background-size: 76px 76px;
+    mask-image: radial-gradient(ellipse 90% 78% at 50% 32%, black, transparent 100%);
+  }
+  .dark-band > * {
+    position: relative;
+  }
+  /* Robust mega-menu: cinematic dark-glass dropdown panels for every tab. */
+  .mega-panel {
+    color: #fff;
+    border: 1px solid rgb(255 255 255 / 14%);
+    background-color: var(--color-abyss);
+    background-image:
+      radial-gradient(ellipse 44rem 22rem at 88% -18%, rgb(224 122 42 / 26%), transparent 62%),
+      radial-gradient(ellipse 38rem 26rem at -6% 112%, rgb(20 80 127 / 60%), transparent 64%),
+      linear-gradient(155deg, rgb(10 44 74 / 97%) 0%, rgb(5 20 35 / 98%) 48%, rgb(2 8 15 / 99%) 100%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 16%),
+      0 64px 130px -44px rgb(0 0 0 / 92%),
+      0 24px 60px -30px rgb(224 122 42 / 45%);
+    backdrop-filter: blur(22px) saturate(150%);
+    animation: mega-in 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes mega-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.992);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  @media (min-width: 1280px) {
+    .mega-panel {
+      animation-name: mega-in-wide;
+    }
+    @keyframes mega-in-wide {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 14px) scale(0.992);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+      }
+    }
+  }
+  .mega-tile {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 10%);
+    background: linear-gradient(160deg, rgb(255 255 255 / 7%), rgb(255 255 255 / 2.5%));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 9%);
+    transition:
+      transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 260ms ease,
+      background 260ms ease,
+      box-shadow 260ms ease;
+  }
+  .mega-tile::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 18rem 10rem at 85% -20%, rgb(224 122 42 / 30%), transparent 65%);
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+  .mega-tile:hover,
+  .mega-tile:focus-visible {
+    transform: translateY(-3px);
+    border-color: rgb(242 166 94 / 55%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 14%),
+      0 26px 50px -26px rgb(224 122 42 / 60%);
+  }
+  .mega-tile:hover::before,
+  .mega-tile:focus-visible::before {
+    opacity: 1;
+  }
+  .mega-link {
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      background 220ms ease,
+      color 220ms ease,
+      border-color 220ms ease;
+  }
+  .mega-link:hover,
+  .mega-link:focus-visible {
+    transform: translateX(4px);
+    background: rgb(255 255 255 / 7%);
+    border-color: rgb(242 166 94 / 45%);
+    color: #fff;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mega-panel {
+      animation: none;
+    }
+    .mega-tile,
+    .mega-link {
+      transition: none;
+    }
+    .mega-tile:hover,
+    .mega-link:hover {
+      transform: none;
+    }
+  }
+  .glass-card {
+    @apply rounded-3xl border border-white/12 p-6 text-white sm:p-8;
+    background: linear-gradient(160deg, rgb(255 255 255 / 9%), rgb(255 255 255 / 3.5%));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%);
+    backdrop-filter: blur(14px);
+    transition:
+      transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 260ms ease,
+      box-shadow 260ms ease;
+  }
+  .glass-card:hover {
+    transform: translateY(-5px);
+    border-color: rgb(242 166 94 / 45%);
+    box-shadow: 0 34px 70px -34px rgb(224 122 42 / 55%);
+  }
+  .bento-card {
+    @apply relative overflow-hidden rounded-3xl border border-line bg-panel p-6 sm:p-8;
+    box-shadow: var(--shadow-card);
+    transition:
+      transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 260ms ease,
+      box-shadow 260ms ease;
+  }
+  .bento-card:hover {
+    transform: translateY(-5px);
+    border-color: color-mix(in srgb, var(--color-saffron) 42%, var(--color-line));
+    box-shadow: var(--shadow-lift);
+  }
+  .data-row {
+    @apply flex items-center justify-between gap-5 border-b border-white/[0.09] py-5 last:border-b-0;
+  }
+  .number-display {
+    @apply font-display italic text-saffron-ink;
+  }
+  .number-display-light {
+    @apply font-display italic text-saffron-soft;
+  }
+
+  /* Premium form fields, shared by contact, blog comments, admin, portal. */
+  .premium-input {
+    @apply min-h-[3.4rem] w-full rounded-2xl border border-line bg-panel px-5 py-3.5 text-[0.98rem] text-ink transition duration-200 placeholder:text-muted/70 hover:border-navy/35 focus:border-saffron focus:shadow-[0_0_0_4px_rgb(224_122_42/16%)] focus:outline-none;
+  }
+  .brand-shell input:not([type="checkbox"]):not([type="radio"]),
+  .brand-shell select,
+  .brand-shell textarea {
+    border-radius: 1rem;
+    min-height: 3rem;
+    padding: 0.75rem 1rem;
+    transition: border-color 200ms ease, box-shadow 200ms ease;
+  }
+  .brand-shell input:not([type="checkbox"]):not([type="radio"]):focus,
+  .brand-shell select:focus,
+  .brand-shell textarea:focus {
+    border-color: var(--color-saffron);
+    box-shadow: 0 0 0 4px rgb(224 122 42 / 16%);
+    outline: none;
+  }
+  .brand-shell button {
+    transition: transform 220ms ease, filter 220ms ease, box-shadow 220ms ease;
+  }
+  .brand-shell button:not(:disabled):hover {
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+  }
+  .brand-shell h1 {
+    letter-spacing: -0.028em;
+  }
+
+  /* Long-form reading: blog articles and legal pages. */
+  .prose-nri {
+    @apply text-[1.05rem] leading-8 text-ink;
+  }
+  .prose-nri h2 {
+    @apply mb-4 mt-14 text-4xl text-navy-deep first:mt-0;
+  }
+  .prose-nri h3 {
+    @apply mb-3 mt-10 text-2xl text-navy-deep;
+  }
+  .prose-nri a {
+    @apply font-semibold text-saffron-ink underline decoration-saffron/40 underline-offset-4 hover:decoration-saffron;
+  }
+  .prose-nri blockquote {
+    @apply my-8 rounded-r-3xl border-l-4 border-saffron bg-ivory/70 px-7 py-6 font-display text-xl italic leading-9 text-navy-deep;
+  }
+  .prose-nri table {
+    @apply my-8 w-full overflow-hidden rounded-2xl border border-line text-sm;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .prose-nri th {
+    @apply bg-navy-deep px-5 py-3.5 text-left font-bold text-white;
+  }
+  .prose-nri td {
+    @apply border-t border-line px-5 py-3.5 align-top;
+  }
+  .prose-nri hr {
+    @apply my-12 h-px border-0 bg-gradient-to-r from-transparent via-saffron/60 to-transparent;
+  }
+}
+
+/* ------------------------------------------------------------- motion */
+/* Hero entrance: pure CSS, staggered with inline animation-delay. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(34px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rise {
+  animation: rise-in 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Slow orbital drift for the hero 360 visual. */
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.orbit-slow {
+  animation: orbit-spin 90s linear infinite;
+  transform-origin: center;
+}
+.orbit-rev {
+  animation: orbit-spin 130s linear infinite reverse;
+  transform-origin: center;
+}
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    r: 4;
+  }
+  50% {
+    opacity: 0.45;
+    r: 3;
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 2.6s ease-in-out infinite;
+}
+@keyframes sheen {
+  from {
+    transform: translateX(-130%) skewX(-18deg);
+  }
+  to {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+/* Scroll reveal (components/Reveal.tsx). Visible by default without JS;
+   the component arms the hidden state only when it can observe it. */
+.reveal {
+  transition:
+    opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal[data-state="hidden"] {
+  opacity: 0;
+  transform: translateY(36px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal[data-state="hidden"] {
+    opacity: 1;
+    transform: none;
+  }
+  .interactive-card:hover,
+  .glass-card:hover,
+  .bento-card:hover {
+    transform: none;
+  }
 }
 
 /* Native select popups honor option colors differently across browsers.
    These rules keep dropdown text readable and selected values highlighted. */
-select.form-select {
+select.form-select,
+select.admin-select {
   color-scheme: light;
   background-color: #fff;
   color: var(--color-ink);
   border-color: var(--color-line);
 }
-
 select.form-select option,
-select.form-select optgroup {
-  background-color: #fff;
-  color: var(--color-ink);
-}
-
-select.form-select option:checked {
-  background: linear-gradient(var(--color-saffron), var(--color-saffron));
-  background-color: var(--color-saffron);
-  color: var(--color-ink);
-}
-
-select.admin-select {
-  color-scheme: light;
-  background-color: #fff;
-  color: var(--color-ink);
-}
-
+select.form-select optgroup,
 select.admin-select option {
   background-color: #fff;
   color: var(--color-ink);
 }
-
+select.form-select option:checked,
 select.admin-select option:checked {
   background: linear-gradient(var(--color-saffron), var(--color-saffron));
   background-color: var(--color-saffron);
   color: var(--color-navy-deep);
 }
 
-.outlet-track { animation: outlet-scroll 60s linear infinite; }
+.outlet-track {
+  animation: outlet-scroll 60s linear infinite;
+}
 .outlet-marquee:hover .outlet-track,
-.outlet-marquee:focus-within .outlet-track { animation-play-state: paused; }
+.outlet-marquee:focus-within .outlet-track {
+  animation-play-state: paused;
+}
 @keyframes outlet-scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .outlet-track { animation: none; flex-wrap: wrap; width: auto; }
-  .outlet-track > ul[aria-hidden="true"] { display: none; }
-  .outlet-track > ul { flex-wrap: wrap; }
-  .interactive-card { transition: none; }
-  .interactive-card:hover { transform: none; }
+  .outlet-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+  }
+  .outlet-track > ul[aria-hidden="true"] {
+    display: none;
+  }
+  .outlet-track > ul {
+    flex-wrap: wrap;
+  }
+  .interactive-card {
+    transition: none;
+  }
 }

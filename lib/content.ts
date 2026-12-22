@@ -59,30 +59,30 @@ export const audiences: Audience[] = [
   {
     slug: "green-card-holders",
     name: "Green Card holders",
-    summary: "Build in-demand IT skills and hands-on projects to move into or advance in technology roles.",
+    summary: "Advance your career and coordinate wealth, property and family decisions across two countries.",
     intro:
-      "Whether you are changing careers or advancing in tech, choose a training track that fits your goals, build practical projects and prepare to present your skills to employers.",
+      "Permanent residence removes many work constraints, but career, money and family decisions still span the US and India. We help you plan the next stage — a stronger role, new skills, and a clear approach to property and wealth — with licensed professionals for regulated advice.",
     challenges: [
-      "Choosing an IT training track aligned with your career goals",
-      "Turning prior experience into relevant technical skills",
-      "Building projects that demonstrate practical ability",
-      "Preparing for technical interviews and a focused job search",
+      "Choosing the next career move or training track without visa timing pressure",
+      "Planning investments and retirement across US and India accounts",
+      "Managing, renting or selling property in India from the US",
+      "Preparing family and long-term plans as your status evolves",
     ],
-    services: ["training-and-job-search"],
+    services: ["career-orchestration", "training-and-job-search", "wealth-management", "property-in-india"],
   },
   {
     slug: "us-citizens",
     name: "U.S. citizens",
-    summary: "Build in-demand IT skills and hands-on projects to move into or advance in technology roles.",
+    summary: "Build new skills while keeping India property, family and cross-border money decisions organized.",
     intro:
-      "Whether you are changing careers or advancing in tech, choose a training track that fits your goals, build practical projects and prepare to present your skills to employers.",
+      "Citizenship simplifies status, not the two-country picture. We help you grow your career, coordinate property and family responsibilities in India, and keep accounts and reporting organized with qualified tax and investment professionals.",
     challenges: [
-      "Choosing an IT training track aligned with your career goals",
-      "Turning prior experience into relevant technical skills",
-      "Building projects that demonstrate practical ability",
-      "Preparing for technical interviews and a focused job search",
+      "Reskilling or changing careers with practical, project-based training",
+      "Coordinating India property, rent and family paperwork from the US",
+      "Keeping US and India accounts, transfers and reporting on one calendar",
+      "Planning longer stays in India or an eventual return",
     ],
-    services: ["training-and-job-search"],
+    services: ["training-and-job-search", "career-orchestration", "property-in-india", "financial-management"],
   },
   {
     slug: "property-owners",
@@ -245,13 +245,13 @@ export const generalFaqs = [
 
 export const steps = [
   { title: "Consultation", text: "A conversation about your career, education, wealth, property and immigration goals, and what you want the next five years to look like." },
-  { title: "Assessment", text: "We review your situation and identify risks, deadlines and opportunities across all four verticals." },
+  { title: "Assessment", text: "We review your situation and identify risks, deadlines and opportunities across every relevant practice area." },
   { title: "Your 360 plan", text: "A written plan with steps, owners and dates. Legal, investment and tax items go to licensed professionals." },
   { title: "Ongoing support", text: "Regular check-ins as rules, markets and your life change." },
 ];
 
 export const values = [
-  { title: "One plan, not four vendors", text: "Career, education, wealth, property and immigration decisions affect each other, so we plan them together." },
+  { title: "One plan, not five vendors", text: "Career, education, wealth, property and immigration decisions affect each other, so we plan them together." },
   { title: "Licensed where it matters", text: "Legal, investment, tax and property transactions go to licensed professionals. We never practice law." },
   { title: "Honest about outcomes", text: "No visa, admission, job or return is ever guaranteed. We tell you where you stand and what it will take." },
   { title: "Two countries by default", text: "Every plan accounts for your life in the US and your family, property and money in India." },

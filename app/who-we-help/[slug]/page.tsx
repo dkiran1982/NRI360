@@ -28,23 +28,24 @@ export default async function AudiencePage({ params }: Props) {
       <PageHero art="people" eyebrow="Who we help" title={a.name} text={a.intro}>
         <div className="mt-8"><ButtonLink href="/contact">Start your client profile</ButtonLink></div>
       </PageHero>
-      <section className="py-16">
+      <section className="dark-band py-24 sm:py-32">
         <div className="wrap">
-          <SectionHead title="What we hear most often" />
-          <ul className="grid gap-4 sm:grid-cols-2">
-            {a.challenges.map((c) => (
-              <li key={c} className="card flex items-start gap-3 text-sm">
-                <span aria-hidden="true" className="mt-0.5 text-saffron-ink"><Icon name="check" className="h-5 w-5" /></span>
-                {c}
+          <SectionHead tone="dark" eyebrow="The pressure points" title="What we hear most often" />
+          <ul className="grid gap-5 sm:grid-cols-2">
+            {a.challenges.map((c, i) => (
+              <li key={c} className="glass-card flex items-start gap-5">
+                <span aria-hidden="true" className="number-display-light shrink-0 text-xl">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-[1.05rem] leading-8 text-white">{c}</span>
+                <span aria-hidden="true" className="ml-auto shrink-0 text-saffron-soft"><Icon name="check" className="h-6 w-6" /></span>
               </li>
             ))}
           </ul>
         </div>
       </section>
-      <section className="border-t border-line bg-panel py-16">
+      <section className="light-backdrop py-24 sm:py-32">
         <div className="wrap">
-          <SectionHead title="Services that fit" />
-          <div className="grid gap-4 sm:grid-cols-2">
+          <SectionHead eyebrow="Your plan" title="Services that fit" />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {svc.map((s) => <ServiceCard key={s.slug} s={s} />)}
           </div>
         </div>

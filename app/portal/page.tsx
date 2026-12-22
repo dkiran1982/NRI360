@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ClientPortal } from "@/components/ClientPortal";
+import { BrandShell } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Client portal",
@@ -8,5 +9,9 @@ export const metadata: Metadata = {
 };
 
 export default function ClientPortalPage() {
-  return <ClientPortal />;
+  return (
+    <BrandShell eyebrow="Client portal">
+      <ClientPortal />
+    </BrandShell>
+  );
 }

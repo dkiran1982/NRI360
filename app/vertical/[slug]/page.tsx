@@ -35,37 +35,34 @@ export default async function VerticalLandingPage({ params }: Props) {
   return (
     <>
       <PageHero art={slug as Pillar} eyebrow="NRI360 vertical" title={vertical.label} text={vertical.text}>
-        <p className="mt-4 text-sm text-muted">A coordinated approach for your life across the US and India.</p>
+        <p className="mt-5 text-sm font-medium text-mist">A coordinated approach for your life across the US and India.</p>
       </PageHero>
-      <section className="py-14">
+      <section className="light-backdrop py-24 sm:py-32">
         <div className="wrap">
-          <div className="mb-8 max-w-2xl">
-            <p className="eyebrow">Our services</p>
-            <h2 className="mt-2 text-3xl font-semibold">{vertical.title}</h2>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <SectionHead eyebrow="Our services" title={vertical.title} />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {verticalServices.map((service) => <ServiceCard key={service.slug} s={service} />)}
           </div>
         </div>
       </section>
       {slug === "immigration" ? (
-        <section className="border-t border-line bg-panel py-14">
+        <section className="dark-band py-24 sm:py-32">
           <div className="wrap">
-            <SectionHead eyebrow="A common path" title="How immigration status often moves" />
+            <SectionHead tone="dark" eyebrow="A common path" title="How immigration status often moves" />
             <StatusJourney />
           </div>
         </section>
       ) : slug === "wealth-property" ? (
-        <section className="border-t border-line bg-panel py-14">
+        <section className="dark-band py-24 sm:py-32">
           <div className="wrap">
-            <SectionHead eyebrow="Two countries" title="One plan across the US and India" />
+            <SectionHead tone="dark" eyebrow="Two countries" title="One plan across the US and India" />
             <TwoCountryPlan />
           </div>
         </section>
       ) : (
-        <section className="border-t border-line bg-panel py-14">
+        <section className="dark-band py-24 sm:py-32">
           <div className="wrap">
-            <SectionHead eyebrow="How it usually goes" title="A typical journey" />
+            <SectionHead tone="dark" eyebrow="How it usually goes" title="A typical journey" />
             <PillarJourney pillar={slug as Pillar} />
           </div>
         </section>
