@@ -1,4 +1,4 @@
-import { allPillars, pillars, serviceHref, servicesByPillar, type Pillar } from "@/lib/services";
+import { allPillars, pillars, type Pillar } from "@/lib/services";
 
 export type HomeSlide = {
   key: Pillar;
@@ -7,7 +7,15 @@ export type HomeSlide = {
   text: string;
   /** Where "Explore" goes: the vertical's subdomain site, or /media for PR Services. */
   href: string;
-  services: { name: string; href: string }[];
+  subcategories: string[];
+};
+
+const subcategories: Record<Pillar, string[]> = {
+  career: ["Career strategy", "Training and job search"],
+  education: ["Admissions", "Academic research", "Ivy League pathway"],
+  wealth: ["Wealth and finance", "Financial advocacy", "Property in India", "Tax filing"],
+  immigration: ["Visa coordination", "EB-1A profile", "NIW profile"],
+  media: ["Community media", "Personal branding", "Digital marketing", "Brand strategy"],
 };
 
 /** One slide per vertical, in catalog order, all taken from the shared catalog. */
@@ -18,6 +26,6 @@ export function homeSlides(): HomeSlide[] {
     title: pillars[key].title,
     text: pillars[key].text,
     href: pillars[key].href,
-    services: servicesByPillar(key).map((s) => ({ name: s.name, href: serviceHref(key, s.slug) })),
+    subcategories: subcategories[key],
   }));
 }
