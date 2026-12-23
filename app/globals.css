@@ -157,7 +157,10 @@
     background-size: 76px 76px;
     mask-image: radial-gradient(ellipse 90% 78% at 50% 32%, black, transparent 100%);
   }
-  .hero-backdrop > .wrap-wide {
+.hero-backdrop > .wrap,
+  .hero-backdrop > .wrap-wide,
+  .hero-backdrop > .reveal {
+    position: relative;
     z-index: 1;
   }
   /* Light Apple-style surface: warm paper with a whisper of ivory depth. */
