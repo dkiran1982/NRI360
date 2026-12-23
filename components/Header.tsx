@@ -84,13 +84,24 @@ export function Header() {
     if (leaveTimer.current) clearTimeout(leaveTimer.current);
     leaveTimer.current = setTimeout(() => {
       openedByHover.current = false;
+      itemOpenedByHover.current = null;
       setOpen(false);
       setOpenMenu(null);
     }, 300);
   }
 
+  // Desktop mouse only: hovering a main-menu item opens its dropdown; a click right after that hover keeps it open.
+  const itemOpenedByHover = useRef<string | null>(null);
+  function itemHover(event: React.PointerEvent, href: string) {
+    if (event.pointerType !== "mouse" || !window.matchMedia("(min-width: 1280px)").matches) return;
+    if (leaveTimer.current) clearTimeout(leaveTimer.current);
+    if (openMenu !== href) itemOpenedByHover.current = href;
+    setOpenMenu(href);
+  }
+
   function closeMenus() {
     openedByHover.current = false;
+    itemOpenedByHover.current = null;
     setOpen(false);
     setOpenMenu(null);
   }
@@ -139,6 +150,7 @@ export function Header() {
               <div
                 key={n.href}
                 className="relative w-full xl:w-auto"
+                onPointerEnter={(event) => itemHover(event, n.href)}
                 onKeyDown={(event) => {
                   if (event.key === "Escape") {
                     setOpenMenu(null);
@@ -150,7 +162,10 @@ export function Header() {
                   type="button"
                   aria-expanded={openMenu === n.href}
                   aria-controls={`nav-menu-${n.href.slice(1).replaceAll("/", "-")}`}
-                  onClick={() => setOpenMenu((current) => current === n.href ? null : n.href)}
+                  onClick={() => {
+                    if (itemOpenedByHover.current === n.href) { itemOpenedByHover.current = null; return; }
+                    setOpenMenu((current) => current === n.href ? null : n.href);
+                  }}
                   className={`relative flex min-h-12 w-full items-center justify-between rounded-xl border border-transparent px-3 py-3 text-left text-[0.8rem] font-bold uppercase tracking-[0.09em] transition duration-300 xl:min-h-11 xl:w-auto xl:justify-start xl:gap-1.5 xl:whitespace-nowrap xl:rounded-full xl:px-3 xl:py-2.5 2xl:px-3.5 ${active || openMenu === n.href ? "border-saffron/50 bg-saffron/10 text-navy shadow-[0_10px_24px_-16px_rgb(242_106_33/60%)] after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:bg-gradient-to-r after:from-saffron-soft after:to-saffron after:content-['']" : "text-navy-soft hover:border-navy/15 hover:bg-navy/[0.05] hover:text-navy"}`}
                 >
                   {n.label}
