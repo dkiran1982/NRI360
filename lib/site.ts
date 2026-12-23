@@ -12,6 +12,11 @@ export const site = {
   plausibleDomain: process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN || "",
 };
 
+export const socials = [
+  { name: "YouTube", href: "https://www.youtube.com/@NRI360hub" },
+  { name: "Facebook", href: "https://www.facebook.com/profile.php?id=61596665083662" },
+] as const;
+
 export const disclaimer =
   "NRI360 is not a law firm, a registered investment adviser or a tax preparer, and does not provide legal, investment or tax advice. Immigration legal services are provided by licensed attorneys, investment advice by a registered investment adviser partner, and tax filings by qualified tax professionals. Information on this site is general and may change; check current USCIS and Indian regulatory guidance for your situation.";
 

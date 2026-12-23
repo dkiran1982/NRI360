@@ -5,7 +5,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/ui";
-import { site } from "@/lib/site";
+import { site, socials } from "@/lib/site";
 
 const bodyFont = Inter({
   subsets: ["latin"],
@@ -47,6 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     url: site.url,
     areaServed: ["US", "IN"],
     address: { "@type": "PostalAddress", addressLocality: "Dallas", addressRegion: "TX", addressCountry: "US" },
+    sameAs: socials.map((s) => s.href),
     ...(site.email ? { email: site.email } : {}),
     ...(site.phone ? { telephone: site.phone } : {}),
   };
