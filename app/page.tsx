@@ -2,14 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { ButtonLink, CtaBand, FaqList, MonumentWordmark, SectionHead } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
-import { Icon, IconTile, ProcessTimeline, StatStrip, audienceIcon, pillarIcon, type IconName } from "@/components/visuals";
+import { Icon, ProcessTimeline, StatStrip, pillarIcon, type IconName } from "@/components/visuals";
 import { VerticalSlides } from "@/components/VerticalSlides";
 import { homeSlides } from "@/lib/home-slides";
-import { allPillars, pillars, services, servicesByPillar, type Pillar } from "@/lib/services";
+import { allPillars, pillars, services, type Pillar } from "@/lib/services";
 import { audiences, generalFaqs, partners, plans, steps, values } from "@/lib/content";
 import { site } from "@/lib/site";
-
-const order: Pillar[] = allPillars;
 
 const planRows: { pillar: Pillar; when: string; detail: string }[] = [
   { pillar: "career", when: "Now", detail: "Five-year roadmap, skill priorities and quarterly reviews" },
@@ -69,12 +67,6 @@ const people = [
     alt: "Mr. Avinash Kolipaka, Vice President of NRI360",
     position: "object-[50%_30%]",
   },
-];
-
-const mediaHighlights = [
-  { title: "Press materials", text: "Press releases, community announcements and event briefs for your review." },
-  { title: "Media outreach", text: "Story pitches, interview planning and follow-up with relevant outlets." },
-  { title: "Social amplification", text: "Approved announcements adapted for social and community audiences." },
 ];
 
 function TrustItem({ icon, children }: { icon: IconName; children: React.ReactNode }) {
@@ -172,8 +164,8 @@ export default function Home() {
           </p>
           <div className="rise mt-12 flex flex-wrap justify-center gap-4" style={{ animationDelay: "350ms" }}>
             <ButtonLink href="/contact">Book a consultation</ButtonLink>
-            <ButtonLink href="#journey" variant="light">
-              Find your starting point
+            <ButtonLink href="#five-verticals" variant="light">
+              Explore five services
             </ButtonLink>
           </div>
           <ul
@@ -253,154 +245,6 @@ export default function Home() {
           { value: "1 day", label: "Typical reply to new profiles", icon: "chat" },
         ]}
       />
-
-      {/* ---------------------------------------------------- guided entry */}
-      <section id="journey" className="light-backdrop scroll-mt-24 py-28 sm:py-36">
-        <div className="wrap">
-          <SectionHead
-            eyebrow="Where are you in the journey?"
-            title="Start with the stage that sounds like you."
-            text="You do not need to choose from every service at once. Begin with your situation, and we will connect the right support into practical next steps."
-          />
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-            {audiences.map((audience, index) => (
-              <Reveal key={audience.slug} delay={(index % 4) * 90} className="h-full">
-                <Link
-                  href={`/who-we-help/${audience.slug}`}
-                  className="card interactive-card group flex h-full min-h-[16.5rem] flex-col"
-                >
-                  <div className="flex items-start justify-between">
-                    <IconTile name={audienceIcon(audience.slug)} />
-                    <span className="font-display text-xl italic text-saffron-ink/70">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                  </div>
-                  <span className="mt-8 block text-[1.45rem] font-bold leading-snug tracking-[-0.02em] text-navy-deep">
-                    {audience.name}
-                  </span>
-                  <span className="mt-3 block text-[0.95rem] leading-7 text-muted">{audience.summary}</span>
-                  <span className="mt-auto inline-flex items-center gap-2 pt-8 text-sm font-bold text-saffron-ink">
-                    Explore
-                    <span
-                      aria-hidden="true"
-                      className="grid h-9 w-9 place-items-center rounded-full border border-line transition duration-300 group-hover:border-saffron group-hover:bg-saffron group-hover:text-abyss"
-                    >
-                      →
-                    </span>
-                  </span>
-                </Link>
-              </Reveal>
-            ))}
-            <Reveal delay={270} className="h-full">
-              <div className="hero-backdrop relative flex h-full min-h-[16.5rem] flex-col overflow-hidden rounded-3xl p-6 text-white sm:p-8">
-                <div className="relative">
-                  <p className="eyebrow-light">Not sure?</p>
-                  <p className="mt-6 font-display text-[1.9rem] leading-tight">
-                    Tell us what you are planning.
-                  </p>
-                  <p className="mt-3 text-[0.95rem] leading-7 text-mist">
-                    We will help you find the right starting point.
-                  </p>
-                  <Link
-                    href="/contact"
-                    className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-saffron px-6 py-3 text-sm font-bold text-abyss transition hover:-translate-y-0.5 hover:bg-saffron-soft"
-                  >
-                    Start here <span aria-hidden="true">→</span>
-                  </Link>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------- practice areas */}
-      <section className="hero-backdrop relative overflow-hidden py-28 text-white sm:py-36">
-        <div className="wrap relative">
-          <SectionHead
-            tone="dark"
-            align="center"
-            eyebrow="Practice areas"
-            title="Five areas. One coordinated plan."
-            text="Start with what matters now. When decisions affect each other — as career, status, money and family decisions usually do — your plan keeps them connected."
-          />
-          <div className="grid gap-5 lg:grid-cols-6">
-            {order.map((pillar, index) => {
-              const pillarServices = servicesByPillar(pillar);
-              const span = index < 2 ? "lg:col-span-3" : "lg:col-span-2";
-              return (
-                <Reveal key={pillar} delay={(index % 3) * 100} className={`${span} h-full`}>
-                  <section
-                    id={pillar === "media" ? "pr-services" : undefined}
-                    aria-labelledby={`home-${pillar}-title`}
-                    className="glass-panel group relative flex h-full scroll-mt-28 flex-col overflow-hidden rounded-[2rem] p-8 transition duration-500 hover:border-saffron/40 sm:p-10"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -right-20 -top-20 h-52 w-52 rounded-full bg-saffron/0 blur-3xl transition duration-700 group-hover:bg-saffron/20"
-                    />
-                    <div className="relative flex items-start justify-between gap-4">
-                      <IconTile name={pillarIcon(pillar)} tone="saffron" size="lg" />
-                      <span className="font-display text-2xl italic text-white/30">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                    </div>
-                    <a
-                      href={pillars[pillar].href}
-                      className="relative mt-9 block text-[0.68rem] font-bold uppercase tracking-[0.22em] text-saffron-soft hover:underline hover:underline-offset-4"
-                    >
-                      {pillars[pillar].label}
-                    </a>
-                    <h3 id={`home-${pillar}-title`} className="relative mt-4 font-display text-4xl leading-[1.05] text-white sm:text-[2.6rem]">
-                      {pillars[pillar].title}
-                    </h3>
-                    <p className="relative mt-4 max-w-xl text-[0.98rem] leading-7 text-mist">{pillars[pillar].text}</p>
-                    <ul className="relative mt-9 divide-y divide-white/[0.09] border-t border-white/[0.09]">
-                      {pillarServices.map((service) => (
-                        <li key={service.slug}>
-                          <Link
-                            href={`/services/${service.slug}`}
-                            className="group/item flex min-h-14 items-center justify-between gap-4 py-3.5"
-                          >
-                            <span className="font-semibold text-white transition-colors group-hover/item:text-saffron-soft">
-                              {service.name}
-                            </span>
-                            <span
-                              aria-hidden="true"
-                              className="shrink-0 text-saffron-soft transition-transform duration-300 group-hover/item:translate-x-1.5"
-                            >
-                              →
-                            </span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                    {pillar === "media" && (
-                      <div className="relative mt-8 space-y-4">
-                        {mediaHighlights.map((item) => (
-                          <p key={item.title} className="text-sm leading-6 text-mist">
-                            <span className="font-bold text-white">{item.title}.</span> {item.text}
-                          </p>
-                        ))}
-                      </div>
-                    )}
-                    <a
-                      href={pillars[pillar].href}
-                      className="relative mt-auto inline-flex min-h-11 items-center gap-2 pt-9 text-sm font-bold text-saffron-soft hover:underline hover:underline-offset-4"
-                    >
-                      Explore this area <span aria-hidden="true">→</span>
-                    </a>
-                  </section>
-                </Reveal>
-              );
-            })}
-          </div>
-          <p className="mx-auto mt-12 max-w-3xl text-center text-sm leading-6 text-mist/85">
-            Media outlets control editorial decisions and publication. Any paid placements will be
-            clearly identified; coverage is not guaranteed.
-          </p>
-        </div>
-      </section>
 
       {/* --------------------------------------------------------- process */}
       <section className="light-backdrop py-28 sm:py-36">

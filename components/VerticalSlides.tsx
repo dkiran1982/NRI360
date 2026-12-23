@@ -207,7 +207,7 @@ export function VerticalSlides({ slides }: { slides: HomeSlide[] }) {
   }, [index, paused, count]);
 
   return (
-    <section aria-roledescription="carousel" aria-label="NRI360 verticals" className="dark-band py-24 sm:py-32">
+    <section id="five-verticals" aria-roledescription="carousel" aria-label="NRI360 verticals" className="dark-band scroll-mt-24 py-24 sm:py-32">
       <div
         className="wrap relative"
         onMouseEnter={() => setHovering(true)}
@@ -264,13 +264,16 @@ export function VerticalSlides({ slides }: { slides: HomeSlide[] }) {
                   <h3 className="mt-4 font-display text-4xl font-medium leading-[1.05] text-white md:text-5xl">{slide.label}</h3>
                   <p className="mt-3 text-lg font-semibold text-saffron-soft">{slide.title}</p>
                   <p className="mt-4 max-w-lg text-[0.98rem] leading-7 text-mist">{slide.text}</p>
-                  <ul className="mt-5 flex flex-wrap gap-2">
-                    {slide.services.map((s) => (
-                      <li key={s.href}>
-                        <Link href={s.href} className="chip-dark transition duration-300 hover:-translate-y-0.5 hover:border-saffron/60 hover:text-white">{s.name}</Link>
-                      </li>
-                    ))}
-                  </ul>
+                          <div className="mt-6">
+                            <p className="text-[0.68rem] font-bold uppercase tracking-[0.22em] text-mist">Subcategories</p>
+                            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                              {slide.subcategories.map((subcategory) => (
+                                <li key={subcategory} className="flex min-h-11 items-center rounded-xl border border-white/12 bg-white/[0.04] px-4 text-sm font-semibold text-white">
+                                  {subcategory}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
                   <Link href={slide.href} className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-gradient-to-b from-saffron-soft to-saffron px-7 py-3 text-sm font-bold text-abyss shadow-[0_20px_44px_-16px_rgb(242_106_33/75%)] transition duration-300 hover:-translate-y-0.5 hover:brightness-[1.04]">
                     Explore {slide.label.split(" & ")[0]}
                     <span aria-hidden="true">→</span>
