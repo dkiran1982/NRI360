@@ -3,7 +3,7 @@ import { IntakeForm } from "@/components/IntakeForm";
 import { MonumentWordmark } from "@/components/ui";
 import { allServiceValues } from "@/lib/intake";
 import { site } from "@/lib/site";
-
+import { SocialLinks } from "@/components/SocialLinks";
 export const metadata: Metadata = {
   title: "Start your client profile",
   description: "Tell us who you are and pick the services you need. We reply within one business day.",
@@ -54,6 +54,10 @@ export default async function Contact({ searchParams }: Props) {
                 <dd className="font-semibold text-white">{site.office}</dd>
               </div>
             </dl>
+            <div className="rise mt-8" style={{ animationDelay: "540ms" }}>
+              <p className="eyebrow-light">Follow NRI360</p>
+              <SocialLinks className="mt-3" />
+            </div>
             <div className="rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "570ms" }}>
               {wa && <a href={`https://wa.me/${wa}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[3.4rem] items-center justify-center rounded-full border border-white/30 bg-white/[0.05] px-7 py-3.5 text-sm font-bold text-white backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-white/55 hover:bg-white/[0.11]">Chat on WhatsApp</a>}
               {site.bookingUrl && <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[3.4rem] items-center justify-center rounded-full border border-white/30 bg-white/[0.05] px-7 py-3.5 text-sm font-bold text-white backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-white/55 hover:bg-white/[0.11]">Book a time</a>}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
+import { SocialLinks } from "./SocialLinks";
 import { disclaimer, site } from "@/lib/site";
 import { allPillars, pillars, servicesByPillar, type Pillar } from "@/lib/services";
 
@@ -122,6 +123,7 @@ export function Footer() {
               </Link>
             </p>
           </address>
+          <SocialLinks className="mt-6" />
         </div>
       </div>
 
