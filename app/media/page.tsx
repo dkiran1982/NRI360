@@ -64,6 +64,7 @@ export default function MediaHub() {
           <ButtonLink href="/services#pillar-media" variant="light">
             See our PR services
           </ButtonLink>
+          <ButtonLink href="/media-desk" variant="ghost">For media managers</ButtonLink>
         </div>
       </PageHero>
 

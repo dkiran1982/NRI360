@@ -14,6 +14,7 @@ const company = [
   { href: "/pricing", label: "Pricing" },
   { href: "/resources", label: "Resources" },
   { href: "/blog", label: "Blog & news" },
+  { href: "/media-desk", label: "For media managers" },
   { href: "/portal", label: "Client login" },
 ];
 const legal = [
