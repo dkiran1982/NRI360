@@ -15,6 +15,8 @@ export const site = {
 export const socials = [
   { name: "YouTube", href: "https://www.youtube.com/@NRI360hub" },
   { name: "Facebook", href: "https://www.facebook.com/profile.php?id=61596665083662" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/company/nri360-services/" },
+  { name: "WhatsApp channel", href: "https://whatsapp.com/channel/0029VbEPxEm5vKACqZO6Bh2E" },
 ] as const;
 
 export const disclaimer =
