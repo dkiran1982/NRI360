@@ -8,7 +8,7 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "sync:catalog": "cp catalog/catalog.json backend/app/catalog.json",
-    "test": "tsx --test tests/intake.test.ts tests/client-ip.test.ts tests/media-hub.test.ts tests/health.test.ts tests/portal-text.test.ts tests/documents.test.ts tests/catalog.test.ts tests/home-slides.test.ts tests/tax-filing-help.test.ts"
+    "test": "tsx --test tests/intake.test.ts tests/client-ip.test.ts tests/media-hub.test.ts tests/health.test.ts tests/portal-text.test.ts tests/documents.test.ts tests/catalog.test.ts tests/home-slides.test.ts tests/tax-filing-help.test.ts tests/media-desk.test.ts"
   },
   "dependencies": {
     "next": "^16.4.6",
