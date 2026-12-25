@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seoTitles } from "@/lib/seo";
 import { ButtonLink, CtaBand, Notice, PageHero, SectionHead } from "@/components/ui";
 import { IconTile, StepFlow } from "@/components/visuals";
 import { SocialLinks } from "@/components/SocialLinks";
@@ -8,10 +9,10 @@ import { site } from "@/lib/site";
 const canonical = `${mediaDesk.url}/`;
 
 export const metadata: Metadata = {
-  title: mediaDesk.title,
+  title: seoTitles.mediaDesk,
   description: mediaDesk.description,
   alternates: { canonical },
-  openGraph: { title: `${mediaDesk.title} | NRI360`, description: mediaDesk.description, url: canonical },
+  openGraph: { title: `${seoTitles.mediaDesk} | NRI360`, description: mediaDesk.description, url: canonical, images: ["/opengraph-image"] },
 };
 
 export default function MediaDeskPage() {

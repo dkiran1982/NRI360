@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { seoTitles } from "@/lib/seo";
 import Link from "next/link";
 import { CtaBand, PageHero, SectionHead } from "@/components/ui";
 import { IconTile } from "@/components/visuals";
 import { resourceGuides } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Resources",
+  title: seoTitles.resources,
   description: "Guides, checklists and webinars for Indians in the US on careers, money, property in India and status.",
   alternates: { canonical: "/resources" },
 };

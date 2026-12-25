@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { serviceTitles } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ButtonLink, CtaBand, FaqList, JsonLd, Notice, PageHero, SectionHead } from "@/components/ui";
@@ -321,10 +322,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = getService(slug);
   if (!s) return {};
   return {
-    title: s.name,
+    title: serviceTitles[s.slug] ?? s.name,
     description: s.summary,
     alternates: { canonical: `/services/${s.slug}` },
-    openGraph: { title: `${s.name} | NRI360`, description: s.summary, url: `/services/${s.slug}` },
+    openGraph: { title: `${serviceTitles[s.slug] ?? s.name} | NRI360`, description: s.summary, url: `/services/${s.slug}`, images: ["/opengraph-image"] },
   };
 }
 

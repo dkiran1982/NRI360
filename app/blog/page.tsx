@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { seoTitles } from "@/lib/seo";
 import { PageHero } from "@/components/ui";
 import { BlogIndex } from "@/components/BlogIndex";
 
 export const metadata: Metadata = {
-  title: "Blog & news",
+  title: seoTitles.blog,
   description: "Articles, updates and practical insights for Indians building their lives across the US and India.",
   alternates: { canonical: "/blog" },
 };

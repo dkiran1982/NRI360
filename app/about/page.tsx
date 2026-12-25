@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { seoTitles } from "@/lib/seo";
 import { CtaBand, PageHero, SectionHead } from "@/components/ui";
 import { IconTile, TwoCountryPlan, partnerIcon, valueIcon } from "@/components/visuals";
 import { partners, values } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: seoTitles.about,
   description: "NRI360 was built by an NRI, for NRIs: one plan for career, money, property and status across the US and India.",
   alternates: { canonical: "/about" },
 };

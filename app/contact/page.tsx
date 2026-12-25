@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { seoTitles } from "@/lib/seo";
 import { IntakeForm } from "@/components/IntakeForm";
 import { MonumentWordmark } from "@/components/ui";
 import { allServiceValues } from "@/lib/intake";
 import { site } from "@/lib/site";
 import { SocialLinks } from "@/components/SocialLinks";
 export const metadata: Metadata = {
-  title: "Start your client profile",
+  title: seoTitles.contact,
   description: "Tell us who you are and pick the services you need. We reply within one business day.",
   alternates: { canonical: "/contact" },
 };

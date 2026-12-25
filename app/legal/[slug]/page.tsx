@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { legalDescriptions } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { Notice, PageHero } from "@/components/ui";
 import { getLegal, legalDocs } from "@/lib/legal";
@@ -12,7 +13,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const d = getLegal(slug);
-  return d ? { title: d.title, alternates: { canonical: `/legal/${d.slug}` } } : {};
+  return d ? { title: d.title, description: legalDescriptions[d.slug], alternates: { canonical: `/legal/${d.slug}` } } : {};
 }
 
 export default async function LegalPage({ params }: Props) {

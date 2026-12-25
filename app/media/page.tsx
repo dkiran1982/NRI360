@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seoTitles } from "@/lib/seo";
 import Link from "next/link";
 import { ButtonLink, CtaBand, FaqList, Notice, PageHero, SectionHead, ServiceCard } from "@/components/ui";
 import { OutletStrip } from "@/components/OutletStrip";
@@ -6,7 +7,7 @@ import { IconTile, StepFlow, type IconName } from "@/components/visuals";
 import { mediaHighlights } from "@/lib/media-highlights";
 import { pillars, servicesByPillar } from "@/lib/services";
 
-const title = "PR Services";
+const title = seoTitles.media;
 const description =
   "Coordinate publicity for community groups, businesses and professionals with media outlets and social platforms in India and the US. Coverage is never guaranteed.";
 
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/media" },
-  openGraph: { title: `${title} | NRI360`, description, url: "/media" },
+  openGraph: { title: `${title} | NRI360`, description, url: "/media", images: ["/opengraph-image"] },
 };
 
 

@@ -6,6 +6,8 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/ui";
 import { site, socials } from "@/lib/site";
+import { seoTitles } from "@/lib/seo";
+import { AnalyticsEvents } from "@/components/AnalyticsEvents";
 
 const bodyFont = Inter({
   subsets: ["latin"],
@@ -22,7 +24,7 @@ const displayFont = Fraunces({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name}: ${site.tagline}`, template: `%s | ${site.name}` },
+  title: { default: seoTitles.home, template: `%s | ${site.name}` },
   description: site.description,
   openGraph: {
     type: "website",
@@ -61,6 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <JsonLd data={org} />
+        {site.plausibleDomain && <AnalyticsEvents />}
         {site.plausibleDomain && (
           <Script defer data-domain={site.plausibleDomain} src="https://plausible.io/js/script.js" strategy="afterInteractive" />
         )}
