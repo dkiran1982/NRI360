@@ -8,6 +8,7 @@ import { homeSlides } from "@/lib/home-slides";
 import { allPillars, pillars, services, type Pillar } from "@/lib/services";
 import { audiences, generalFaqs, partners, plans, steps, values } from "@/lib/content";
 import { site } from "@/lib/site";
+import { FloatingCta } from "@/components/FloatingCta";
 
 const planRows: { pillar: Pillar; when: string; detail: string }[] = [
   { pillar: "career", when: "Now", detail: "Five-year roadmap, skill priorities and quarterly reviews" },
@@ -400,16 +401,7 @@ export default function Home() {
         text="Tell us what you are planning. We will review your profile and reply within one business day."
       />
 
-      {/* Mobile consultation shortcut; spacer keeps it from covering the footer end. */}
-      <div aria-hidden="true" className="h-20 bg-abyss lg:hidden" />
-      <div className="fixed inset-x-4 bottom-4 z-40 lg:hidden">
-        <Link
-          href="/contact"
-          className="flex min-h-14 items-center justify-center rounded-full bg-gradient-to-b from-saffron-soft to-saffron px-6 py-3 text-sm font-bold text-abyss shadow-[0_24px_48px_-16px_rgb(242_106_33/80%)] ring-1 ring-abyss/10"
-        >
-          Book a consultation
-        </Link>
-      </div>
+      <FloatingCta />
     </>
   );
 }
