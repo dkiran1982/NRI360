@@ -5,6 +5,10 @@ export type BlogPost = {
   excerpt: string;
   body: string;
   author: string;
+  category: string;
+  tags: string[];
+  meta_title: string;
+  meta_description: string;
   published: boolean;
   created_at: string;
   updated_at: string;
@@ -26,4 +30,9 @@ export async function responseError(response: Response): Promise<string> {
     : typeof result.error === "string"
       ? result.error
       : `Request failed (${response.status}).`;
+}
+
+// One fixed format, so the server and the browser always print the same date.
+export function formatDate(value: string): string {
+  return new Date(value).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 }

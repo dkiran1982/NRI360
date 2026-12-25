@@ -112,6 +112,11 @@ class BlogPost(Base):
     excerpt: Mapped[str] = mapped_column(String(500), default="")
     body: Mapped[str] = mapped_column(Text)
     author: Mapped[str] = mapped_column(String(120))
+    # Search and filing details. The category is a slug from catalog.json; empty means uncategorized.
+    category: Mapped[str] = mapped_column(String(60), default="", server_default="", index=True)
+    tags: Mapped[list[str]] = mapped_column(JSON, default=list)
+    meta_title: Mapped[str] = mapped_column(String(70), default="", server_default="")
+    meta_description: Mapped[str] = mapped_column(String(200), default="", server_default="")
     published: Mapped[bool] = mapped_column(Boolean, default=False, index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)

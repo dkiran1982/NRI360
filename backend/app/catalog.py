@@ -8,6 +8,7 @@ _data = json.loads((Path(__file__).with_name("catalog.json")).read_text(encoding
 VERTICAL_KEYS: tuple[str, ...] = tuple(v["key"] for v in _data["verticals"])
 SERVICE_SLUGS: tuple[str, ...] = tuple(s["slug"] for s in _data["services"])
 SERVICE_NAMES: dict[str, str] = {s["slug"]: s["name"] for s in _data["services"]}
+BLOG_CATEGORIES: dict[str, str] = {c["slug"]: c["name"] for c in _data["blogCategories"]}
 VERTICAL_OF_SERVICE: dict[str, str] = {s["slug"]: s["vertical"] for s in _data["services"]}
 SERVICES_BY_VERTICAL: dict[str, set[str]] = {
     key: {s["slug"] for s in _data["services"] if s["vertical"] == key} for key in VERTICAL_KEYS

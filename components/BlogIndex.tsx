@@ -1,44 +1,32 @@
-"use client";
-
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import type { BlogPost } from "@/lib/blog";
-import { responseError } from "@/lib/blog";
+import { formatDate } from "@/lib/blog";
+import { blogCategories, blogCategoryName } from "@/lib/catalog";
 
-export function BlogIndex() {
-  const [posts, setPosts] = useState<BlogPost[]>([]);
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(true);
+const chip = (active: boolean) =>
+  `inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-bold transition-colors ${
+    active ? "border-navy-deep bg-navy-deep text-white" : "border-line bg-white text-navy-deep hover:border-navy-deep"
+  }`;
 
-  useEffect(() => {
-    fetch("/api/blog/posts", { cache: "no-store" })
-      .then(async (response) => {
-        if (!response.ok) throw new Error(await responseError(response));
-        setPosts(await response.json());
-      })
-      .catch((reason: unknown) => setError(reason instanceof Error ? reason.message : "Could not load articles."))
-      .finally(() => setLoading(false));
-  }, []);
-
+export function BlogIndex({ posts, category = "" }: { posts: BlogPost[]; category?: string }) {
   return (
     <section className="light-backdrop py-24 sm:py-32">
       <div className="wrap">
-        {loading && (
-          <div className="glass-card mx-auto max-w-2xl text-center" role="status">
-            <p className="eyebrow-light">NRI360 insights</p>
-            <p className="mt-4 font-display text-3xl font-medium text-white">Loading articles…</p>
-          </div>
-        )}
-        {error && <p role="alert" className="bento-card mx-auto max-w-2xl text-center text-muted">{error}</p>}
-        {!loading && !error && posts.length === 0 && (
+        {posts.length === 0 && (
           <div className="dark-band mx-auto max-w-3xl rounded-[2.5rem] px-7 py-16 text-center shadow-panel sm:px-12">
             <p aria-hidden="true" className="monument text-[15vw] sm:text-[5rem]">NRI360</p>
             <p className="mt-8 font-display text-3xl font-medium text-white sm:text-4xl">The first articles are on their way.</p>
             <p className="mx-auto mt-4 max-w-xl leading-8 text-mist">
-              There are no published articles yet. Please check back soon for ideas and updates for life across the US and India.
+              {category ? "There are no published articles in this category yet. Please check back soon." : "There are no published articles yet. Please check back soon for ideas and updates for life across the US and India."}
             </p>
           </div>
         )}
+        <nav aria-label="Article categories" className="mb-10 flex flex-wrap gap-2.5">
+          <Link href="/blog" aria-current={category ? undefined : "page"} className={chip(!category)}>All</Link>
+          {blogCategories.map((c) => (
+            <Link key={c.slug} href={`/blog/category/${c.slug}`} aria-current={category === c.slug ? "page" : undefined} className={chip(category === c.slug)}>{c.name}</Link>
+          ))}
+        </nav>
         <div className="grid gap-5 md:grid-cols-2">
           {posts.map((post, i) => (
             <article
@@ -47,7 +35,7 @@ export function BlogIndex() {
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className={i === 0 ? "eyebrow-light" : "eyebrow"}>
-                  {i === 0 ? "Latest · " : ""}{new Date(post.created_at).toLocaleDateString()}
+                  {i === 0 ? "Latest · " : ""}{post.category ? `${blogCategoryName(post.category)} · ` : ""}{formatDate(post.created_at)}
                 </p>
                 <span aria-hidden="true" className={i === 0 ? "number-display-light text-lg" : "number-display text-lg"}>
                   {String(i + 1).padStart(2, "0")}

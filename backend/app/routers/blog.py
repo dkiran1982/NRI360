@@ -21,7 +21,7 @@ from ..admin_auth import (
     session_expiration,
     verify_password,
 )
-from ..catalog import SERVICE_SLUGS, VERTICAL_KEYS
+from ..catalog import BLOG_CATEGORIES, SERVICE_SLUGS, VERTICAL_KEYS
 from ..access import ALL_SERVICES, ALL_VERTICALS, managed_services
 from ..config import get_settings
 from ..db import get_session
@@ -36,13 +36,52 @@ _USERNAME = re.compile(r"^[a-z0-9][a-z0-9._-]{2,63}$")
 _DUMMY_PASSWORD_HASH = hash_password("invalid-login-timing-password")
 
 
+def _check_category(value: str) -> str:
+    if value and value not in BLOG_CATEGORIES:
+        raise ValueError("Choose one of the listed categories.")
+    return value
+
+
+def _clean_tags(value: list[str]) -> list[str]:
+    """Trim, drop blanks and repeats (ignoring case), and keep at most six short tags."""
+    seen: set[str] = set()
+    tags: list[str] = []
+    for raw in value:
+        tag = " ".join(str(raw).split())
+        if not tag:
+            continue
+        if len(tag) > 30:
+            raise ValueError("Each tag can have at most 30 characters.")
+        if tag.lower() not in seen:
+            seen.add(tag.lower())
+            tags.append(tag)
+    if len(tags) > 6:
+        raise ValueError("Use at most 6 tags.")
+    return tags
+
+
 class PostFields(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
 
     title: str = Field(min_length=3, max_length=200)
     excerpt: str = Field(default="", max_length=500)
     body: str = Field(min_length=1, max_length=50000)
+    category: str = Field(default="", max_length=60)
+    tags: list[str] = Field(default_factory=list)
+    # Optional text for search results. Search engines show about 60 and 160 characters, so keep within that.
+    meta_title: str = Field(default="", max_length=70)
+    meta_description: str = Field(default="", max_length=200)
     published: bool = False
+
+    @field_validator("category")
+    @classmethod
+    def valid_category(cls, value: str) -> str:
+        return _check_category(value)
+
+    @field_validator("tags")
+    @classmethod
+    def valid_tags(cls, value: list[str]) -> list[str]:
+        return _clean_tags(value)
 
 
 class PostUpdate(BaseModel):
@@ -52,7 +91,21 @@ class PostUpdate(BaseModel):
     excerpt: str | None = Field(default=None, max_length=500)
     body: str | None = Field(default=None, min_length=1, max_length=50000)
     author: str | None = Field(default=None, min_length=2, max_length=120)
+    category: str | None = Field(default=None, max_length=60)
+    tags: list[str] | None = None
+    meta_title: str | None = Field(default=None, max_length=70)
+    meta_description: str | None = Field(default=None, max_length=200)
     published: bool | None = None
+
+    @field_validator("category")
+    @classmethod
+    def valid_category(cls, value: str | None) -> str | None:
+        return None if value is None else _check_category(value.strip())
+
+    @field_validator("tags")
+    @classmethod
+    def valid_tags(cls, value: list[str] | None) -> list[str] | None:
+        return None if value is None else _clean_tags(value)
 
     @model_validator(mode="after")
     def reject_null_values(self):
@@ -167,6 +220,10 @@ class PostOut(BaseModel):
     excerpt: str
     body: str
     author: str
+    category: str
+    tags: list[str]
+    meta_title: str
+    meta_description: str
     published: bool
     created_at: datetime
     updated_at: datetime
@@ -203,6 +260,16 @@ class PostDetail(PostOut):
 def make_slug(title: str) -> str:
     slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
     return slug[:150].rstrip("-") or "article"
+
+
+async def unique_slug(session: AsyncSession, title: str) -> str:
+    """A readable address from the title, with a short number added only if that address is taken."""
+    base = make_slug(title)
+    slug, n = base, 2
+    while (await session.execute(select(BlogPost.id).where(BlogPost.slug == slug))).first() is not None:
+        suffix = f"-{n}"
+        slug, n = f"{base[: 150 - len(suffix)].rstrip('-')}{suffix}", n + 1
+    return slug
 
 
 def validate_role_scope(role: str, verticals: list[str], service: str | None) -> None:
@@ -410,10 +477,14 @@ async def update_admin_account(
 
 
 @public_router.get("/posts", response_model=list[PostOut])
-async def list_published_posts(session: AsyncSession = Depends(get_session)):
-    result = await session.execute(
-        select(BlogPost).where(BlogPost.published.is_(True)).order_by(BlogPost.created_at.desc())
-    )
+async def list_published_posts(
+    category: str | None = Query(default=None, max_length=60),
+    session: AsyncSession = Depends(get_session),
+):
+    query = select(BlogPost).where(BlogPost.published.is_(True))
+    if category:
+        query = query.where(BlogPost.category == category)
+    result = await session.execute(query.order_by(BlogPost.created_at.desc()))
     return result.scalars().all()
 
 
@@ -475,9 +546,8 @@ async def create_post(
     session: AsyncSession = Depends(get_session),
     admin: AdminUser = Depends(require_owner),
 ):
-    slug = make_slug(body.title)
     post = BlogPost(
-        slug=f"{slug}-{uuid.uuid4().hex[:8]}",
+        slug=await unique_slug(session, body.title),
         author=admin.display_name,
         **body.model_dump(),
     )
