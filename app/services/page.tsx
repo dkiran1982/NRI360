@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { seoTitles } from "@/lib/seo";
 import { CtaBand, PageHero, SectionHead, ServiceCard } from "@/components/ui";
 import { allPillars, pillars, servicesByPillar, type Pillar } from "@/lib/services";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: seoTitles.services,
   description: "Explore NRI360's five practice areas: career growth, education and admissions, wealth and property services, immigration coordination, and PR services.",
   alternates: { canonical: "/services" },
 };

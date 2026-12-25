@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: vertical.label,
     description: vertical.text,
     alternates: { canonical },
-    openGraph: { title: `${vertical.label} | NRI360`, description: vertical.text, url: canonical },
+    openGraph: { title: `${vertical.label} | NRI360`, description: vertical.text, url: canonical, images: ["/opengraph-image"] },
   };
 }
 

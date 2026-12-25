@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { audienceTitles } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { ButtonLink, CtaBand, PageHero, SectionHead, ServiceCard } from "@/components/ui";
 import { Icon } from "@/components/visuals";
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const a = getAudience(slug);
   if (!a) return {};
-  return { title: a.name, description: a.summary, alternates: { canonical: `/who-we-help/${a.slug}` } };
+  return { title: audienceTitles[a.slug] ?? a.name, description: a.summary, alternates: { canonical: `/who-we-help/${a.slug}` } };
 }
 
 export default async function AudiencePage({ params }: Props) {

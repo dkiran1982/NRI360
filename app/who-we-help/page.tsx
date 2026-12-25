@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { seoTitles } from "@/lib/seo";
 import Link from "next/link";
 import { CtaBand, PageHero } from "@/components/ui";
 import { IconTile, audienceIcon } from "@/components/visuals";
 import { audiences } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Who we help",
+  title: seoTitles.whoWeHelp,
   description:
     "F-1 students, H-1B professionals, H-4 spouses, Green Card holders, U.S. citizens, families with property in India and NRIs returning to India.",
   alternates: { canonical: "/who-we-help" },

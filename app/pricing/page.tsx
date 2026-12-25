@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { seoTitles } from "@/lib/seo";
 import Link from "next/link";
 import { CtaBand, PageHero, SectionHead } from "@/components/ui";
 import { IconTile, planIcon } from "@/components/visuals";
 import { plans } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Pricing",
+  title: seoTitles.pricing,
   description: "Clear packages for consultations, career orchestration, EB-1A Profile Orchestration, NIW Profile Building, research project mentoring, Ivy pathway program, admissions, property care and financial advocacy.",
   alternates: { canonical: "/pricing" },
 };

@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { site } from "@/lib/site";
+import { track } from "@/lib/analytics";
 import { getProfileApproach, serviceGroups, statuses, type ProfileApproach } from "@/lib/intake";
 
 type Errors = Record<string, string>;
@@ -75,6 +76,7 @@ export function IntakeForm({ preselect = [], plan = "" }: { preselect?: string[]
       if (res.ok && json.ok) {
         setApproach(nextApproach);
         setState("done");
+        track("Client profile submitted");
         setMsg("Thank you. We received your profile and will reply within one business day.");
         return;
       }
