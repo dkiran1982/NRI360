@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { seoTitles } from "@/lib/seo";
 import { PageHero } from "@/components/ui";
 import { BlogIndex } from "@/components/BlogIndex";
+import { getPublishedPosts } from "@/lib/blog-server";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: seoTitles.blog,
@@ -9,11 +12,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/blog" },
 };
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const posts = await getPublishedPosts();
   return (
     <>
       <PageHero eyebrow="NRI360 insights" title="Articles & news" text="Ideas, updates and useful perspectives for life across the US and India." />
-      <BlogIndex />
+      <BlogIndex posts={posts} />
     </>
   );
 }

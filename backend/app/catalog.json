@@ -170,5 +170,35 @@
       "vertical": "wealth",
       "name": "Property in India"
     }
+  ],
+  "blogCategories": [
+    {
+      "slug": "career-and-jobs",
+      "name": "Career and jobs"
+    },
+    {
+      "slug": "education-and-admissions",
+      "name": "Education and admissions"
+    },
+    {
+      "slug": "money-and-tax",
+      "name": "Money and tax"
+    },
+    {
+      "slug": "property-in-india",
+      "name": "Property in India"
+    },
+    {
+      "slug": "immigration-and-status",
+      "name": "Immigration and status"
+    },
+    {
+      "slug": "returning-to-india",
+      "name": "Returning to India"
+    },
+    {
+      "slug": "community-and-pr",
+      "name": "Community and PR"
+    }
   ]
 }

@@ -5,7 +5,7 @@ import type { FormEvent } from "react";
 import Link from "next/link";
 import type { BlogComment, BlogPost } from "@/lib/blog";
 import { responseError } from "@/lib/blog";
-import { catalogVerticals, servicesOf } from "@/lib/catalog";
+import { blogCategories, catalogVerticals, servicesOf } from "@/lib/catalog";
 import { serviceGroups } from "@/lib/intake";
 
 type AdminAccount = {
@@ -19,7 +19,7 @@ type AdminAccount = {
   created_at: string;
 };
 
-type PostForm = Pick<BlogPost, "title" | "excerpt" | "body" | "published">;
+type PostForm = Pick<BlogPost, "title" | "excerpt" | "body" | "published" | "category" | "meta_title" | "meta_description"> & { tags: string };
 type AccountForm = Pick<AdminAccount, "username" | "display_name" | "role" | "verticals" | "is_active"> & {
   service: string;
   password: string;
@@ -43,7 +43,10 @@ function scopeName(account: Pick<AdminAccount, "role" | "verticals" | "service">
   return serviceOptions.find((item) => item.value === account.service)?.label ?? account.service ?? "No service assigned";
 }
 
-const emptyPost: PostForm = { title: "", excerpt: "", body: "", published: false };
+const emptyPost: PostForm = { title: "", excerpt: "", body: "", category: "", tags: "", meta_title: "", meta_description: "", published: false };
+
+// Tags are typed as a comma-separated line and sent as a list.
+const postPayload = (form: PostForm) => ({ ...form, tags: form.tags.split(",").map((t) => t.trim()).filter(Boolean) });
 const emptyAccount: AccountForm = {
   username: "",
   display_name: "",
@@ -165,7 +168,7 @@ export function BlogAdmin() {
     try {
       const response = await adminFetch(editingPostId ? `posts/${editingPostId}` : "posts", {
         method: editingPostId ? "PATCH" : "POST",
-        body: JSON.stringify(postForm),
+        body: JSON.stringify(postPayload(postForm)),
       });
       if (!response.ok) throw new Error(await responseError(response));
       setPostForm(emptyPost);
@@ -308,6 +311,26 @@ export function BlogAdmin() {
               </label>
               <label className="block text-sm font-medium">Article text
                 <textarea required minLength={1} maxLength={50000} rows={12} value={postForm.body} onChange={(event) => setPostForm({ ...postForm, body: event.target.value })} className="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2" />
+                <span className="mt-1 block text-xs font-normal text-muted">Formatting: ## Heading, ### Smaller heading, - bullet, 1. numbered, - [ ] checklist, **bold**, [link text](/services/property-in-india). Leave a blank line between paragraphs.</span>
+              </label>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="block text-sm font-medium">Category
+                  <select value={postForm.category} onChange={(event) => setPostForm({ ...postForm, category: event.target.value })} className="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2">
+                    <option value="">No category</option>
+                    {blogCategories.map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}
+                  </select>
+                </label>
+                <label className="block text-sm font-medium">Tags (up to 6, separated by commas)
+                  <input value={postForm.tags} onChange={(event) => setPostForm({ ...postForm, tags: event.target.value })} placeholder="buying property, NRI property" className="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2" />
+                </label>
+              </div>
+              <label className="block text-sm font-medium">Search title (about 60 characters; leave empty to use the title)
+                <input maxLength={70} value={postForm.meta_title} onChange={(event) => setPostForm({ ...postForm, meta_title: event.target.value })} className="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2" />
+                <span className="mt-1 block text-xs font-normal text-muted">{postForm.meta_title.length} characters</span>
+              </label>
+              <label className="block text-sm font-medium">Search description (140 to 160 characters; leave empty to use the summary)
+                <textarea maxLength={200} rows={2} value={postForm.meta_description} onChange={(event) => setPostForm({ ...postForm, meta_description: event.target.value })} className="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2" />
+                <span className="mt-1 block text-xs font-normal text-muted">{postForm.meta_description.length} characters</span>
               </label>
               <label className="flex items-center gap-2 text-sm font-medium">
                 <input type="checkbox" checked={postForm.published} onChange={(event) => setPostForm({ ...postForm, published: event.target.checked })} />
@@ -328,7 +351,7 @@ export function BlogAdmin() {
                         <div><h3 className="font-semibold">{post.title}</h3><p className="text-xs text-muted">{post.published ? "Published" : "Draft"} · {post.author}</p></div>
                         <button onClick={() => deletePost(post)} className="text-sm font-semibold text-red-700">Delete</button>
                       </div>
-                      <button onClick={() => { setEditingPostId(post.id); setPostForm({ title: post.title, excerpt: post.excerpt, body: post.body, published: post.published }); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="text-sm font-semibold text-saffron-ink hover:underline">Edit article</button>
+                      <button onClick={() => { setEditingPostId(post.id); setPostForm({ title: post.title, excerpt: post.excerpt, body: post.body, category: post.category, tags: post.tags.join(", "), meta_title: post.meta_title, meta_description: post.meta_description, published: post.published }); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="text-sm font-semibold text-saffron-ink hover:underline">Edit article</button>
                     </article>
                   ))}
                   {posts.length === 0 && <p className="text-sm text-muted">No articles created yet.</p>}

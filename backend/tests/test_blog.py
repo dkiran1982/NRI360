@@ -85,7 +85,8 @@ async def test_owner_manages_accounts_and_service_admin_is_limited_to_cases(clie
     assert post_response.status_code == 201, post_response.text
     post = post_response.json()
     assert post["author"] == "Site Owner"
-    assert post["slug"].startswith("nri-planning-update-")
+    assert post["slug"] == "nri-planning-update"
+    assert post["category"] == "" and post["tags"] == []
     assert (await client.get("/v1/blog/posts", headers=INTERNAL)).json() == []
 
     published = await client.patch(
@@ -215,3 +216,73 @@ async def test_bootstrap_creates_only_the_first_owner(client, monkeypatch):
     assert profile["role"] == "owner"
     with pytest.raises(SystemExit, match="Admin accounts already exist"):
         await create_first_owner()
+
+
+async def _owner_headers(client):
+    from app.db import SessionLocal
+
+    await add_account(SessionLocal, "seo-owner", "Site Owner", "owner")
+    headers, _ = await login(client, "seo-owner")
+    return headers
+
+
+async def test_posts_carry_category_tags_and_search_text(client):
+    headers = await _owner_headers(client)
+    created = await client.post(
+        "/v1/admin/blog/posts",
+        headers=headers,
+        json={
+            "title": "Buying property in India from the US",
+            "excerpt": "A checklist.",
+            "body": "## Step one\n\nCheck the title.",
+            "category": "property-in-india",
+            "tags": ["Buying property", " NRI property ", "buying property", ""],
+            "meta_title": "Buying Property in India from the US: A Checklist",
+            "meta_description": "A step-by-step checklist for NRIs buying property in India.",
+            "published": True,
+        },
+    )
+    assert created.status_code == 201, created.text
+    post = created.json()
+    assert post["category"] == "property-in-india"
+    assert post["tags"] == ["Buying property", "NRI property"]
+    assert post["meta_title"].startswith("Buying Property")
+
+    other = await client.post(
+        "/v1/admin/blog/posts",
+        headers=headers,
+        json={"title": "Press release basics", "body": "Text.", "category": "community-and-pr", "published": True},
+    )
+    assert other.status_code == 201
+
+    everything = (await client.get("/v1/blog/posts", headers=INTERNAL)).json()
+    assert len(everything) == 2
+    only_property = (await client.get("/v1/blog/posts?category=property-in-india", headers=INTERNAL)).json()
+    assert [p["slug"] for p in only_property] == ["buying-property-in-india-from-the-us"]
+    assert (await client.get("/v1/blog/posts?category=money-and-tax", headers=INTERNAL)).json() == []
+
+
+async def test_post_validation_and_clean_addresses(client):
+    headers = await _owner_headers(client)
+    base = {"title": "Same title", "body": "Text.", "published": True}
+    first = await client.post("/v1/admin/blog/posts", headers=headers, json=base)
+    second = await client.post("/v1/admin/blog/posts", headers=headers, json=base)
+    assert first.json()["slug"] == "same-title"
+    assert second.json()["slug"] == "same-title-2"
+
+    bad_category = await client.post("/v1/admin/blog/posts", headers=headers, json={**base, "category": "astrology"})
+    assert bad_category.status_code == 422
+    too_many = await client.post("/v1/admin/blog/posts", headers=headers, json={**base, "tags": [f"t{i}" for i in range(7)]})
+    assert too_many.status_code == 422
+    long_tag = await client.post("/v1/admin/blog/posts", headers=headers, json={**base, "tags": ["x" * 31]})
+    assert long_tag.status_code == 422
+
+    edited = await client.patch(
+        f"/v1/admin/blog/posts/{first.json()['id']}",
+        headers=headers,
+        json={"category": "money-and-tax", "tags": ["FBAR"]},
+    )
+    assert edited.status_code == 200
+    assert edited.json()["category"] == "money-and-tax" and edited.json()["tags"] == ["FBAR"]
+    cleared = await client.patch(f"/v1/admin/blog/posts/{first.json()['id']}", headers=headers, json={"category": ""})
+    assert cleared.status_code == 200 and cleared.json()["category"] == ""

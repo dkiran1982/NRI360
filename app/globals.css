@@ -486,6 +486,22 @@
   .prose-nri h3 {
     @apply mb-3 mt-10 text-2xl text-navy-deep;
   }
+  .prose-nri ul,
+  .prose-nri ol {
+    @apply my-4 space-y-2 pl-6;
+  }
+  .prose-nri ul {
+    @apply list-disc;
+  }
+  .prose-nri ol {
+    @apply list-decimal;
+  }
+  .prose-nri ul.article-checklist {
+    @apply list-none pl-0;
+  }
+  .prose-nri .article-check {
+    @apply mr-2 text-saffron-ink;
+  }
   .prose-nri a {
     @apply font-semibold text-saffron-ink underline decoration-saffron/40 underline-offset-4 hover:decoration-saffron;
   }

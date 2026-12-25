@@ -35,6 +35,8 @@ export const rootDomain: string = process.env.NEXT_PUBLIC_ROOT_DOMAIN || raw.roo
 export const catalogVerticals = raw.verticals as CatalogVertical[];
 export const catalogServices = raw.services as CatalogService[];
 export const catalogPages = raw.pages as CatalogPage[];
+export const blogCategories = raw.blogCategories as { slug: string; name: string }[];
+export const blogCategoryName = (slug: string) => blogCategories.find((c) => c.slug === slug)?.name ?? "";
 
 export const verticalKeys = catalogVerticals.map((v) => v.key);
 export const serviceSlugs = catalogServices.map((s) => s.slug);
